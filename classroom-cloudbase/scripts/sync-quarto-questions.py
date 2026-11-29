@@ -39,6 +39,11 @@ def sync_lecture(number, count):
   ref=block(sec,'reference');math=re.findall(r'\$\$(.*?)\$\$',ref,re.S)
   correct=re.search(r'correct="([A-D])"',sec)[1]
   records.append({'question':{'id':m[1],'title':head[3:].split(' {')[0],'stem':mobile_reference(block(sec,'stem')),'math':math[0] if math else '', 'mathLines':math,'reference':mobile_reference(re.sub(r'\$\$.*?\$\$','',ref,flags=re.S)), 'options':[[c,x[2:]] for c,x in zip('ABCD',block(sec,'choices').splitlines())]},'answer':{'correct':correct,'explanation':re.sub(r'^[A-D]。','',block(sec,'result'))}})
+  if m[1]=='l11-q5':
+   records[-1]['question']['figure']='figures/l11-readlife.svg'
+  if m[1]=='l11-q10':
+   observation=re.search(r'(?m)^随后布居.*$',sec)
+   if observation:records[-1]['question']['stem']+=' '+observation[0]
  assert [r['question']['id'] for r in records]==[f'l{number}-q{i}' for i in range(1,count+1)]
  assert all(r['answer']['correct'] in dict(r['question']['options']) for r in records)
  p=root/'functions/classroom/questions.json';old=json.loads(p.read_text());kept=[r for r in old if not r['question']['id'].startswith(f'l{number}-')]
@@ -47,8 +52,8 @@ def sync_lecture(number, count):
 if __name__ == '__main__':
  import argparse
  parser=argparse.ArgumentParser()
- parser.add_argument('--lecture',choices=['09','10'])
+ parser.add_argument('--lecture',choices=['09','10','11'])
  selected=parser.parse_args().lecture
- for number,count in [('09',8),('10',9)]:
+ for number,count in [('09',8),('10',9),('11',10)]:
   if selected in (None,number):
    sync_lecture(number,count)

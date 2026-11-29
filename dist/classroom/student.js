@@ -110,6 +110,10 @@
    drawnQuestionId=next.question.id;
    const number=$('question-number');if(number)number.textContent=next.question.title.match(/^思考题\s*\d+/)?.[0]||'当前题目';
    $('title').textContent=next.question.title;richText($('stem'),next.question.stem);
+   const previousFigure=$('question-figure');if(previousFigure)previousFigure.remove();
+   if(next.question.figure==='figures/l11-readlife.svg'){
+    const graph=document.createElement('img');graph.id='question-figure';graph.alt='激发态布居随时间的变化';graph.src=next.question.figure;graph.style.cssText='display:block;width:100%;max-width:38rem;margin:8px auto';$('stem').after(graph);
+   }
    richText($('reference'),next.question.reference);$('math').replaceChildren();
    for(let math of next.question.mathLines||[next.question.math]){
     if(innerWidth<500)math=String.raw`\begin{gathered}`+math.replace(/,\s*\\(?:qquad|quad)\s*/g,String.raw`\\`)+String.raw`\end{gathered}`;

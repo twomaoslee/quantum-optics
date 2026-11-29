@@ -12,9 +12,7 @@
     10,
     11
   ],
-  "notes_only_lectures": [
-    11
-  ],
+  "notes_only_lectures": [],
   "slides_only_lectures": [],
   "standalone_notes_lectures": [
     4,
@@ -44,7 +42,8 @@
     6,
     7,
     8,
-    9
+    9,
+    11
   ],
   "after_class_lectures": [],
   "notes_preview_acceptance": {
@@ -96,6 +95,7 @@
   "slide_source_directories": {
     "8": "quantum-slides/lectures/lecture08",
     "9": "quantum-slides/lectures/lecture09",
-    "10": "quantum-slides/lectures/lecture10"
+    "10": "quantum-slides/lectures/lecture10",
+    "11": "quantum-slides/lectures/lecture11"
   }
 }
