@@ -134,13 +134,18 @@ def render(node, source_url):
     return value
 
 
+def without_scripts(html):
+    # Interactive notes may build MathJax containers inside JavaScript templates.
+    return re.sub(r'<script\b[^>]*>.*?</script\s*>', '', html, flags=re.I | re.S)
+
+
 def extract(html, source_url, math_map):
     def restore(match):
         key = math_key(match[0])
         if key not in math_map:
             raise ValueError('Published SVG formula has no verified TeX: ' + source_url)
         return escape(math_map[key])
-    tree = Tree(MATH.sub(restore, html))
+    tree = Tree(MATH.sub(restore, without_scripts(html)))
     mains = [n for n in nodes(tree.root) if n.tag == 'main']
     if len(mains) != 1:
         raise ValueError('Expected one main element: ' + source_url)
@@ -158,7 +163,7 @@ def source_pages(site, published):
 def refresh_math_map(site, pages, source_root):
     registry = site/'text-math.json'
     mapping = json.loads(registry.read_text()) if registry.exists() else {}
-    required = {math_key(m[0]) for _, p in pages for m in MATH.finditer(p.read_text())}
+    required = {math_key(m[0]) for _, p in pages for m in MATH.finditer(without_scripts(p.read_text()))}
     missing = required - mapping.keys()
     if missing:
         originals = [source_root/'quantum-notes/drafts'/f'{name}-study'/f'{name}.html' for name, p in pages if MATH.search(p.read_text())]

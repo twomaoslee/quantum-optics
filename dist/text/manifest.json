@@ -1,12 +1,12 @@
 {
   "format_version": 1,
-  "updated_at": "2026-11-23T13:38:32+08:00",
+  "updated_at": "2026-11-30T01:54:39+08:00",
   "documents": [
     {
       "id": "outline",
       "title": "全课程讲义目录",
       "source": "notes/outline.html",
-      "source_sha256": "755afb7c17b3312c7a1b236fdb165d7c1e0cbff30f7a155c958f4b8cad57b14f",
+      "source_sha256": "26f1ccb7cfe6e080202d2a7d81f5c6d2a5e13433a048a3b4494625148b04c58a",
       "text": "text/outline.txt",
       "text_sha256": "29aa7cfcc0faf57b6f6aff3c02964d9271be738643c5e47d082e60c1ce3ff1e3",
       "file_sha256": "f1b5c47b38fe5c5bb8e10ed654fc9505a9452d246a431fd89a2e9b00b0dbec0d",
@@ -16,7 +16,7 @@
       "id": "lecture01",
       "title": "第一讲 绪论：从量子力学到量子信息科学",
       "source": "notes/lecture01.html",
-      "source_sha256": "b58af2ca28ae1b5eb5177f8a9ccdd327be04824ead2705bb1d0dde4797e47168",
+      "source_sha256": "c7d42ef564a2217741d98402146d4871608886e30c134c1c32de57ed6942410a",
       "text": "text/lecture01.txt",
       "text_sha256": "cef6eeabb21c13b6d95704fde1618629c3c838fc200bc89f9f812b7a063874d6",
       "file_sha256": "fd66d43461b03be3e2f1583b48cc0d4c236576a7fe44fb655bbf3a304d9e8a1c",
@@ -26,7 +26,7 @@
       "id": "lecture02",
       "title": "第二讲 量子比特：如何描述状态与预测测量？",
       "source": "notes/lecture02.html",
-      "source_sha256": "05eab691de94660d85ef5a88bfa4b85b22df600709009832fbfc9e4ca247f7b6",
+      "source_sha256": "effe845d6487b3662d8075fa91697ee176dadfc04459d7886310e99b99a5a530",
       "text": "text/lecture02.txt",
       "text_sha256": "599544241523bee58e25191cd61fd7ff2dcf79be5c8330c9c6b1dd2609ca7450",
       "file_sha256": "4cecf449d98a7a4059679eef914aa56a86df38ea20a4cdc2174442daca552ffe",
@@ -36,7 +36,7 @@
       "id": "lecture03",
       "title": "第三讲 量子调控：如何控制量子态？",
       "source": "notes/lecture03.html",
-      "source_sha256": "c8b2022b92dd4952e023de7dad982820323c1a85ca5f4dd17fc37c8545ff06a1",
+      "source_sha256": "dbc7d78ff3389756d79d62040fc86c4e120b553bf7d69557510ffb51d176558a",
       "text": "text/lecture03.txt",
       "text_sha256": "a89f26e837f65159daa75073b628e293ce8a724469ad3987f9b54c8d069a49ce",
       "file_sha256": "ab758c9c07d89270cac3426e47ad4b90cb1e058bca99a30a249b27165f0c55f4",
@@ -111,6 +111,16 @@
       "text_sha256": "a9c9d149918aabbc25fb3139a3c8152e62b595c8e2333fa6bd5c70607a063b63",
       "file_sha256": "25f7d817d638fb701a82db07237d6066f7d140584ce607bdaa135bf315a9c861",
       "updated_at": "2026-11-23T13:38:32+08:00"
+    },
+    {
+      "id": "lecture11",
+      "title": "原子辐射与电磁环境：从自发辐射到腔中发射",
+      "source": "notes/lecture11.html",
+      "source_sha256": "ee22d6e5a82dafd03e582612864cec7af665090db642460b35a8d891e8f45129",
+      "text": "text/lecture11.txt",
+      "text_sha256": "09a94f81fabb96f3e4fff1ef69fdabbf2281d5ae104a5c37bfdac05c937141a5",
+      "file_sha256": "3bf7ef976b0b23141539ec67819b7339bfc47682639c4a487d99826e9884904e",
+      "updated_at": "2026-11-30T01:54:39+08:00"
     }
   ]
 }

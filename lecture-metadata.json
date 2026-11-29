@@ -65,6 +65,12 @@
       "class_end": null,
       "materials_updated": "2026-11-23T13:38+08:00",
       "published_materials_sha256": "6e13f5ef39f35a10aa2e743c3cb1611660b3f75f3377db945fab6cf37b46476c"
+    },
+    "11": {
+      "class_start": null,
+      "class_end": null,
+      "materials_updated": "2026-11-30T01:54+08:00",
+      "published_materials_sha256": "2fcfdbdfd55047d41221512eda9eb30680943a8632deaf0a21846a6c7a1899f4"
     }
   }
 }

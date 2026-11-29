@@ -12,7 +12,7 @@ class TextExportTests(unittest.TestCase):
         html = r'''<nav>IGNORE NAV</nav><main><h1>课堂正文</h1>
         <p>''' + '这是公开的正文内容。' * 12 + r'''</p>
         <p>\(a&lt;b\) ''' + svg + r'''</p>
-        <script>SECRET_SCRIPT</script><style>SECRET_STYLE</style>
+        <script>const SECRET_SCRIPT = `<mjx-container>template</mjx-container>`;</script><style>SECRET_STYLE</style>
         <table><tr><th>对象</th><th>结果</th></tr><tr><td>真空</td><td>\(1/4\)</td></tr></table>
         <details><summary>选学</summary><p>补充推导</p></details>
         <div hidden>参考答案</div><a href="figure.svg">原图</a>
