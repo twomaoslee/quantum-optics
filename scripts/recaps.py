@@ -130,6 +130,11 @@ def render(data, editorial, *, include_pdf=True):
 '''
         notes_anchor = text.get('notes_anchor', f'l7-quiz-{index}')
         notes_label = '回到讲义相关小节' if 'notes_anchor' in text else f'回到讲义思考题 {index}'
+        figure = ''
+        if q.get('figure'):
+            src = escape(q['figure'], quote=True)
+            alt = escape(q['figure_alt'], quote=True)
+            figure = f'<img src="../classroom/{src}" alt="{alt}" style="display:block;width:100%;height:auto">'
         classroom_options = ''.join(
             f'<li class="choice-label"><b>{choice}</b><span>{rich(label)}</span>'
             + ('<span class="correct-mark">正确选项</span>' if choice == q['correct'] else '')
@@ -139,7 +144,7 @@ def render(data, editorial, *, include_pdf=True):
 <div class="section-label">思考题 {index:02d}</div><h2 id="q{index}-title">{escape(text['heading'])}</h2>
 <div class="question-columns"><div class="question-text">
 <p class="stem">{rich_lines(q['stem'])}</p><div class="question-formulas">{''.join(math(t, True) for t in q['mathLines'])}</div>
-<p class="reference">{rich_lines(q['reference'])}</p>
+{figure}<p class="reference">{rich_lines(q['reference'])}</p>
 <ul class="choice-list" aria-label="课堂选项">{classroom_options}</ul>
 </div>{choice_distribution(q, chart_maximum)}</div>
 <aside class="analysis"><h3>{escape(editorial['analysis_label'])}</h3>{''.join('<p>'+rich(p)+'</p>' for p in text['analysis'])}
@@ -227,6 +232,15 @@ def sync_recaps(site):
             text, count = re.subn(pattern, insert_notes_link, text, flags=re.S)
             if count != 1:
                 raise ValueError('Recap notes anchor not found: ' + anchor)
+            if entry.get('quiz_feedback_links'):
+                for q in data['questions']:
+                    i = int(q['id'].split('q')[-1])
+                    marker = f'<a class="quiz-recap" href="../{entry["output"]}#q{i}">查看本次课堂作答分布 ↗</a>'
+                    pattern = rf'(<div class="quiz" id="q{i}"[^>]*>(?:(?!<div class="quiz").)*?<div class="feedback"[^>]*>)'
+                    text, count = re.subn(pattern + r'(?:<a class="quiz-recap"[^>]*>.*?</a>)?',
+                                          lambda m: m[1] + marker, text, flags=re.S)
+                    if count != 1:
+                        raise ValueError(f'Missing quiz feedback in lecture {number}: {i}')
         else:
             for q in data['questions']:
                 i = int(q['id'].split('q')[-1])

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="第十一讲课后回顾：从自发辐射与原子寿命，看到光腔中激发的转移。">
+  <title>第十一讲 · 视频回顾 | 量子光学</title>
+  <link rel="stylesheet" href="../site.css?v=title-enter-3">
+  <style>
+    .video-heading {
+      padding: clamp(28px, 5vw, 56px) 0 24px;
+      border-bottom: 2px solid var(--deep);
+    }
+    .video-heading h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 12px; }
+    .video-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      padding: 28px 0 44px;
+    }
+    .video-list h2 { font-size: 1.2rem; }
+    .video-list p { color: var(--muted); margin: 6px 0 14px; }
+    .video-list video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--deep);
+    }
+    @media (min-width: 781px) {
+      .video-list { row-gap: 0; }
+      .video-list > section {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+      }
+    }
+    @media (max-width: 780px) {
+      .video-list { grid-template-columns: 1fr; }
+    }
+  </style>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body>
+  <a class="skip" href="#main">跳至视频</a>
+  <header>
+    <div class="shell topbar">
+      <a class="brand" href="../index.html" aria-label="量子光学课程首页">
+        <img src="../assets/csu-logo.png" alt="中南大学"><span>课程资料</span>
+      </a>
+      <nav aria-label="课程资料">
+        <a href="../index.html#lecture11">返回第十一讲资料</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <div class="video-heading">
+      <p class="eyebrow">第十一讲 · 原子辐射与电磁环境</p>
+      <h1>课后回顾视频</h1>
+      <p class="lede">先跟随探测器记录一次次发射，再把原子放进光腔，观察同一份激发怎样在原子、腔内与腔外之间转移。</p>
+    </div>
+    <div class="video-list">
+      <section data-note-section="s5" data-next="s6" data-next-label="寿命与自然线宽" data-prompt="观察每次发射怎样让存活阶梯下降，再从重复制备的结果读出寿命。">
+        <h2 id="lifetime-title">自发辐射与原子寿命</h2>
+        <p>3 分 30 秒 · 观察每次发射怎样让存活阶梯下降，再从重复制备的结果读出寿命。</p>
+        <video controls playsinline preload="none" aria-labelledby="lifetime-title"
+               src="../slides/assets/video/lecture11/atomic-lifetime.mp4?v=bab503e6"
+               poster="../slides/assets/video/lecture11/atomic-lifetime.jpg"></video>
+      </section>
+      <section data-note-section="s10" data-next="recap" data-next-label="本讲小结" data-prompt="比较快泄漏腔和低损耗腔，看看原子布居下降后，激发何时还能回到原子。">
+        <h2 id="cavity-title">光腔中的原子辐射</h2>
+        <p>4 分 23 秒 · 比较快泄漏腔和低损耗腔，看看原子布居下降后，激发何时还能回到原子。</p>
+        <video controls playsinline preload="none" aria-labelledby="cavity-title"
+               src="../slides/assets/video/lecture11/cavity-emission.mp4"
+               poster="../slides/assets/video/lecture11/cavity-emission.jpg"></video>
+      </section>
+    </div>
+  </main>
+  <footer><div class="shell"><span>中南大学 · 量子光学 · 2026 秋季</span><a href="../index.html#lecture11">返回第十一讲资料 ↑</a></div></footer>
+  <script>
+    const recapVideos = document.querySelectorAll('.video-list video');
+    for (const video of recapVideos) {
+      video.addEventListener('play', () => {
+        if (video.paused) return;
+        for (const other of recapVideos) {
+          if (other !== video && !other.paused) other.pause();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

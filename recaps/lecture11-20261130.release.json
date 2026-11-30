@@ -1,0 +1,28 @@
+{
+  "lecture": 11,
+  "date": "2026-11-30",
+  "authorization": "教师要求在课程主页发布第十一讲课后回顾和本次课堂答题情况。",
+  "scope": "11 月 30 日正式课堂七轮匿名汇总、逐题复盘、视频回顾及讲义入口。",
+  "dimensions": {
+    "understanding": "passed",
+    "physics": "passed",
+    "data": "passed",
+    "visuals": "passed",
+    "browser_operation": "passed"
+  },
+  "evidence_summary": {
+    "understanding": "本科生视角顺序冷读七题；复核发射权重、条件概率、累计发射概率和全宽计算。对半高点的位置与全宽补充说明。",
+    "physics": "核对产生算符权重、指数条件存活、布居读图、角频率到普通频率换算及模式密度的耦合加权。",
+    "data": "从正式课堂导出独立按每轮账号及提交时间去重，逐份比对选项与判分。12 个账号、7 轮、78 次提交、66 份正确。公开数据仅含逐题计数。",
+    "visuals": "桌面 1280 像素及手机 375 像素检查分布图、读图题、公式与视频页。读图题同时列出两处曲线读数。",
+    "browser_operation": "实际点击正确率总览、作答自查、跳转讲义，核对题图与七个选项分布。两段视频均实际起播。"
+  },
+  "sources": {
+    "recaps/lecture11-20261130.json": "dff83c5167ed05364615f9acc987757f052bab6de5ccd2e4f2027728dfc0db77",
+    "recaps/lecture11-20261130.editorial.json": "20d80a3e13ac5192ed1114ea2cd0926ee08f5a8ba642c3489785020f34b941ee",
+    "scripts/recaps.py": "bd886da17a6cd770b0dadc37db2323ddd8483a08ef4196d1f769d87fd0b9870d",
+    "recaps/review.css": "b82df125e545532d4e711a6a7fbee11d1e1d822c64898f16fc3b6d9dfaa215bb",
+    "recaps/review.js": "41f7a3d7a5d6fa626ce778470a2e8f22540f5c8b3a1cea076caf3926c630feb9"
+  },
+  "html_sha256": "9ceba4daa36ba5b2984a8b53dccbfa93e4acdd2143d6c30609e707b5d06c6da0"
+}

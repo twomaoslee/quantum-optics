@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "updated_at": "2026-11-30T01:54:39+08:00",
+  "updated_at": "2026-11-30T12:01:11+08:00",
   "documents": [
     {
       "id": "outline",
@@ -116,11 +116,11 @@
       "id": "lecture11",
       "title": "原子辐射与电磁环境：从自发辐射到腔中发射",
       "source": "notes/lecture11.html",
-      "source_sha256": "ee22d6e5a82dafd03e582612864cec7af665090db642460b35a8d891e8f45129",
+      "source_sha256": "01ce9e0d91f8bd66b3da2ffae384ea6c3e3e8b04709a695285bb51921fed1308",
       "text": "text/lecture11.txt",
-      "text_sha256": "09a94f81fabb96f3e4fff1ef69fdabbf2281d5ae104a5c37bfdac05c937141a5",
-      "file_sha256": "3bf7ef976b0b23141539ec67819b7339bfc47682639c4a487d99826e9884904e",
-      "updated_at": "2026-11-30T01:54:39+08:00"
+      "text_sha256": "1d02b4c6bb1fa5ffbf22c29bf1e856ed54004e7b7e6dd19e30668d70aef9e010",
+      "file_sha256": "ab3f8a1ced1fa30ed9bae8353037f2e296e856fe0b4b74c9aecc516badc77439",
+      "updated_at": "2026-11-30T12:01:11+08:00"
     }
   ]
 }
