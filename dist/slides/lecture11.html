@@ -633,7 +633,7 @@ body:has(.qo-classroom-inline.present:not(.qo-classroom-results)) .reveal .contr
 .reveal .s-body .columns{align-items:stretch}
 .reveal .s-body .columns>.column>.block{height:100%}
 
-.reveal .lecture-slide.section-index .s-body{justify-content:stretch}
+.reveal .lecture-slide.section-index .s-body{justify-content:stretch;grid-template-rows:auto auto;align-content:center;gap:24px}
 .reveal .section-index .section-index-list{display:grid;grid-auto-rows:minmax(0,1fr);height:342px;gap:4px}
 .reveal .section-index a.section-entry{min-height:0;padding:6px 24px}
 .reveal .guide-steps{grid-template-columns:1fr 1fr;grid-auto-flow:row;gap:28px 34px!important}
@@ -838,7 +838,7 @@ content:"";height:.8em;background:linear-gradient(to right,#5285a2 var(--remaini
 .reveal #l11-exponential .at-start {--remaining:100%}
 .reveal #l11-exponential .after-one {--remaining:80%}
 .reveal #l11-exponential .after-two {--remaining:64%}
-.reveal #l11-exponential .decay-law {margin-top:auto}
+.reveal #l11-exponential .decay-law {margin-top:14px}
 .reveal #l11-exponential .decay-law .equation {margin:10px 0 14px}
 .reveal #l11-lifetime .s-body {gap:16px}
 .reveal #l11-lifetime .lifetime-read {
@@ -849,7 +849,7 @@ display:grid;grid-template-columns:1fr 1.04fr;gap:28px;align-items:start;
 .reveal #l11-lifetime .lifetime-graph img {display:block;width:100%;height:auto}
 .reveal #l11-lifetime .lifetime-emitted {padding:12px 0;border-top:1px solid #bdccd6;border-bottom:1px solid #bdccd6}
 .reveal #l11-lifetime .lifetime-emitted p+p {margin-top:7px}
-.reveal #l11-lifetime .lifetime-window {margin-top:auto}
+.reveal #l11-lifetime .lifetime-window {margin-top:14px}
 .reveal #l11-lifetime .lifetime-window .result {margin-top:12px}
 .reveal .spread .visual .lab .legend{line-height:1.3}
 .reveal .check-prompt{color:#344958;border-top:1px solid #b8c9d3;padding-top:9px}
@@ -938,10 +938,11 @@ border:solid #ae631e;border-width:4px 4px 0 0;transform:rotate(-45deg);
 .reveal #l11-nav-vac .s-body > .prep-models {display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .reveal #l11-nav-vac .prep-models > div {border-top:2px solid #b8c8d4;padding-top:9px}
 .reveal #l11-nav-vac .prep-models p + p {margin-top:5px}
-.reveal #l11-vac-emission .coupling-law .equation {margin:12px 0 0}
+.reveal #l11-vac-emission .coupling-law .equation {margin:16px 0 0;text-align:left}
+.reveal #l11-vac-emission .coupling-law mjx-container[display="true"] {text-align:left}
 .reveal #l11-vac-operators .operator-pair {display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.reveal #l11-vac-operators .operator-pair > div {border-top:2px solid #b8c8d4;padding:14px 0}
-.reveal #l11-vac-operators .operator-pair .equation {margin:14px 0 0}
+.reveal #l11-vac-operators .operator-pair > div {border-top:2px solid #b8c8d4;padding:16px 0 4px}
+.reveal #l11-vac-operators .operator-pair .equation {margin:10px 0 0}
 .reveal #l11-q9 .s-body .rank-answer .rankplot{height:136px}
 .reveal #l11-channels .two-paths>.block:last-child .equation{transform:translateY(10px)}
 .reveal #l11-cavity-factors .plot-names,.reveal #l11-cavity-factors #purcell{display:grid;grid-template-columns:1fr 1fr 1fr;gap:17px}
@@ -967,7 +968,6 @@ border:solid #ae631e;border-width:4px 4px 0 0;transform:rotate(-45deg);
 .reveal .yield-pair {display:grid; grid-template-columns:1fr 1fr; gap:24px;}
 .reveal .yield-pair .block {display:grid;grid-template-rows:auto 1fr auto;gap:16px}
 .reveal .yield-pair .block :is(p,h3) {margin:0}
-.reveal #l11-where .s-body {justify-content:space-between;gap:14px}
 .reveal #l11-q9 .s-body .rank-answer {grid-template-columns:1.55fr 1fr;align-items:center}
 .reveal #l11-q9 .rank-answer .result {grid-column:1}
 .reveal #l11-q9 .rank-answer > :last-child {grid-column:2}
@@ -1036,7 +1036,7 @@ body.media-window-mode .reveal .is-presenting > :is(video,iframe) {flex:1;min-he
 .reveal #l11-amplitudes .s-body {gap:14px}
 .reveal #l11-amplitudes .mode-alternatives {
 display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;
-gap:74px;margin:48px 0 26px;
+gap:74px;margin:24px 0 14px;
 }
 .reveal #l11-amplitudes .mode-alternatives > div {position:relative}
 .reveal #l11-amplitudes .mode-alternatives > div::after {
@@ -1067,7 +1067,7 @@ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(
 .reveal #l11-nav-tau .trial-reading {grid-row:3}
 .reveal #l11-nav-tau .result {grid-row:4}
 .reveal #l11-nav-tau .records-board {display:grid;grid-template-columns:2.6fr 1fr;gap:28px;align-items:center}
-.reveal #l11-nav-tau .records-board .viz > svg {display:block;width:100%;height:auto;max-height:306px}
+.reveal #l11-nav-tau .records-board .viz > svg {display:block;width:100%;height:auto;max-height:298px}
 .reveal #l11-nav-tau .records-summary {border-left:2px solid #c3d2db;padding-left:26px;font-size:27px;line-height:1.3}
 .reveal #l11-nav-tau .records-time {margin-bottom:16px;font-variant-numeric:tabular-nums}
 .reveal #l11-nav-tau #record-share {display:block;font-size:46px;color:#165977;margin:4px 0 14px}
@@ -1122,7 +1122,7 @@ grid-template-rows:auto auto auto 1fr;column-gap:32px;align-items:start;position
 .reveal #l11-q10 .question {display:grid;grid-template-columns:1.1fr 1fr;gap:9px 16px;align-items:center}
 .reveal #l11-q10 .question > :is(.rebound,.mc-options) {grid-column:1/-1}
 .reveal #l11-q10 .observations img {width:100%;height:auto}
-.reveal :is(#l11-variance,#l11-correlation,#l11-schrodinger,#l11-normalization,#l11-purcell-factor,#l11-loss-equations,#l11-rate,#l11-lorentz,#l11-golden-rule) .s-body {justify-content:space-between;gap:12px}
+.reveal :is(#l11-schrodinger,#l11-rate,#l11-lorentz,#l11-golden-rule) .s-body {justify-content:space-between;gap:12px}
 .reveal #l11-finite-time .experiment-board .viz>svg {max-height:257px}
 .reveal #l11-decay-lab .s-body {justify-content:space-between;gap:12px}
 .reveal #l11-decay-lab .decay-comparison {
@@ -1172,11 +1172,6 @@ grid-template-rows:auto auto auto auto;gap:12px 30px;align-content:space-between
 .reveal #l11-spectral-weight .visual {grid-column:2;grid-row:1/5}
 .reveal #l11-spectral-weight .s-body > :is(.finding,.check-prompt,.check-work) {grid-column:1}
 .reveal #l11-spectral-weight .visual .viz>svg {max-height:280px}
-.reveal #l11-nav-line .s-body,
-.reveal #l11-nav-return .s-body {
-gap:14px;
-justify-content:space-between;
-}
 .reveal #l11-nav-line .line-envelope {
 align-items:center;
 grid-template-columns:1fr 1.08fr;
@@ -1199,7 +1194,7 @@ border-block:1px solid #bac9d3;
 .reveal #l11-wait-mean:not(:has(.waiting-area.visible)) :is(.waiting-fill, #cumulative-read) {
 visibility:hidden;
 }
-.reveal :is(#l11-vac-emission,#l11-vac-operators,#l11-yield-law,#l11-phase-vectors,#l11-move,#l11-rotate-lab,#l11-loss-lab,#l11-loss-scan,#l11-cavity-factors) .s-body {
+.reveal :is(#l11-loss-lab,#l11-loss-scan,#l11-cavity-factors) .s-body {
 justify-content:space-between;gap:14px;
 }
 .reveal .balance-reading {display:grid;gap:9px}
@@ -1209,7 +1204,6 @@ justify-content:space-between;gap:14px;
 .reveal .case-viz svg {display:block;width:100%;height:auto}
 .reveal #l11-phase-vectors .phase-demo {display:grid;gap:10px}
 .reveal #l11-phase-vectors .phase-tool,#l11-phase-vectors .phase-demo p {margin:0}
-.reveal #l11-phase-check .s-body {justify-content:space-between;gap:12px}
 .reveal .phase-cases {display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .reveal .phase-cases > div {border-top:2px solid #bbcbd5;padding-top:10px}
 .reveal #l11-cavity-factors .lab {position:relative}
@@ -1221,6 +1215,47 @@ justify-content:space-between;gap:14px;
 .reveal #l11-q5:has(.quiz-reveal.visible) img.after,
 .reveal #l11-q10:has(.rebound.visible) img.after,
 .reveal #l11-lifetime:has(.lifetime-value.visible) img.after {visibility:visible}
+
+.reveal :is(#l11-vac-emission, #l11-vac-operators, #l11-yield-law, #l11-move, #l11-phase-check) > .s-body {
+justify-content:safe center; gap:30px; padding-bottom:24px;
+}
+.reveal :is(#l11-vac-emission, #l11-vac-operators, #l11-yield-law, #l11-move, #l11-phase-check) > .s-body > .result {margin-top:0}
+.reveal :is(#l11-variance, #l11-correlation, #l11-where, #l11-phase-vectors, #l11-rotate-lab, #l11-normalization, #l11-purcell-factor, #l11-loss-equations, #l11-nav-line, #l11-nav-return, #l11-stim-lab, #l11-mode-window) > .s-body {
+justify-content:safe center; gap:22px; padding-bottom:24px;
+}
+.reveal :is(#l11-variance, #l11-correlation, #l11-where, #l11-phase-vectors, #l11-rotate-lab, #l11-normalization, #l11-purcell-factor, #l11-loss-equations, #l11-nav-line, #l11-nav-return, #l11-stim-lab, #l11-mode-window) > .s-body > .result {margin-top:0}
+.reveal #l11-vac-operators .operator-pair .fragment {margin-top:16px}
+.reveal #l11-phase-check .phase-integral .equation,
+.reveal #l11-yield-law :is(.yield-density,.yield-integral) .equation {margin:10px 0 0}
+
+.reveal #l11-nav-tau .batch-readings {display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:26px}
+.reveal #l11-nav-tau .batch-readings p {margin:0;white-space:nowrap}
+.reveal #l11-nav-tau .batch-readings span:is(.batch-first,.batch-second,.batch-many)::before {
+content:"";display:inline-block;width:26px;border-top:4px solid #3979b9;vertical-align:middle;margin-right:7px
+}
+.reveal #l11-nav-tau .batch-readings .batch-second::before {border-color:#bf6c2b!important;border-top-style:dashed!important}
+.reveal #l11-nav-tau .batch-readings .batch-many::before {border-color:#268476!important}
+.reveal .trials-tool .batch-curves path {display:none}
+.reveal .trials-tool:is([data-comparison="2"],[data-comparison="3"]) :is(.first-full,.second-stair),
+.reveal .trials-tool[data-comparison="3"] .many-stair {display:inline}
+.reveal #l11-nav-tau .records-toolbar button[hidden] {display:none}
+.reveal #l11-overlap .s-body {display:flex;flex-direction:column;justify-content:safe center;gap:10px}
+.reveal #l11-overlap .overlap-stages {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.reveal #l11-overlap .overlap-stages>div {display:grid;grid-template-rows:auto 108px 66px auto auto;align-items:start;gap:4px;border-top:2px solid #acbecb;padding-top:9px}
+.reveal #l11-overlap .overlap-stages p {margin:0}
+.reveal #l11-overlap .overlap-stages>div:first-child>p:nth-of-type(2),
+.reveal #l11-overlap .overlap-control,.reveal #l11-overlap .overlap-values {font-size:25px;line-height:1.28}
+.reveal #l11-overlap .overlap-scene svg {display:block;width:100%;height:103px}
+.reveal #l11-overlap .overlap-control {display:block}
+.reveal #l11-overlap .overlap-control input {display:block;width:100%;margin:10px 0 0;accent-color:#146d96}
+.reveal #l11-overlap .overlap-control output {float:right;font-variant-numeric:tabular-nums}
+.reveal #l11-overlap .overlap-values>div {display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.reveal #l11-overlap .overlap-values {border-top:1px solid #bccbd4}
+.reveal #l11-overlap .s-body>.result {margin:0}
+.reveal #l11-nav-tau .batch-readings {align-items:start}
+.reveal #l11-nav-tau .batch-readings>div>p:last-child {font-size:24px;margin:5px 0 0}
+.reveal #l11-nav-tau .batch-readings>div:first-child>p:first-child {margin:0}
+.reveal #l11-overlap .overlap-values+p {font-size:25px;margin-top:5px}
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -1854,7 +1889,8 @@ margin-right: 0; }
 <p><span class="state-key">实点标出联合初态 <span class="math inline">\(|e,0\rangle\)</span>。</span></p>
 </div>
 <div class="fragment coupling-law">
-<p>取一个与原子耦合的近共振模式，耦合强度为 <span class="math inline">\(g\)</span>。哪一项能改变 <span class="math inline">\(|e,0\rangle\)</span>？ <span class="math display">\[H_{\rm int}=\hbar g\,(a\sigma_+ + a^\dagger\sigma_-).\]</span></p>
+<p>取一个与原子耦合的近共振模式，耦合强度为 <span class="math inline">\(g\)</span>。哪一项能改变 <span class="math inline">\(|e,0\rangle\)</span>？</p>
+<div class="equation"><span class="math display">\[H_{\rm int}=\hbar g\,(a\sigma_+ + a^\dagger\sigma_-).\]</span></div>
 </div>
 </div>
 </section>
@@ -1866,17 +1902,21 @@ margin-right: 0; }
 <p>初态为 <span class="math inline">\(|e,0\rangle\)</span>。把相互作用中的两项分别作用到原子和场，各得到什么？</p>
 <div class="operator-pair">
 <div>
-<p><strong>吸收项</strong>　原子升一级，场少一个光子</p>
+<p><strong>吸收项</strong></p>
+<p>原子升一级，场少一个光子</p>
 <p><span class="operand-task">分别求 <span class="math inline">\(\sigma_+|e\rangle\)</span> 和 <span class="math inline">\(a|0\rangle\)</span>。</span></p>
 <div class="fragment" data-fragment-index="0">
-<p>真空中没有光子可供湮灭。 <span class="math display">\[a\sigma_+|e,0\rangle=0.\]</span></p>
+<p>真空中没有光子可供湮灭。</p>
+<div class="equation"><span class="math display">\[a\sigma_+|e,0\rangle=0.\]</span></div>
 </div>
 </div>
 <div>
-<p><strong>发射项</strong>　原子降一级，场多一个光子</p>
+<p><strong>发射项</strong></p>
+<p>原子降一级，场多一个光子</p>
 <p><span class="operand-task">分别求 <span class="math inline">\(\sigma_-|e\rangle\)</span> 和 <span class="math inline">\(a^\dagger|0\rangle\)</span>。</span></p>
 <div class="fragment" data-fragment-index="0">
-<p>原子退到基态，场中出现一个光子。 <span class="math display">\[a^\dagger\sigma_-|e,0\rangle=|g,1\rangle.\]</span></p>
+<p>原子退到基态，场中出现一个光子。</p>
+<div class="equation"><span class="math display">\[a^\dagger\sigma_-|e,0\rangle=|g,1\rangle.\]</span></div>
 </div>
 </div>
 </div>
@@ -1922,7 +1962,8 @@ margin-right: 0; }
 <p>湮灭项给零，产生项留下一个光子：<span class="math inline">\(\hat E|0\rangle=E_0|1\rangle\)</span>。</p>
 </div>
 <div class="fragment">
-<p>投影回真空，得到平均场 <span class="math inline">\(\langle0|\hat E|0\rangle=0\)</span>。投影到单光子态，得到 <span class="math inline">\(\langle1|\hat E|0\rangle=E_0\)</span>。</p>
+<p>投影回真空，得到平均场 <span class="math inline">\(\langle0|\hat E|0\rangle=0\)</span>。<br>
+投影到单光子态，得到 <span class="math inline">\(\langle1|\hat E|0\rangle=E_0\)</span>。</p>
 </div>
 <div class="fragment">
 <p><span class="math inline">\(\hat E\)</span> 厄米且平均场为零，所以 <span class="math inline">\((\Delta E)^2_{\rm vac}=\langle0|\hat E^2|0\rangle=\Vert\hat E|0\rangle\Vert^2=E_0^2\)</span>。</p>
@@ -2043,7 +2084,7 @@ margin-right: 0; }
 <h1>从发射记录读出寿命</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 11　原子辐射与电磁环境</span><a href="#/l11-index-vac" class>真空发射</a><a href="#/l11-index-tau" class="active">发射与寿命</a><a href="#/l11-index-line" class>自然线宽</a><a href="#/l11-index-cavity" class>腔中发射</a><a href="#/l11-index-return" class>激发交换</a></nav>
 <div class="s-body">
-<p>同一原子独立激发八次。只考虑单向辐射，理想探测记录已扣除光的传播时间。</p>
+<p>同一原子独立激发八次，理想探测首次发射。关光 <span class="math inline">\(4\,\mathrm{ns}\)</span> 时，哪些制备还没有发射？</p>
 <figure class="course-interactive lab trials-tool">
   <div class="records-board">
     <div id="sample-records" class="viz"></div>
@@ -2059,16 +2100,32 @@ margin-right: 0; }
     <button type="button" id="record-play">播放</button>
     <button type="button" id="record-next">下一次发射</button>
     <button type="button" id="records-reset">回到起点</button>
+    <button type="button" id="batch-redraw">重新抽样</button>
     <output id="record-count" aria-live="polite"></output>
   </div>
-  <figcaption>同一原子八次独立制备的示意记录。橙点标出光子发射时刻。上图每越过一个点，下图在同一时刻降一级。</figcaption>
+  <figcaption>同一原子八次独立制备的示意记录。橙点标出光子发射时刻。下图保留首批阶梯，并逐步叠加同一寿命下另外八次和八百次模拟的存活比例。</figcaption>
 </figure>
 
-<div class="fragment trial-reading">
-<p>在 <span class="math inline">\(4\,\mathrm{ns}\)</span> 处，第 2、4、6 次尚未发射。每越过一个发射点，阶梯下降 <span class="math inline">\(1/8\)</span>。</p>
+<div class="batch-readings">
+<div class="fragment trial-reading" data-fragment-index="0">
+<p><strong><span class="math inline">\(4\,\mathrm{ns}\)</span> 时</strong>　<span class="batch-first">首批 8 次</span>　<span class="math inline">\(3/8\)</span></p>
+<p>再做八次，还会剩三次吗？</p>
 </div>
-<div class="fragment result">
-<p>时刻 <span class="math inline">\(t\)</span> 若还有 <span class="math inline">\(m\)</span> 次未发射，样本比例 <span class="math inline">\(m/8\)</span> 就给出了激发态布居 <span class="math inline">\(P_e(t)\)</span> 的估计。</p>
+<div class="fragment batch-small" data-fragment-index="1">
+<span class="batch-second">模拟 8 次</span>　
+<output id="batch-small-share">
+</output>
+<p>增至 800 次，阶梯会怎样变？</p>
+</div>
+<div class="fragment batch-large" data-fragment-index="2">
+<span class="batch-many">模拟 800 次</span>　
+<output id="batch-large-share">
+</output>
+<p>每次发射，阶梯只降 <span class="math inline">\(1/800\)</span>。</p>
+</div>
+</div>
+<div class="fragment result" data-fragment-index="3">
+<p>时刻 <span class="math inline">\(t\)</span> 尚未发射的比例估计激发态布居 <span class="math inline">\(P_e(t)\)</span>。独立制备越多，抽样波动通常越小。</p>
 </div>
 </div>
 
@@ -2078,7 +2135,7 @@ margin-right: 0; }
 <h1>恒定的条件衰减率怎样给出指数律</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 11　原子辐射与电磁环境</span><a href="#/l11-index-vac" class>真空发射</a><a href="#/l11-index-tau" class="active">发射与寿命</a><a href="#/l11-index-line" class>自然线宽</a><a href="#/l11-index-cavity" class>腔中发射</a><a href="#/l11-index-return" class>激发交换</a></nav>
 <div class="s-body">
-<p>取等长的时间段。每一段开始时，仍在激发态的原子各有 <span class="math inline">\(20\%\)</span> 的概率在这一段内退激。</p>
+<p>设时间段等长，每段开始时仍在激发态的原子各有 <span class="math inline">\(20\%\)</span> 的概率在这一段内退激。</p>
 <div class="decay-example">
 <p><strong>初始</strong>　100 个原子全部激发。第一段预计有多少个退激？</p>
 <p><span class="decay-bar at-start">100 个</span></p>
@@ -2295,10 +2352,12 @@ margin-right: 0; }
 <div class="s-body">
 <p>总率固定时，布居仍是 <span class="math inline">\(P_e(t)=e^{-\Gamma t}\)</span>。哪一部分退激对光子计数有贡献？</p>
 <div class="fragment yield-density" data-fragment-index="0">
-<p>记总率为 <span class="math inline">\(\Gamma\)</span>，辐射份额为 <span class="math inline">\(\eta=\Gamma_r/\Gamma\)</span>。辐射事件的密度为 <span class="math inline">\(p_r(t)=\Gamma_rP_e(t)\)</span>。</p>
+<p>记总率为 <span class="math inline">\(\Gamma\)</span>，辐射份额为 <span class="math inline">\(\eta=\Gamma_r/\Gamma\)</span>。辐射事件的密度为</p>
+<div class="equation"><span class="math display">\[p_r(t)=\Gamma_rP_e(t).\]</span></div>
 </div>
 <div class="fragment yield-integral" data-fragment-index="1">
-<p>从制备时刻累加到 <span class="math inline">\(t\)</span>，<span class="math inline">\(F_r(t)=\int_0^t\Gamma_rP_e(t&#39;)dt&#39;=\eta(1-e^{-\Gamma t})\)</span>。</p>
+<p>从制备时刻累加到 <span class="math inline">\(t\)</span>，得到累计发射概率</p>
+<div class="equation"><span class="math display">\[F_r(t)=\int_0^t\Gamma_rP_e(t&#39;)dt&#39;=\eta(1-e^{-\Gamma t}).\]</span></div>
 </div>
 <div class="fragment result" data-fragment-index="2">
 <p>同一总率给出同一寿命 <span class="math inline">\(\tau=1/\Gamma\)</span>。最终的光子产额等于辐射份额 <span class="math inline">\(\eta\)</span>。</p>
@@ -2343,7 +2402,7 @@ margin-right: 0; }
 <p>关掉激光、记录光子、画出寿命曲线。哪一步需要重复制备？</p>
 <div class="video-frame">
 <span class="fragment video-play-step" data-fragment-index="0" aria-hidden="true"></span>
-<video data-external="1" controls playsinline preload="metadata" poster="assets/video/lecture11/atomic-lifetime.jpg" src="assets/video/lecture11/atomic-lifetime.mp4" aria-label="自发辐射与原子寿命"></video>
+<video data-external="1" controls playsinline preload="metadata" poster="assets/video/lecture11/atomic-lifetime.jpg" src="assets/video/lecture11/atomic-lifetime.mp4?v=bab503e6" aria-label="自发辐射与原子寿命"></video>
 <button type="button" class="video-launch" aria-label="播放《自发辐射与原子寿命》">▶ 播放短片 · 3分30秒</button>
 </div>
 <div class="fragment result" data-fragment-index="1">
@@ -2469,7 +2528,10 @@ margin-right: 0; }
 <nav class="s-nav"><span class="lecture-label">量子光学 / 11　原子辐射与电磁环境</span><a href="#/l11-index-vac" class>真空发射</a><a href="#/l11-index-tau" class>发射与寿命</a><a href="#/l11-index-line" class="active">自然线宽</a><a href="#/l11-index-cavity" class>腔中发射</a><a href="#/l11-index-return" class>激发交换</a></nav>
 <div class="s-body">
 <p>两个真空模式与原子的耦合强度相同。一个共振，一个远失谐；它们的发射权重也相同吗？</p>
-<p>把 <span class="math inline">\(c_e(t)=e^{-\Gamma t/2}e^{-i\omega_0t}\)</span> 代入上页积分，比较两种失谐 <span class="math inline">\(\delta_k=\omega_k-\omega_0\)</span>。 <span class="math display">\[b_k(T)=-ig_k\int_0^T e^{-\Gamma t/2}e^{i\delta_k t}\,dt.\]</span></p>
+<div class="phase-integral">
+<p>把 <span class="math inline">\(c_e(t)=e^{-\Gamma t/2}e^{-i\omega_0t}\)</span> 代入上页积分，比较两种失谐 <span class="math inline">\(\delta_k=\omega_k-\omega_0\)</span>。</p>
+<div class="equation"><span class="math display">\[b_k(T)=-ig_k\int_0^T e^{-\Gamma t/2}e^{i\delta_k t}\,dt.\]</span></div>
+</div>
 <div class="fragment phase-cases">
 <div>
 <p><strong>共振</strong>　<span class="math inline">\(\delta_k=0\)</span>，相位因子恒为 <span class="math inline">\(1\)</span>。各时刻贡献同向。</p>
@@ -2711,35 +2773,50 @@ margin-right: 0; }
 <h1>原子位置、偶极方向与模式体积</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 11　原子辐射与电磁环境</span><a href="#/l11-index-vac" class>真空发射</a><a href="#/l11-index-tau" class>发射与寿命</a><a href="#/l11-index-line" class>自然线宽</a><a href="#/l11-index-cavity" class="active">腔中发射</a><a href="#/l11-index-return" class>激发交换</a></nav>
 <div class="s-body">
-<div class="spread">
-<div class="explain">
-<p>先固定频率和偶极方向。沿同一驻波移动原子，从波腹走向波节，局域场强怎样变？</p>
-<div class="fragment">
-<p><strong>位置</strong>　真空平均场处处为零。场的方差随 <span class="math inline">\(|u(\mathbf r)|^2\)</span> 变化，从波腹的最大值降到波节处的零。</p>
+<p>同一腔模，真空平均电场为零。移动原子或转动偶极，当地场方差和耦合平方各怎样变？</p>
+<div class="overlap-stages course-interactive">
+<div>
+<p><strong>波腹处，偶极平行</strong></p>
+<div id="overlap-start" class="overlap-scene">
+
 </div>
-<div class="fragment">
-<p><strong>转动偶极</strong>　把原子固定在波腹。实跃迁偶极在电场偏振方向的投影为 <span class="math inline">\(|\mathbf d|\cos\theta\)</span>。</p>
+<p>两项读数分别以本列的值为单位。</p>
+<div id="overlap-start-values" class="overlap-values">
+
+</div>
+<p>向左移到 <span class="math inline">\(z=L/4\)</span>，哪项会变？</p>
+</div>
+<div class="fragment" data-fragment-index="0">
+<p><strong>移动原子，保持平行</strong></p>
+<div id="overlap-shift" class="overlap-scene">
+
+</div>
+<label class="overlap-control">位置 <span>\(z/L\)</span> <output id="overlap-z-out"></output><input aria-label="原子位置与腔长之比" type="range" id="overlap-z" min="0" max="0.5" step="0.01" value="0.25"></label>
+<div id="overlap-shift-values" class="overlap-values">
+
+</div>
+<p>保持此位置，偶极转到垂直呢？</p>
+</div>
+<div class="fragment" data-fragment-index="1">
+<p><strong>位置不动，转动偶极</strong></p>
+<div id="overlap-turn" class="overlap-scene">
+
+</div>
+<label class="overlap-control">偶极与偏振夹角 <output id="overlap-angle-out"></output><input aria-label="偶极与偏振的夹角（度）" type="range" id="overlap-angle" min="0" max="90" step="5" value="90"></label>
+<div id="overlap-turn-values" class="overlap-values">
+
+</div>
+<p>若场能量更集中，耦合呢？</p>
 </div>
 </div>
-<div class="visual">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzAgMjU3IiBmb250LWZhbWlseT0iUGluZ0ZhbmcgU0MsIHNhbnMtc2VyaWYiPjx0ZXh0IHg9IjYiIHk9IjIzIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMzNDRhNTkiPuW4puespuWPt+eahOaooeW8j+WHveaVsDwvdGV4dD48ZyBkYXRhLXNpemU9IjIxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTQgMjMpIj48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjM4LjExNSIgaGVpZ2h0PSIyMSIgcm9sZT0iaW1nIiBmb2N1c2FibGU9ImZhbHNlIiB2aWV3Qm94PSIwIC03NTAgMTgxNSAxMDAwIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgYXJpYS1oaWRkZW49InRydWUiIHg9IjAiIHk9Ii0xNS43NTAwMDAwMDAwMDAwMDIiIHN0eWxlPSIiPjxkZWZzPjxwYXRoIGlkPSJNSlgtNTIwLVRFWC1JLTFENDYyIiBkPSJNMjEgMjg3UTIxIDI5NSAzMCAzMThUNTUgMzcwVDk5IDQyMFQxNTggNDQyUTIwNCA0NDIgMjI3IDQxN1QyNTAgMzU4UTI1MCAzNDAgMjE2IDI0NlQxODIgMTA1UTE4MiA2MiAxOTYgNDVUMjM4IDI3VDI5MSA0NFQzMjggNzhMMzM5IDk1UTM0MSA5OSAzNzcgMjQ3UTQwNyAzNjcgNDEzIDM4N1Q0MjcgNDE2UTQ0NCA0MzEgNDYzIDQzMVE0ODAgNDMxIDQ4OCA0MjFUNDk2IDQwMkw0MjAgODRRNDE5IDc5IDQxOSA2OFE0MTkgNDMgNDI2IDM1VDQ0NyAyNlE0NjkgMjkgNDgyIDU3VDUxMiAxNDVRNTE0IDE1MyA1MzIgMTUzUTU1MSAxNTMgNTUxIDE0NFE1NTAgMTM5IDU0OSAxMzBUNTQwIDk4VDUyMyA1NVQ0OTggMTdUNDYyIC04UTQ1NCAtMTAgNDM4IC0xMFEzNzIgLTEwIDM0NyA0NlEzNDUgNDUgMzM2IDM2VDMxOCAyMVQyOTYgNlQyNjcgLTZUMjMzIC0xMVExODkgLTExIDE1NSA3UTEwMyAzOCAxMDMgMTEzUTEwMyAxNzAgMTM4IDI2MlQxNzMgMzc5UTE3MyAzODAgMTczIDM4MVExNzMgMzkwIDE3MyAzOTNUMTY5IDQwMFQxNTggNDA0SDE1NFExMzEgNDA0IDExMiAzODVUODIgMzQ0VDY1IDMwMlQ1NyAyODBRNTUgMjc4IDQxIDI3OEgyN1EyMSAyODQgMjEgMjg3WiIvPjxwYXRoIGlkPSJNSlgtNTIwLVRFWC1OLTI4IiBkPSJNOTQgMjUwUTk0IDMxOSAxMDQgMzgxVDEyNyA0ODhUMTY0IDU3NlQyMDIgNjQzVDI0NCA2OTVUMjc3IDcyOVQzMDIgNzUwSDMxNUgzMTlRMzMzIDc1MCAzMzMgNzQxUTMzMyA3MzggMzE2IDcyMFQyNzUgNjY3VDIyNiA1ODFUMTg0IDQ0M1QxNjcgMjUwVDE4NCA1OFQyMjUgLTgxVDI3NCAtMTY3VDMxNiAtMjIwVDMzMyAtMjQxUTMzMyAtMjUwIDMxOCAtMjUwSDMxNUgzMDJMMjc0IC0yMjZRMTgwIC0xNDEgMTM3IC0xNFQ5NCAyNTBaIi8+PHBhdGggaWQ9Ik1KWC01MjAtVEVYLUktMUQ0NjciIGQ9Ik0zNDcgMzM4UTMzNyAzMzggMjk0IDM0OVQyMzEgMzYwUTIxMSAzNjAgMTk3IDM1NlQxNzQgMzQ2VDE2MiAzMzVUMTU1IDMyNEwxNTMgMzIwUTE1MCAzMTcgMTM4IDMxN1ExMTcgMzE3IDExNyAzMjVRMTE3IDMzMCAxMjAgMzM5UTEzMyAzNzggMTYzIDQwNlQyMjkgNDQwUTI0MSA0NDIgMjQ2IDQ0MlEyNzEgNDQyIDI5MSA0MjVUMzI5IDM5MlQzNjcgMzc1UTM4OSAzNzUgNDExIDQwOFQ0MzQgNDQxUTQzNSA0NDIgNDQ5IDQ0Mkg0NjJRNDY4IDQzNiA0NjggNDM0UTQ2OCA0MzAgNDYzIDQyMFQ0NDkgMzk5VDQzMiAzNzdUNDE4IDM1OEw0MTEgMzQ5UTM2OCAyOTggMjc1IDIxNFQxNjAgMTA2TDE0OCA5NEwxNjMgOTNRMTg1IDkzIDIyNyA4MlQyOTAgNzFRMzI4IDcxIDM2MCA5MFQ0MDIgMTQwUTQwNiAxNDkgNDA5IDE1MVQ0MjQgMTUzUTQ0MyAxNTMgNDQzIDE0M1E0NDMgMTM4IDQ0MiAxMzRRNDI1IDcyIDM3NiAzMVQyNzggLTExUTI1MiAtMTEgMjMyIDZUMTkzIDQwVDE1NSA1N1ExMTEgNTcgNzYgLTNRNzAgLTExIDU5IC0xMUg1NEg0MVEzNSAtNSAzNSAtMlEzNSAxMyA5MyA4NFExMzIgMTI5IDIyNSAyMTRUMzQwIDMyMlEzNTIgMzM4IDM0NyAzMzhaIi8+PHBhdGggaWQ9Ik1KWC01MjAtVEVYLU4tMjkiIGQ9Ik02MCA3NDlMNjQgNzUwUTY5IDc1MCA3NCA3NTBIODZMMTE0IDcyNlEyMDggNjQxIDI1MSA1MTRUMjk0IDI1MFEyOTQgMTgyIDI4NCAxMTlUMjYxIDEyVDIyNCAtNzZUMTg2IC0xNDNUMTQ1IC0xOTRUMTEzIC0yMjdUOTAgLTI0NlE4NyAtMjQ5IDg2IC0yNTBINzRRNjYgLTI1MCA2MyAtMjUwVDU4IC0yNDdUNTUgLTIzOFE1NiAtMjM3IDY2IC0yMjVRMjIxIC02NCAyMjEgMjUwVDY2IDcyNVE1NiA3MzcgNTUgNzM4UTU1IDc0NiA2MCA3NDlaIi8+PC9kZWZzPjxnIHN0cm9rZT0iY3VycmVudENvbG9yIiBmaWxsPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMCIgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSI+PGcgZGF0YS1tbWwtbm9kZT0ibWF0aCI+PGcgZGF0YS1tbWwtbm9kZT0ibWkiPjx1c2UgZGF0YS1jPSIxRDQ2MiIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhsaW5rOmhyZWY9IiNNSlgtNTIwLVRFWC1JLTFENDYyIi8+PC9nPjxnIGRhdGEtbW1sLW5vZGU9Im1vIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NzIsMCkiPjx1c2UgZGF0YS1jPSIyOCIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhsaW5rOmhyZWY9IiNNSlgtNTIwLVRFWC1OLTI4Ii8+PC9nPjxnIGRhdGEtbW1sLW5vZGU9Im1pIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NjEsMCkiPjx1c2UgZGF0YS1jPSIxRDQ2NyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhsaW5rOmhyZWY9IiNNSlgtNTIwLVRFWC1JLTFENDY3Ii8+PC9nPjxnIGRhdGEtbW1sLW5vZGU9Im1vIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDI2LDApIj48dXNlIGRhdGEtYz0iMjkiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bGluazpocmVmPSIjTUpYLTUyMC1URVgtTi0yOSIvPjwvZz48L2c+PC9nPjwvc3ZnPjwvZz48dGV4dCB4PSI2IiB5PSIxNTMiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzM0NGE1OSI+5b2S5LiA5YyW55yf56m655S15Zy65pa55beuPC90ZXh0PjxnIGRhdGEtc2l6ZT0iMjEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxNiAxNTMpIj48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjU4Ljk1OTYiIGhlaWdodD0iMjMuODExOTAwMDAwMDAwMDA1IiByb2xlPSJpbWciIGZvY3VzYWJsZT0iZmFsc2UiIHZpZXdCb3g9IjAgLTg4My45IDI4MDcuNiAxMTMzLjkiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBhcmlhLWhpZGRlbj0idHJ1ZSIgeD0iMCIgeT0iLTE4LjU2MTkiIHN0eWxlPSIiPjxkZWZzPjxwYXRoIGlkPSJNSlgtNTIxLVRFWC1OLTdDIiBkPSJNMTM5IC0yNDlIMTM3UTEyNSAtMjQ5IDExOSAtMjM1VjI1MUwxMjAgNzM3UTEzMCA3NTAgMTM5IDc1MFExNTIgNzUwIDE1OSA3MzVWLTIzNVExNTEgLTI0OSAxNDEgLTI0OUgxMzlaIi8+PHBhdGggaWQ9Ik1KWC01MjEtVEVYLUktMUQ0NjIiIGQ9Ik0yMSAyODdRMjEgMjk1IDMwIDMxOFQ1NSAzNzBUOTkgNDIwVDE1OCA0NDJRMjA0IDQ0MiAyMjcgNDE3VDI1MCAzNThRMjUwIDM0MCAyMTYgMjQ2VDE4MiAxMDVRMTgyIDYyIDE5NiA0NVQyMzggMjdUMjkxIDQ0VDMyOCA3OEwzMzkgOTVRMzQxIDk5IDM3NyAyNDdRNDA3IDM2NyA0MTMgMzg3VDQyNyA0MTZRNDQ0IDQzMSA0NjMgNDMxUTQ4MCA0MzEgNDg4IDQyMVQ0OTYgNDAyTDQyMCA4NFE0MTkgNzkgNDE5IDY4UTQxOSA0MyA0MjYgMzVUNDQ3IDI2UTQ2OSAyOSA0ODIgNTdUNTEyIDE0NVE1MTQgMTUzIDUzMiAxNTNRNTUxIDE1MyA1NTEgMTQ0UTU1MCAxMzkgNTQ5IDEzMFQ1NDAgOThUNTIzIDU1VDQ5OCAxN1Q0NjIgLThRNDU0IC0xMCA0MzggLTEwUTM3MiAtMTAgMzQ3IDQ2UTM0NSA0NSAzMzYgMzZUMzE4IDIxVDI5NiA2VDI2NyAtNlQyMzMgLTExUTE4OSAtMTEgMTU1IDdRMTAzIDM4IDEwMyAxMTNRMTAzIDE3MCAxMzggMjYyVDE3MyAzNzlRMTczIDM4MCAxNzMgMzgxUTE3MyAzOTAgMTczIDM5M1QxNjkgNDAwVDE1OCA0MDRIMTU0UTEzMSA0MDQgMTEyIDM4NVQ4MiAzNDRUNjUgMzAyVDU3IDI4MFE1NSAyNzggNDEgMjc4SDI3UTIxIDI4NCAyMSAyODdaIi8+PHBhdGggaWQ9Ik1KWC01MjEtVEVYLU4tMjgiIGQ9Ik05NCAyNTBROTQgMzE5IDEwNCAzODFUMTI3IDQ4OFQxNjQgNTc2VDIwMiA2NDNUMjQ0IDY5NVQyNzcgNzI5VDMwMiA3NTBIMzE1SDMxOVEzMzMgNzUwIDMzMyA3NDFRMzMzIDczOCAzMTYgNzIwVDI3NSA2NjdUMjI2IDU4MVQxODQgNDQzVDE2NyAyNTBUMTg0IDU4VDIyNSAtODFUMjc0IC0xNjdUMzE2IC0yMjBUMzMzIC0yNDFRMzMzIC0yNTAgMzE4IC0yNTBIMzE1SDMwMkwyNzQgLTIyNlExODAgLTE0MSAxMzcgLTE0VDk0IDI1MFoiLz48cGF0aCBpZD0iTUpYLTUyMS1URVgtSS0xRDQ2NyIgZD0iTTM0NyAzMzhRMzM3IDMzOCAyOTQgMzQ5VDIzMSAzNjBRMjExIDM2MCAxOTcgMzU2VDE3NCAzNDZUMTYyIDMzNVQxNTUgMzI0TDE1MyAzMjBRMTUwIDMxNyAxMzggMzE3UTExNyAzMTcgMTE3IDMyNVExMTcgMzMwIDEyMCAzMzlRMTMzIDM3OCAxNjMgNDA2VDIyOSA0NDBRMjQxIDQ0MiAyNDYgNDQyUTI3MSA0NDIgMjkxIDQyNVQzMjkgMzkyVDM2NyAzNzVRMzg5IDM3NSA0MTEgNDA4VDQzNCA0NDFRNDM1IDQ0MiA0NDkgNDQySDQ2MlE0NjggNDM2IDQ2OCA0MzRRNDY4IDQzMCA0NjMgNDIwVDQ0OSAzOTlUNDMyIDM3N1Q0MTggMzU4TDQxMSAzNDlRMzY4IDI5OCAyNzUgMjE0VDE2MCAxMDZMMTQ4IDk0TDE2MyA5M1ExODUgOTMgMjI3IDgyVDI5MCA3MVEzMjggNzEgMzYwIDkwVDQwMiAxNDBRNDA2IDE0OSA0MDkgMTUxVDQyNCAxNTNRNDQzIDE1MyA0NDMgMTQzUTQ0MyAxMzggNDQyIDEzNFE0MjUgNzIgMzc2IDMxVDI3OCAtMTFRMjUyIC0xMSAyMzIgNlQxOTMgNDBUMTU1IDU3UTExMSA1NyA3NiAtM1E3MCAtMTEgNTkgLTExSDU0SDQxUTM1IC01IDM1IC0yUTM1IDEzIDkzIDg0UTEzMiAxMjkgMjI1IDIxNFQzNDAgMzIyUTM1MiAzMzggMzQ3IDMzOFoiLz48cGF0aCBpZD0iTUpYLTUyMS1URVgtTi0yOSIgZD0iTTYwIDc0OUw2NCA3NTBRNjkgNzUwIDc0IDc1MEg4NkwxMTQgNzI2UTIwOCA2NDEgMjUxIDUxNFQyOTQgMjUwUTI5NCAxODIgMjg0IDExOVQyNjEgMTJUMjI0IC03NlQxODYgLTE0M1QxNDUgLTE5NFQxMTMgLTIyN1Q5MCAtMjQ2UTg3IC0yNDkgODYgLTI1MEg3NFE2NiAtMjUwIDYzIC0yNTBUNTggLTI0N1Q1NSAtMjM4UTU2IC0yMzcgNjYgLTIyNVEyMjEgLTY0IDIyMSAyNTBUNjYgNzI1UTU2IDczNyA1NSA3MzhRNTUgNzQ2IDYwIDc0OVoiLz48cGF0aCBpZD0iTUpYLTUyMS1URVgtTi0zMiIgZD0iTTEwOSA0MjlRODIgNDI5IDY2IDQ0N1Q1MCA0OTFRNTAgNTYyIDEwMyA2MTRUMjM1IDY2NlEzMjYgNjY2IDM4NyA2MTBUNDQ5IDQ2NVE0NDkgNDIyIDQyOSAzODNUMzgxIDMxNVQzMDEgMjQxUTI2NSAyMTAgMjAxIDE0OUwxNDIgOTNMMjE4IDkyUTM3NSA5MiAzODUgOTdRMzkyIDk5IDQwOSAxODZWMTg5SDQ0OVYxODZRNDQ4IDE4MyA0MzYgOTVUNDIxIDNWMEg1MFYxOVYzMVE1MCAzOCA1NiA0NlQ4NiA4MVExMTUgMTEzIDEzNiAxMzdRMTQ1IDE0NyAxNzAgMTc0VDIwNCAyMTFUMjMzIDI0NFQyNjEgMjc4VDI4NCAzMDhUMzA1IDM0MFQzMjAgMzY5VDMzMyA0MDFUMzQwIDQzMVQzNDMgNDY0UTM0MyA1MjcgMzA5IDU3M1QyMTIgNjE5UTE3OSA2MTkgMTU0IDYwMlQxMTkgNTY5VDEwOSA1NTBRMTA5IDU0OSAxMTQgNTQ5UTEzMiA1NDkgMTUxIDUzNVQxNzAgNDg5UTE3MCA0NjQgMTU0IDQ0N1QxMDkgNDI5WiIvPjwvZGVmcz48ZyBzdHJva2U9ImN1cnJlbnRDb2xvciIgZmlsbD0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjAiIHRyYW5zZm9ybT0ic2NhbGUoMSwtMSkiPjxnIGRhdGEtbW1sLW5vZGU9Im1hdGgiPjxnIGRhdGEtbW1sLW5vZGU9Im1vIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0wLjUpIj48dXNlIGRhdGEtYz0iN0MiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bGluazpocmVmPSIjTUpYLTUyMS1URVgtTi03QyIvPjwvZz48ZyBkYXRhLW1tbC1ub2RlPSJtaSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjc4LDApIj48dXNlIGRhdGEtYz0iMUQ0NjIiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bGluazpocmVmPSIjTUpYLTUyMS1URVgtSS0xRDQ2MiIvPjwvZz48ZyBkYXRhLW1tbC1ub2RlPSJtbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODUwLDApIj48dXNlIGRhdGEtYz0iMjgiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bGluazpocmVmPSIjTUpYLTUyMS1URVgtTi0yOCIvPjwvZz48ZyBkYXRhLW1tbC1ub2RlPSJtaSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIzOSwwKSI+PHVzZSBkYXRhLWM9IjFENDY3IiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI01KWC01MjEtVEVYLUktMUQ0NjciLz48L2c+PGcgZGF0YS1tbWwtbm9kZT0ibW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3MDQsMCkiPjx1c2UgZGF0YS1jPSIyOSIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhsaW5rOmhyZWY9IiNNSlgtNTIxLVRFWC1OLTI5Ii8+PC9nPjxnIGRhdGEtbW1sLW5vZGU9Im1zdXAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwOTMsMCkiPjxnIGRhdGEtbW1sLW5vZGU9Im1vIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0wLjUpIj48dXNlIGRhdGEtYz0iN0MiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bGluazpocmVmPSIjTUpYLTUyMS1URVgtTi03QyIvPjwvZz48ZyBkYXRhLW1tbC1ub2RlPSJtbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzExLDQxMykgc2NhbGUoMC43MDcpIj48dXNlIGRhdGEtYz0iMzIiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bGluazpocmVmPSIjTUpYLTUyMS1URVgtTi0zMiIvPjwvZz48L2c+PC9nPjwvZz48L3N2Zz48L2c+PHBhdGggZD0iTTQyIDgzTDU0MyA4MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTNiMmJkIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHBhdGggZD0iTTQyIDIyM0w1NDMgMjIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IyYmQiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSIiLz48cGF0aCBkPSJNNDIgMzhMNDIgMjI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNkMWRjZTMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA0Ii8+PGcgZGF0YS1zaXplPSIyMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAgMjQ5KSI+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMC41IiBoZWlnaHQ9IjE0LjQ0OCIgcm9sZT0iaW1nIiBmb2N1c2FibGU9ImZhbHNlIiB2aWV3Qm94PSIwIC02NjYgNTAwIDY4OCIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4PSIwIiB5PSItMTMuOTg2IiBzdHlsZT0iIj48ZGVmcz48cGF0aCBpZD0iTUpYLTUyMi1URVgtTi0zMCIgZD0iTTk2IDU4NVExNTIgNjY2IDI0OSA2NjZRMjk3IDY2NiAzNDUgNjQwVDQyMyA1NDhRNDYwIDQ2NSA0NjAgMzIwUTQ2MCAxNjUgNDE3IDgzUTM5NyA0MSAzNjIgMTZUMzAxIC0xNVQyNTAgLTIyUTIyNCAtMjIgMTk4IC0xNlQxMzcgMTZUODIgODNRMzkgMTY1IDM5IDMyMFEzOSA0OTQgOTYgNTg1Wk0zMjEgNTk3UTI5MSA2MjkgMjUwIDYyOVEyMDggNjI5IDE3OCA1OTdRMTUzIDU3MSAxNDUgNTI1VDEzNyAzMzNRMTM3IDE3NSAxNDUgMTI1VDE4MSA0NlEyMDkgMTYgMjUwIDE2UTI5MCAxNiAzMTggNDZRMzQ3IDc2IDM1NCAxMzBUMzYyIDMzM1EzNjIgNDc4IDM1NCA1MjRUMzIxIDU5N1oiLz48L2RlZnM+PGcgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIGZpbGw9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIwIiB0cmFuc2Zvcm09InNjYWxlKDEsLTEpIj48ZyBkYXRhLW1tbC1ub2RlPSJtYXRoIj48ZyBkYXRhLW1tbC1ub2RlPSJtbiI+PHVzZSBkYXRhLWM9IjMwIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI01KWC01MjItVEVYLU4tMzAiLz48L2c+PC9nPjwvZz48L3N2Zz48L2c+PHBhdGggZD0iTTE2Ni43NSAzOEwxNjYuNzUgMjI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNkMWRjZTMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA0Ii8+PGcgZGF0YS1zaXplPSIyMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU0Ljc1IDI0OSkiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMzUuMzAxIiBoZWlnaHQ9IjIxIiByb2xlPSJpbWciIGZvY3VzYWJsZT0iZmFsc2UiIHZpZXdCb3g9IjAgLTc1MCAxNjgxIDEwMDAiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBhcmlhLWhpZGRlbj0idHJ1ZSIgeD0iMCIgeT0iLTE1Ljc1MDAwMDAwMDAwMDAwMiIgc3R5bGU9IiI+PGRlZnM+PHBhdGggaWQ9Ik1KWC01MjMtVEVYLUktMUQ0M0YiIGQ9Ik0yMjggNjM3UTE5NCA2MzcgMTkyIDY0MVExOTEgNjQzIDE5MSA2NDlRMTkxIDY3MyAyMDIgNjgyUTIwNCA2ODMgMjE3IDY4M1EyNzEgNjgwIDM0NCA2ODBRNDg1IDY4MCA1MDYgNjgzSDUxOFE1MjQgNjc3IDUyNCA2NzRUNTIyIDY1NlE1MTcgNjQxIDUxMyA2MzdINDc1UTQwNiA2MzYgMzk0IDYyOFEzODcgNjI0IDM4MCA2MDBUMzEzIDMzNlEyOTcgMjcxIDI3OSAxOThUMjUyIDg4TDI0MyA1MlEyNDMgNDggMjUyIDQ4VDMxMSA0NkgzMjhRMzYwIDQ2IDM3OSA0N1Q0MjggNTRUNDc4IDcyVDUyMiAxMDZUNTY0IDE2MVE1ODAgMTkxIDU5NCAyMjhUNjExIDI3MFE2MTYgMjczIDYyOCAyNzNINjQxUTY0NyAyNjQgNjQ3IDI2MlQ2MjcgMjAzVDU4MyA4M1Q1NTcgOVE1NTUgNCA1NTMgM1Q1MzcgMFQ0OTQgLTFRNDgzIC0xIDQxOCAtMVQyOTQgMEgxMTZRMzIgMCAzMiAxMFEzMiAxNyAzNCAyNFEzOSA0MyA0NCA0NVE0OCA0NiA1OSA0Nkg2NVE5MiA0NiAxMjUgNDlRMTM5IDUyIDE0NCA2MVExNDcgNjUgMjE2IDMzOVQyODUgNjI4UTI4NSA2MzUgMjI4IDYzN1oiLz48cGF0aCBpZD0iTUpYLTUyMy1URVgtTi0yRiIgZD0iTTQyMyA3NTBRNDMyIDc1MCA0MzggNzQ0VDQ0NCA3MzBRNDQ0IDcyNSAyNzEgMjQ4VDkyIC0yNDBRODUgLTI1MCA3NSAtMjUwUTY4IC0yNTAgNjIgLTI0NVQ1NiAtMjMxUTU2IC0yMjEgMjMwIDI1N1Q0MDcgNzQwUTQxMSA3NTAgNDIzIDc1MFoiLz48cGF0aCBpZD0iTUpYLTUyMy1URVgtTi0zNCIgZD0iTTQ2MiAwUTQ0NCAzIDMzMyAzUTIxNyAzIDE5OSAwSDE5MFY0NkgyMjFRMjQxIDQ2IDI0OCA0NlQyNjUgNDhUMjc5IDUzVDI4NiA2MVEyODcgNjMgMjg3IDExNVYxNjVIMjhWMjExTDE3OSA0NDJRMzMyIDY3NCAzMzQgNjc1UTMzNiA2NzcgMzU1IDY3N0gzNzNMMzc5IDY3MVYyMTFINDcxVjE2NUgzNzlWMTE0UTM3OSA3MyAzNzkgNjZUMzg1IDU0UTM5MyA0NyA0NDIgNDZINDcxVjBINDYyWk0yOTMgMjExVjU0NUw3NCAyMTJMMTgzIDIxMUgyOTNaIi8+PC9kZWZzPjxnIHN0cm9rZT0iY3VycmVudENvbG9yIiBmaWxsPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMCIgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSI+PGcgZGF0YS1tbWwtbm9kZT0ibWF0aCI+PGcgZGF0YS1tbWwtbm9kZT0ibWkiPjx1c2UgZGF0YS1jPSIxRDQzRiIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhsaW5rOmhyZWY9IiNNSlgtNTIzLVRFWC1JLTFENDNGIi8+PC9nPjxnIGRhdGEtbW1sLW5vZGU9IlRlWEF0b20iIGRhdGEtbWp4LXRleGNsYXNzPSJPUkQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY4MSwwKSI+PGcgZGF0YS1tbWwtbm9kZT0ibW8iPjx1c2UgZGF0YS1jPSIyRiIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhsaW5rOmhyZWY9IiNNSlgtNTIzLVRFWC1OLTJGIi8+PC9nPjwvZz48ZyBkYXRhLW1tbC1ub2RlPSJtbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE4MSwwKSI+PHVzZSBkYXRhLWM9IjM0IiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI01KWC01MjMtVEVYLU4tMzQiLz48L2c+PC9nPjwvZz48L3N2Zz48L2c+PHBhdGggZD0iTTI5MS41IDM4TDI5MS41IDIyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFkY2UzIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjQgNCIvPjxnIGRhdGEtc2l6ZT0iMjEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3OS41IDI0OSkiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMzUuMzAxIiBoZWlnaHQ9IjIxIiByb2xlPSJpbWciIGZvY3VzYWJsZT0iZmFsc2UiIHZpZXdCb3g9IjAgLTc1MCAxNjgxIDEwMDAiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBhcmlhLWhpZGRlbj0idHJ1ZSIgeD0iMCIgeT0iLTE1Ljc1MDAwMDAwMDAwMDAwMiIgc3R5bGU9IiI+PGRlZnM+PHBhdGggaWQ9Ik1KWC01MjQtVEVYLUktMUQ0M0YiIGQ9Ik0yMjggNjM3UTE5NCA2MzcgMTkyIDY0MVExOTEgNjQzIDE5MSA2NDlRMTkxIDY3MyAyMDIgNjgyUTIwNCA2ODMgMjE3IDY4M1EyNzEgNjgwIDM0NCA2ODBRNDg1IDY4MCA1MDYgNjgzSDUxOFE1MjQgNjc3IDUyNCA2NzRUNTIyIDY1NlE1MTcgNjQxIDUxMyA2MzdINDc1UTQwNiA2MzYgMzk0IDYyOFEzODcgNjI0IDM4MCA2MDBUMzEzIDMzNlEyOTcgMjcxIDI3OSAxOThUMjUyIDg4TDI0MyA1MlEyNDMgNDggMjUyIDQ4VDMxMSA0NkgzMjhRMzYwIDQ2IDM3OSA0N1Q0MjggNTRUNDc4IDcyVDUyMiAxMDZUNTY0IDE2MVE1ODAgMTkxIDU5NCAyMjhUNjExIDI3MFE2MTYgMjczIDYyOCAyNzNINjQxUTY0NyAyNjQgNjQ3IDI2MlQ2MjcgMjAzVDU4MyA4M1Q1NTcgOVE1NTUgNCA1NTMgM1Q1MzcgMFQ0OTQgLTFRNDgzIC0xIDQxOCAtMVQyOTQgMEgxMTZRMzIgMCAzMiAxMFEzMiAxNyAzNCAyNFEzOSA0MyA0NCA0NVE0OCA0NiA1OSA0Nkg2NVE5MiA0NiAxMjUgNDlRMTM5IDUyIDE0NCA2MVExNDcgNjUgMjE2IDMzOVQyODUgNjI4UTI4NSA2MzUgMjI4IDYzN1oiLz48cGF0aCBpZD0iTUpYLTUyNC1URVgtTi0yRiIgZD0iTTQyMyA3NTBRNDMyIDc1MCA0MzggNzQ0VDQ0NCA3MzBRNDQ0IDcyNSAyNzEgMjQ4VDkyIC0yNDBRODUgLTI1MCA3NSAtMjUwUTY4IC0yNTAgNjIgLTI0NVQ1NiAtMjMxUTU2IC0yMjEgMjMwIDI1N1Q0MDcgNzQwUTQxMSA3NTAgNDIzIDc1MFoiLz48cGF0aCBpZD0iTUpYLTUyNC1URVgtTi0zMiIgZD0iTTEwOSA0MjlRODIgNDI5IDY2IDQ0N1Q1MCA0OTFRNTAgNTYyIDEwMyA2MTRUMjM1IDY2NlEzMjYgNjY2IDM4NyA2MTBUNDQ5IDQ2NVE0NDkgNDIyIDQyOSAzODNUMzgxIDMxNVQzMDEgMjQxUTI2NSAyMTAgMjAxIDE0OUwxNDIgOTNMMjE4IDkyUTM3NSA5MiAzODUgOTdRMzkyIDk5IDQwOSAxODZWMTg5SDQ0OVYxODZRNDQ4IDE4MyA0MzYgOTVUNDIxIDNWMEg1MFYxOVYzMVE1MCAzOCA1NiA0NlQ4NiA4MVExMTUgMTEzIDEzNiAxMzdRMTQ1IDE0NyAxNzAgMTc0VDIwNCAyMTFUMjMzIDI0NFQyNjEgMjc4VDI4NCAzMDhUMzA1IDM0MFQzMjAgMzY5VDMzMyA0MDFUMzQwIDQzMVQzNDMgNDY0UTM0MyA1MjcgMzA5IDU3M1QyMTIgNjE5UTE3OSA2MTkgMTU0IDYwMlQxMTkgNTY5VDEwOSA1NTBRMTA5IDU0OSAxMTQgNTQ5UTEzMiA1NDkgMTUxIDUzNVQxNzAgNDg5UTE3MCA0NjQgMTU0IDQ0N1QxMDkgNDI5WiIvPjwvZGVmcz48ZyBzdHJva2U9ImN1cnJlbnRDb2xvciIgZmlsbD0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjAiIHRyYW5zZm9ybT0ic2NhbGUoMSwtMSkiPjxnIGRhdGEtbW1sLW5vZGU9Im1hdGgiPjxnIGRhdGEtbW1sLW5vZGU9Im1pIj48dXNlIGRhdGEtYz0iMUQ0M0YiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bGluazpocmVmPSIjTUpYLTUyNC1URVgtSS0xRDQzRiIvPjwvZz48ZyBkYXRhLW1tbC1ub2RlPSJUZVhBdG9tIiBkYXRhLW1qeC10ZXhjbGFzcz0iT1JEIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2ODEsMCkiPjxnIGRhdGEtbW1sLW5vZGU9Im1vIj48dXNlIGRhdGEtYz0iMkYiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bGluazpocmVmPSIjTUpYLTUyNC1URVgtTi0yRiIvPjwvZz48L2c+PGcgZGF0YS1tbWwtbm9kZT0ibW4iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExODEsMCkiPjx1c2UgZGF0YS1jPSIzMiIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhsaW5rOmhyZWY9IiNNSlgtNTI0LVRFWC1OLTMyIi8+PC9nPjwvZz48L2c+PC9zdmc+PC9nPjxwYXRoIGQ9Ik00MTYuMjUgMzhMNDE2LjI1IDIyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFkY2UzIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjQgNCIvPjxnIGRhdGEtc2l6ZT0iMjEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwNC4yNSAyNDkpIj48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjQ1LjgwMSIgaGVpZ2h0PSIyMSIgcm9sZT0iaW1nIiBmb2N1c2FibGU9ImZhbHNlIiB2aWV3Qm94PSIwIC03NTAgMjE4MSAxMDAwIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgYXJpYS1oaWRkZW49InRydWUiIHg9IjAiIHk9Ii0xNS43NTAwMDAwMDAwMDAwMDIiIHN0eWxlPSIiPjxkZWZzPjxwYXRoIGlkPSJNSlgtNTI1LVRFWC1OLTMzIiBkPSJNMTI3IDQ2M1ExMDAgNDYzIDg1IDQ4MFQ2OSA1MjRRNjkgNTc5IDExNyA2MjJUMjMzIDY2NVEyNjggNjY1IDI3NyA2NjRRMzUxIDY1MiAzOTAgNjExVDQzMCA1MjJRNDMwIDQ3MCAzOTYgNDIxVDMwMiAzNTBMMjk5IDM0OFEyOTkgMzQ3IDMwOCAzNDVUMzM3IDMzNlQzNzUgMzE1UTQ1NyAyNjIgNDU3IDE3NVE0NTcgOTYgMzk1IDM3VDIzOCAtMjJRMTU4IC0yMiAxMDAgMjFUNDIgMTMwUTQyIDE1OCA2MCAxNzVUMTA1IDE5M1ExMzMgMTkzIDE1MSAxNzVUMTY5IDEzMFExNjkgMTE5IDE2NiAxMTBUMTU5IDk0VDE0OCA4MlQxMzYgNzRUMTI2IDcwVDExOCA2N0wxMTQgNjZRMTY1IDIxIDIzOCAyMVEyOTMgMjEgMzIxIDc0UTMzOCAxMDcgMzM4IDE3NVYxOTVRMzM4IDI5MCAyNzQgMzIyUTI1OSAzMjggMjEzIDMyOUwxNzEgMzMwTDE2OCAzMzJRMTY2IDMzNSAxNjYgMzQ4UTE2NiAzNjYgMTc0IDM2NlEyMDIgMzY2IDIzMiAzNzFRMjY2IDM3NiAyOTQgNDEzVDMyMiA1MjVWNTMzUTMyMiA1OTAgMjg3IDYxMlEyNjUgNjI2IDI0MCA2MjZRMjA4IDYyNiAxODEgNjE1VDE0MyA1OTJUMTMyIDU4MEgxMzVRMTM4IDU3OSAxNDMgNTc4VDE1MyA1NzNUMTY1IDU2NlQxNzUgNTU1VDE4MyA1NDBUMTg2IDUyMFExODYgNDk4IDE3MiA0ODFUMTI3IDQ2M1oiLz48cGF0aCBpZD0iTUpYLTUyNS1URVgtSS0xRDQzRiIgZD0iTTIyOCA2MzdRMTk0IDYzNyAxOTIgNjQxUTE5MSA2NDMgMTkxIDY0OVExOTEgNjczIDIwMiA2ODJRMjA0IDY4MyAyMTcgNjgzUTI3MSA2ODAgMzQ0IDY4MFE0ODUgNjgwIDUwNiA2ODNINTE4UTUyNCA2NzcgNTI0IDY3NFQ1MjIgNjU2UTUxNyA2NDEgNTEzIDYzN0g0NzVRNDA2IDYzNiAzOTQgNjI4UTM4NyA2MjQgMzgwIDYwMFQzMTMgMzM2UTI5NyAyNzEgMjc5IDE5OFQyNTIgODhMMjQzIDUyUTI0MyA0OCAyNTIgNDhUMzExIDQ2SDMyOFEzNjAgNDYgMzc5IDQ3VDQyOCA1NFQ0NzggNzJUNTIyIDEwNlQ1NjQgMTYxUTU4MCAxOTEgNTk0IDIyOFQ2MTEgMjcwUTYxNiAyNzMgNjI4IDI3M0g2NDFRNjQ3IDI2NCA2NDcgMjYyVDYyNyAyMDNUNTgzIDgzVDU1NyA5UTU1NSA0IDU1MyAzVDUzNyAwVDQ5NCAtMVE0ODMgLTEgNDE4IC0xVDI5NCAwSDExNlEzMiAwIDMyIDEwUTMyIDE3IDM0IDI0UTM5IDQzIDQ0IDQ1UTQ4IDQ2IDU5IDQ2SDY1UTkyIDQ2IDEyNSA0OVExMzkgNTIgMTQ0IDYxUTE0NyA2NSAyMTYgMzM5VDI4NSA2MjhRMjg1IDYzNSAyMjggNjM3WiIvPjxwYXRoIGlkPSJNSlgtNTI1LVRFWC1OLTJGIiBkPSJNNDIzIDc1MFE0MzIgNzUwIDQzOCA3NDRUNDQ0IDczMFE0NDQgNzI1IDI3MSAyNDhUOTIgLTI0MFE4NSAtMjUwIDc1IC0yNTBRNjggLTI1MCA2MiAtMjQ1VDU2IC0yMzFRNTYgLTIyMSAyMzAgMjU3VDQwNyA3NDBRNDExIDc1MCA0MjMgNzUwWiIvPjxwYXRoIGlkPSJNSlgtNTI1LVRFWC1OLTM0IiBkPSJNNDYyIDBRNDQ0IDMgMzMzIDNRMjE3IDMgMTk5IDBIMTkwVjQ2SDIyMVEyNDEgNDYgMjQ4IDQ2VDI2NSA0OFQyNzkgNTNUMjg2IDYxUTI4NyA2MyAyODcgMTE1VjE2NUgyOFYyMTFMMTc5IDQ0MlEzMzIgNjc0IDMzNCA2NzVRMzM2IDY3NyAzNTUgNjc3SDM3M0wzNzkgNjcxVjIxMUg0NzFWMTY1SDM3OVYxMTRRMzc5IDczIDM3OSA2NlQzODUgNTRRMzkzIDQ3IDQ0MiA0Nkg0NzFWMEg0NjJaTTI5MyAyMTFWNTQ1TDc0IDIxMkwxODMgMjExSDI5M1oiLz48L2RlZnM+PGcgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIGZpbGw9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIwIiB0cmFuc2Zvcm09InNjYWxlKDEsLTEpIj48ZyBkYXRhLW1tbC1ub2RlPSJtYXRoIj48ZyBkYXRhLW1tbC1ub2RlPSJtbiI+PHVzZSBkYXRhLWM9IjMzIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI01KWC01MjUtVEVYLU4tMzMiLz48L2c+PGcgZGF0YS1tbWwtbm9kZT0ibWkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwMCwwKSI+PHVzZSBkYXRhLWM9IjFENDNGIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI01KWC01MjUtVEVYLUktMUQ0M0YiLz48L2c+PGcgZGF0YS1tbWwtbm9kZT0iVGVYQXRvbSIgZGF0YS1tangtdGV4Y2xhc3M9Ik9SRCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE4MSwwKSI+PGcgZGF0YS1tbWwtbm9kZT0ibW8iPjx1c2UgZGF0YS1jPSIyRiIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhsaW5rOmhyZWY9IiNNSlgtNTI1LVRFWC1OLTJGIi8+PC9nPjwvZz48ZyBkYXRhLW1tbC1ub2RlPSJtbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTY4MSwwKSI+PHVzZSBkYXRhLWM9IjM0IiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI01KWC01MjUtVEVYLU4tMzQiLz48L2c+PC9nPjwvZz48L3N2Zz48L2c+PHBhdGggZD0iTTU0MSAzOEw1NDEgMjI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNkMWRjZTMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA0Ii8+PGcgZGF0YS1zaXplPSIyMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTI5IDI0OSkiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMTQuMzAxIiBoZWlnaHQ9IjE0LjM0MzAwMDAwMDAwMDAwMiIgcm9sZT0iaW1nIiBmb2N1c2FibGU9ImZhbHNlIiB2aWV3Qm94PSIwIC02ODMgNjgxIDY4MyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4PSIwIiB5PSItMTQuMzQzMDAwMDAwMDAwMDAyIiBzdHlsZT0iIj48ZGVmcz48cGF0aCBpZD0iTUpYLTUyNi1URVgtSS0xRDQzRiIgZD0iTTIyOCA2MzdRMTk0IDYzNyAxOTIgNjQxUTE5MSA2NDMgMTkxIDY0OVExOTEgNjczIDIwMiA2ODJRMjA0IDY4MyAyMTcgNjgzUTI3MSA2ODAgMzQ0IDY4MFE0ODUgNjgwIDUwNiA2ODNINTE4UTUyNCA2NzcgNTI0IDY3NFQ1MjIgNjU2UTUxNyA2NDEgNTEzIDYzN0g0NzVRNDA2IDYzNiAzOTQgNjI4UTM4NyA2MjQgMzgwIDYwMFQzMTMgMzM2UTI5NyAyNzEgMjc5IDE5OFQyNTIgODhMMjQzIDUyUTI0MyA0OCAyNTIgNDhUMzExIDQ2SDMyOFEzNjAgNDYgMzc5IDQ3VDQyOCA1NFQ0NzggNzJUNTIyIDEwNlQ1NjQgMTYxUTU4MCAxOTEgNTk0IDIyOFQ2MTEgMjcwUTYxNiAyNzMgNjI4IDI3M0g2NDFRNjQ3IDI2NCA2NDcgMjYyVDYyNyAyMDNUNTgzIDgzVDU1NyA5UTU1NSA0IDU1MyAzVDUzNyAwVDQ5NCAtMVE0ODMgLTEgNDE4IC0xVDI5NCAwSDExNlEzMiAwIDMyIDEwUTMyIDE3IDM0IDI0UTM5IDQzIDQ0IDQ1UTQ4IDQ2IDU5IDQ2SDY1UTkyIDQ2IDEyNSA0OVExMzkgNTIgMTQ0IDYxUTE0NyA2NSAyMTYgMzM5VDI4NSA2MjhRMjg1IDYzNSAyMjggNjM3WiIvPjwvZGVmcz48ZyBzdHJva2U9ImN1cnJlbnRDb2xvciIgZmlsbD0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjAiIHRyYW5zZm9ybT0ic2NhbGUoMSwtMSkiPjxnIGRhdGEtbW1sLW5vZGU9Im1hdGgiPjxnIGRhdGEtbW1sLW5vZGU9Im1pIj48dXNlIGRhdGEtYz0iMUQ0M0YiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bGluazpocmVmPSIjTUpYLTUyNi1URVgtSS0xRDQzRiIvPjwvZz48L2c+PC9nPjwvc3ZnPjwvZz48cGF0aCBkPSJNNDIuMDAgODMuMDAgTDQzLjY2IDgyLjE0IEw0NS4zMyA4MS4yOCBMNDYuOTkgODAuNDMgTDQ4LjY1IDc5LjU3IEw1MC4zMiA3OC43MSBMNTEuOTggNzcuODYgTDUzLjY0IDc3LjAxIEw1NS4zMSA3Ni4xNiBMNTYuOTcgNzUuMzIgTDU4LjYzIDc0LjQ4IEw2MC4zMCA3My42NCBMNjEuOTYgNzIuODAgTDYzLjYyIDcxLjk3IEw2NS4yOSA3MS4xNSBMNjYuOTUgNzAuMzMgTDY4LjYxIDY5LjUyIEw3MC4yOCA2OC43MSBMNzEuOTQgNjcuOTEgTDczLjYwIDY3LjExIEw3NS4yNyA2Ni4zMiBMNzYuOTMgNjUuNTQgTDc4LjU5IDY0Ljc3IEw4MC4yNiA2NC4wMCBMODEuOTIgNjMuMjUgTDgzLjU4IDYyLjUwIEw4NS4yNSA2MS43NiBMODYuOTEgNjEuMDMgTDg4LjU3IDYwLjMxIEw5MC4yNCA1OS42MCBMOTEuOTAgNTguOTAgTDkzLjU2IDU4LjIxIEw5NS4yMyA1Ny41MyBMOTYuODkgNTYuODcgTDk4LjU1IDU2LjIxIEwxMDAuMjIgNTUuNTcgTDEwMS44OCA1NC45MyBMMTAzLjU0IDU0LjMxIEwxMDUuMjEgNTMuNzEgTDEwNi44NyA1My4xMSBMMTA4LjUzIDUyLjUzIEwxMTAuMjAgNTEuOTYgTDExMS44NiA1MS40MSBMMTEzLjUyIDUwLjg3IEwxMTUuMTkgNTAuMzQgTDExNi44NSA0OS44MyBMMTE4LjUxIDQ5LjMzIEwxMjAuMTggNDguODUgTDEyMS44NCA0OC4zOCBMMTIzLjUwIDQ3LjkzIEwxMjUuMTcgNDcuNDkgTDEyNi44MyA0Ny4wNyBMMTI4LjQ5IDQ2LjY3IEwxMzAuMTYgNDYuMjggTDEzMS44MiA0NS45MCBMMTMzLjQ4IDQ1LjU0IEwxMzUuMTUgNDUuMjAgTDEzNi44MSA0NC44OCBMMTM4LjQ3IDQ0LjU3IEwxNDAuMTQgNDQuMjggTDE0MS44MCA0NC4wMSBMMTQzLjQ2IDQzLjc1IEwxNDUuMTMgNDMuNTEgTDE0Ni43OSA0My4yOSBMMTQ4LjQ1IDQzLjA4IEwxNTAuMTIgNDIuOTAgTDE1MS43OCA0Mi43MyBMMTUzLjQ0IDQyLjU3IEwxNTUuMTEgNDIuNDQgTDE1Ni43NyA0Mi4zMiBMMTU4LjQzIDQyLjIyIEwxNjAuMTAgNDIuMTQgTDE2MS43NiA0Mi4wOCBMMTYzLjQyIDQyLjA0IEwxNjUuMDkgNDIuMDEgTDE2Ni43NSA0Mi4wMCBMMTY4LjQxIDQyLjAxIEwxNzAuMDggNDIuMDQgTDE3MS43NCA0Mi4wOCBMMTczLjQwIDQyLjE0IEwxNzUuMDcgNDIuMjIgTDE3Ni43MyA0Mi4zMiBMMTc4LjM5IDQyLjQ0IEwxODAuMDYgNDIuNTcgTDE4MS43MiA0Mi43MyBMMTgzLjM4IDQyLjkwIEwxODUuMDUgNDMuMDggTDE4Ni43MSA0My4yOSBMMTg4LjM3IDQzLjUxIEwxOTAuMDQgNDMuNzUgTDE5MS43MCA0NC4wMSBMMTkzLjM2IDQ0LjI4IEwxOTUuMDMgNDQuNTcgTDE5Ni42OSA0NC44OCBMMTk4LjM1IDQ1LjIwIEwyMDAuMDIgNDUuNTQgTDIwMS42OCA0NS45MCBMMjAzLjM0IDQ2LjI4IEwyMDUuMDEgNDYuNjcgTDIwNi42NyA0Ny4wNyBMMjA4LjMzIDQ3LjQ5IEwyMTAuMDAgNDcuOTMgTDIxMS42NiA0OC4zOCBMMjEzLjMyIDQ4Ljg1IEwyMTQuOTkgNDkuMzMgTDIxNi42NSA0OS44MyBMMjE4LjMxIDUwLjM0IEwyMTkuOTggNTAuODcgTDIyMS42NCA1MS40MSBMMjIzLjMwIDUxLjk2IEwyMjQuOTcgNTIuNTMgTDIyNi42MyA1My4xMSBMMjI4LjI5IDUzLjcxIEwyMjkuOTYgNTQuMzEgTDIzMS42MiA1NC45MyBMMjMzLjI4IDU1LjU3IEwyMzQuOTUgNTYuMjEgTDIzNi42MSA1Ni44NyBMMjM4LjI3IDU3LjUzIEwyMzkuOTQgNTguMjEgTDI0MS42MCA1OC45MCBMMjQzLjI2IDU5LjYwIEwyNDQuOTMgNjAuMzEgTDI0Ni41OSA2MS4wMyBMMjQ4LjI1IDYxLjc2IEwyNDkuOTIgNjIuNTAgTDI1MS41OCA2My4yNSBMMjUzLjI0IDY0LjAwIEwyNTQuOTEgNjQuNzcgTDI1Ni41NyA2NS41NCBMMjU4LjIzIDY2LjMyIEwyNTkuOTAgNjcuMTEgTDI2MS41NiA2Ny45MSBMMjYzLjIyIDY4LjcxIEwyNjQuODkgNjkuNTIgTDI2Ni41NSA3MC4zMyBMMjY4LjIxIDcxLjE1IEwyNjkuODggNzEuOTcgTDI3MS41NCA3Mi44MCBMMjczLjIwIDczLjY0IEwyNzQuODcgNzQuNDggTDI3Ni41MyA3NS4zMiBMMjc4LjE5IDc2LjE2IEwyNzkuODYgNzcuMDEgTDI4MS41MiA3Ny44NiBMMjgzLjE4IDc4LjcxIEwyODQuODUgNzkuNTcgTDI4Ni41MSA4MC40MyBMMjg4LjE3IDgxLjI4IEwyODkuODQgODIuMTQgTDI5MS41MCA4My4wMCBMMjkzLjE2IDgzLjg2IEwyOTQuODMgODQuNzIgTDI5Ni40OSA4NS41NyBMMjk4LjE1IDg2LjQzIEwyOTkuODIgODcuMjkgTDMwMS40OCA4OC4xNCBMMzAzLjE0IDg4Ljk5IEwzMDQuODEgODkuODQgTDMwNi40NyA5MC42OCBMMzA4LjEzIDkxLjUyIEwzMDkuODAgOTIuMzYgTDMxMS40NiA5My4yMCBMMzEzLjEyIDk0LjAzIEwzMTQuNzkgOTQuODUgTDMxNi40NSA5NS42NyBMMzE4LjExIDk2LjQ4IEwzMTkuNzggOTcuMjkgTDMyMS40NCA5OC4wOSBMMzIzLjEwIDk4Ljg5IEwzMjQuNzcgOTkuNjggTDMyNi40MyAxMDAuNDYgTDMyOC4wOSAxMDEuMjMgTDMyOS43NiAxMDIuMDAgTDMzMS40MiAxMDIuNzUgTDMzMy4wOCAxMDMuNTAgTDMzNC43NSAxMDQuMjQgTDMzNi40MSAxMDQuOTcgTDMzOC4wNyAxMDUuNjkgTDMzOS43NCAxMDYuNDAgTDM0MS40MCAxMDcuMTAgTDM0My4wNiAxMDcuNzkgTDM0NC43MyAxMDguNDcgTDM0Ni4zOSAxMDkuMTMgTDM0OC4wNSAxMDkuNzkgTDM0OS43MiAxMTAuNDMgTDM1MS4zOCAxMTEuMDcgTDM1My4wNCAxMTEuNjkgTDM1NC43MSAxMTIuMjkgTDM1Ni4zNyAxMTIuODkgTDM1OC4wMyAxMTMuNDcgTDM1OS43MCAxMTQuMDQgTDM2MS4zNiAxMTQuNTkgTDM2My4wMiAxMTUuMTMgTDM2NC42OSAxMTUuNjYgTDM2Ni4zNSAxMTYuMTcgTDM2OC4wMSAxMTYuNjcgTDM2OS42OCAxMTcuMTUgTDM3MS4zNCAxMTcuNjIgTDM3My4wMCAxMTguMDcgTDM3NC42NyAxMTguNTEgTDM3Ni4zMyAxMTguOTMgTDM3Ny45OSAxMTkuMzMgTDM3OS42NiAxMTkuNzIgTDM4MS4zMiAxMjAuMTAgTDM4Mi45OCAxMjAuNDYgTDM4NC42NSAxMjAuODAgTDM4Ni4zMSAxMjEuMTIgTDM4Ny45NyAxMjEuNDMgTDM4OS42NCAxMjEuNzIgTDM5MS4zMCAxMjEuOTkgTDM5Mi45NiAxMjIuMjUgTDM5NC42MyAxMjIuNDkgTDM5Ni4yOSAxMjIuNzEgTDM5Ny45NSAxMjIuOTIgTDM5OS42MiAxMjMuMTAgTDQwMS4yOCAxMjMuMjcgTDQwMi45NCAxMjMuNDMgTDQwNC42MSAxMjMuNTYgTDQwNi4yNyAxMjMuNjggTDQwNy45MyAxMjMuNzggTDQwOS42MCAxMjMuODYgTDQxMS4yNiAxMjMuOTIgTDQxMi45MiAxMjMuOTYgTDQxNC41OSAxMjMuOTkgTDQxNi4yNSAxMjQuMDAgTDQxNy45MSAxMjMuOTkgTDQxOS41OCAxMjMuOTYgTDQyMS4yNCAxMjMuOTIgTDQyMi45MCAxMjMuODYgTDQyNC41NyAxMjMuNzggTDQyNi4yMyAxMjMuNjggTDQyNy44OSAxMjMuNTYgTDQyOS41NiAxMjMuNDMgTDQzMS4yMiAxMjMuMjcgTDQzMi44OCAxMjMuMTAgTDQzNC41NSAxMjIuOTIgTDQzNi4yMSAxMjIuNzEgTDQzNy44NyAxMjIuNDkgTDQzOS41NCAxMjIuMjUgTDQ0MS4yMCAxMjEuOTkgTDQ0Mi44NiAxMjEuNzIgTDQ0NC41MyAxMjEuNDMgTDQ0Ni4xOSAxMjEuMTIgTDQ0Ny44NSAxMjAuODAgTDQ0OS41MiAxMjAuNDYgTDQ1MS4xOCAxMjAuMTAgTDQ1Mi44NCAxMTkuNzIgTDQ1NC41MSAxMTkuMzMgTDQ1Ni4xNyAxMTguOTMgTDQ1Ny44MyAxMTguNTEgTDQ1OS41MCAxMTguMDcgTDQ2MS4xNiAxMTcuNjIgTDQ2Mi44MiAxMTcuMTUgTDQ2NC40OSAxMTYuNjcgTDQ2Ni4xNSAxMTYuMTcgTDQ2Ny44MSAxMTUuNjYgTDQ2OS40OCAxMTUuMTMgTDQ3MS4xNCAxMTQuNTkgTDQ3Mi44MCAxMTQuMDQgTDQ3NC40NyAxMTMuNDcgTDQ3Ni4xMyAxMTIuODkgTDQ3Ny43OSAxMTIuMjkgTDQ3OS40NiAxMTEuNjkgTDQ4MS4xMiAxMTEuMDcgTDQ4Mi43OCAxMTAuNDMgTDQ4NC40NSAxMDkuNzkgTDQ4Ni4xMSAxMDkuMTMgTDQ4Ny43NyAxMDguNDcgTDQ4OS40NCAxMDcuNzkgTDQ5MS4xMCAxMDcuMTAgTDQ5Mi43NiAxMDYuNDAgTDQ5NC40MyAxMDUuNjkgTDQ5Ni4wOSAxMDQuOTcgTDQ5Ny43NSAxMDQuMjQgTDQ5OS40MiAxMDMuNTAgTDUwMS4wOCAxMDIuNzUgTDUwMi43NCAxMDIuMDAgTDUwNC40MSAxMDEuMjMgTDUwNi4wNyAxMDAuNDYgTDUwNy43MyA5OS42OCBMNTA5LjQwIDk4Ljg5IEw1MTEuMDYgOTguMDkgTDUxMi43MiA5Ny4yOSBMNTE0LjM5IDk2LjQ4IEw1MTYuMDUgOTUuNjcgTDUxNy43MSA5NC44NSBMNTE5LjM4IDk0LjAzIEw1MjEuMDQgOTMuMjAgTDUyMi43MCA5Mi4zNiBMNTI0LjM3IDkxLjUyIEw1MjYuMDMgOTAuNjggTDUyNy42OSA4OS44NCBMNTI5LjM2IDg4Ljk5IEw1MzEuMDIgODguMTQgTDUzMi42OCA4Ny4yOSBMNTM0LjM1IDg2LjQzIEw1MzYuMDEgODUuNTcgTDUzNy42NyA4NC43MiBMNTM5LjM0IDgzLjg2IEw1NDEuMDAgODMuMDAiIHN0cm9rZT0iIzI0NzhhNSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1kYXNoYXJyYXk9IiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik00Mi4wMCAyMjMuMDAgTDQzLjY2IDIyMi45OCBMNDUuMzMgMjIyLjkxIEw0Ni45OSAyMjIuNzkgTDQ4LjY1IDIyMi42MiBMNTAuMzIgMjIyLjQxIEw1MS45OCAyMjIuMTUgTDUzLjY0IDIyMS44NSBMNTUuMzEgMjIxLjUwIEw1Ni45NyAyMjEuMTAgTDU4LjYzIDIyMC42NyBMNjAuMzAgMjIwLjE4IEw2MS45NiAyMTkuNjYgTDYzLjYyIDIxOS4wOSBMNjUuMjkgMjE4LjQ5IEw2Ni45NSAyMTcuODQgTDY4LjYxIDIxNy4xNiBMNzAuMjggMjE2LjQ0IEw3MS45NCAyMTUuNjggTDczLjYwIDIxNC44OSBMNzUuMjcgMjE0LjA3IEw3Ni45MyAyMTMuMjEgTDc4LjU5IDIxMi4zMiBMODAuMjYgMjExLjQxIEw4MS45MiAyMTAuNDcgTDgzLjU4IDIwOS41MCBMODUuMjUgMjA4LjUxIEw4Ni45MSAyMDcuNTAgTDg4LjU3IDIwNi40NiBMOTAuMjQgMjA1LjQxIEw5MS45MCAyMDQuMzQgTDkzLjU2IDIwMy4yNiBMOTUuMjMgMjAyLjE3IEw5Ni44OSAyMDEuMDYgTDk4LjU1IDE5OS45NCBMMTAwLjIyIDE5OC44MiBMMTAxLjg4IDE5Ny43MCBMMTAzLjU0IDE5Ni41NyBMMTA1LjIxIDE5NS40MyBMMTA2Ljg3IDE5NC4zMCBMMTA4LjUzIDE5My4xOCBMMTEwLjIwIDE5Mi4wNiBMMTExLjg2IDE5MC45NCBMMTEzLjUyIDE4OS44MyBMMTE1LjE5IDE4OC43NCBMMTE2Ljg1IDE4Ny42NiBMMTE4LjUxIDE4Ni41OSBMMTIwLjE4IDE4NS41NCBMMTIxLjg0IDE4NC41MCBMMTIzLjUwIDE4My40OSBMMTI1LjE3IDE4Mi41MCBMMTI2LjgzIDE4MS41MyBMMTI4LjQ5IDE4MC41OSBMMTMwLjE2IDE3OS42OCBMMTMxLjgyIDE3OC43OSBMMTMzLjQ4IDE3Ny45MyBMMTM1LjE1IDE3Ny4xMSBMMTM2LjgxIDE3Ni4zMiBMMTM4LjQ3IDE3NS41NiBMMTQwLjE0IDE3NC44NCBMMTQxLjgwIDE3NC4xNiBMMTQzLjQ2IDE3My41MSBMMTQ1LjEzIDE3Mi45MSBMMTQ2Ljc5IDE3Mi4zNCBMMTQ4LjQ1IDE3MS44MiBMMTUwLjEyIDE3MS4zMyBMMTUxLjc4IDE3MC45MCBMMTUzLjQ0IDE3MC41MCBMMTU1LjExIDE3MC4xNSBMMTU2Ljc3IDE2OS44NSBMMTU4LjQzIDE2OS41OSBMMTYwLjEwIDE2OS4zOCBMMTYxLjc2IDE2OS4yMSBMMTYzLjQyIDE2OS4wOSBMMTY1LjA5IDE2OS4wMiBMMTY2Ljc1IDE2OS4wMCBMMTY4LjQxIDE2OS4wMiBMMTcwLjA4IDE2OS4wOSBMMTcxLjc0IDE2OS4yMSBMMTczLjQwIDE2OS4zOCBMMTc1LjA3IDE2OS41OSBMMTc2LjczIDE2OS44NSBMMTc4LjM5IDE3MC4xNSBMMTgwLjA2IDE3MC41MCBMMTgxLjcyIDE3MC45MCBMMTgzLjM4IDE3MS4zMyBMMTg1LjA1IDE3MS44MiBMMTg2LjcxIDE3Mi4zNCBMMTg4LjM3IDE3Mi45MSBMMTkwLjA0IDE3My41MSBMMTkxLjcwIDE3NC4xNiBMMTkzLjM2IDE3NC44NCBMMTk1LjAzIDE3NS41NiBMMTk2LjY5IDE3Ni4zMiBMMTk4LjM1IDE3Ny4xMSBMMjAwLjAyIDE3Ny45MyBMMjAxLjY4IDE3OC43OSBMMjAzLjM0IDE3OS42OCBMMjA1LjAxIDE4MC41OSBMMjA2LjY3IDE4MS41MyBMMjA4LjMzIDE4Mi41MCBMMjEwLjAwIDE4My40OSBMMjExLjY2IDE4NC41MCBMMjEzLjMyIDE4NS41NCBMMjE0Ljk5IDE4Ni41OSBMMjE2LjY1IDE4Ny42NiBMMjE4LjMxIDE4OC43NCBMMjE5Ljk4IDE4OS44MyBMMjIxLjY0IDE5MC45NCBMMjIzLjMwIDE5Mi4wNiBMMjI0Ljk3IDE5My4xOCBMMjI2LjYzIDE5NC4zMCBMMjI4LjI5IDE5NS40MyBMMjI5Ljk2IDE5Ni41NyBMMjMxLjYyIDE5Ny43MCBMMjMzLjI4IDE5OC44MiBMMjM0Ljk1IDE5OS45NCBMMjM2LjYxIDIwMS4wNiBMMjM4LjI3IDIwMi4xNyBMMjM5Ljk0IDIwMy4yNiBMMjQxLjYwIDIwNC4zNCBMMjQzLjI2IDIwNS40MSBMMjQ0LjkzIDIwNi40NiBMMjQ2LjU5IDIwNy41MCBMMjQ4LjI1IDIwOC41MSBMMjQ5LjkyIDIwOS41MCBMMjUxLjU4IDIxMC40NyBMMjUzLjI0IDIxMS40MSBMMjU0LjkxIDIxMi4zMiBMMjU2LjU3IDIxMy4yMSBMMjU4LjIzIDIxNC4wNyBMMjU5LjkwIDIxNC44OSBMMjYxLjU2IDIxNS42OCBMMjYzLjIyIDIxNi40NCBMMjY0Ljg5IDIxNy4xNiBMMjY2LjU1IDIxNy44NCBMMjY4LjIxIDIxOC40OSBMMjY5Ljg4IDIxOS4wOSBMMjcxLjU0IDIxOS42NiBMMjczLjIwIDIyMC4xOCBMMjc0Ljg3IDIyMC42NyBMMjc2LjUzIDIyMS4xMCBMMjc4LjE5IDIyMS41MCBMMjc5Ljg2IDIyMS44NSBMMjgxLjUyIDIyMi4xNSBMMjgzLjE4IDIyMi40MSBMMjg0Ljg1IDIyMi42MiBMMjg2LjUxIDIyMi43OSBMMjg4LjE3IDIyMi45MSBMMjg5Ljg0IDIyMi45OCBMMjkxLjUwIDIyMy4wMCBMMjkzLjE2IDIyMi45OCBMMjk0LjgzIDIyMi45MSBMMjk2LjQ5IDIyMi43OSBMMjk4LjE1IDIyMi42MiBMMjk5LjgyIDIyMi40MSBMMzAxLjQ4IDIyMi4xNSBMMzAzLjE0IDIyMS44NSBMMzA0LjgxIDIyMS41MCBMMzA2LjQ3IDIyMS4xMCBMMzA4LjEzIDIyMC42NyBMMzA5LjgwIDIyMC4xOCBMMzExLjQ2IDIxOS42NiBMMzEzLjEyIDIxOS4wOSBMMzE0Ljc5IDIxOC40OSBMMzE2LjQ1IDIxNy44NCBMMzE4LjExIDIxNy4xNiBMMzE5Ljc4IDIxNi40NCBMMzIxLjQ0IDIxNS42OCBMMzIzLjEwIDIxNC44OSBMMzI0Ljc3IDIxNC4wNyBMMzI2LjQzIDIxMy4yMSBMMzI4LjA5IDIxMi4zMiBMMzI5Ljc2IDIxMS40MSBMMzMxLjQyIDIxMC40NyBMMzMzLjA4IDIwOS41MCBMMzM0Ljc1IDIwOC41MSBMMzM2LjQxIDIwNy41MCBMMzM4LjA3IDIwNi40NiBMMzM5Ljc0IDIwNS40MSBMMzQxLjQwIDIwNC4zNCBMMzQzLjA2IDIwMy4yNiBMMzQ0LjczIDIwMi4xNyBMMzQ2LjM5IDIwMS4wNiBMMzQ4LjA1IDE5OS45NCBMMzQ5LjcyIDE5OC44MiBMMzUxLjM4IDE5Ny43MCBMMzUzLjA0IDE5Ni41NyBMMzU0LjcxIDE5NS40MyBMMzU2LjM3IDE5NC4zMCBMMzU4LjAzIDE5My4xOCBMMzU5LjcwIDE5Mi4wNiBMMzYxLjM2IDE5MC45NCBMMzYzLjAyIDE4OS44MyBMMzY0LjY5IDE4OC43NCBMMzY2LjM1IDE4Ny42NiBMMzY4LjAxIDE4Ni41OSBMMzY5LjY4IDE4NS41NCBMMzcxLjM0IDE4NC41MCBMMzczLjAwIDE4My40OSBMMzc0LjY3IDE4Mi41MCBMMzc2LjMzIDE4MS41MyBMMzc3Ljk5IDE4MC41OSBMMzc5LjY2IDE3OS42OCBMMzgxLjMyIDE3OC43OSBMMzgyLjk4IDE3Ny45MyBMMzg0LjY1IDE3Ny4xMSBMMzg2LjMxIDE3Ni4zMiBMMzg3Ljk3IDE3NS41NiBMMzg5LjY0IDE3NC44NCBMMzkxLjMwIDE3NC4xNiBMMzkyLjk2IDE3My41MSBMMzk0LjYzIDE3Mi45MSBMMzk2LjI5IDE3Mi4zNCBMMzk3Ljk1IDE3MS44MiBMMzk5LjYyIDE3MS4zMyBMNDAxLjI4IDE3MC45MCBMNDAyLjk0IDE3MC41MCBMNDA0LjYxIDE3MC4xNSBMNDA2LjI3IDE2OS44NSBMNDA3LjkzIDE2OS41OSBMNDA5LjYwIDE2OS4zOCBMNDExLjI2IDE2OS4yMSBMNDEyLjkyIDE2OS4wOSBMNDE0LjU5IDE2OS4wMiBMNDE2LjI1IDE2OS4wMCBMNDE3LjkxIDE2OS4wMiBMNDE5LjU4IDE2OS4wOSBMNDIxLjI0IDE2OS4yMSBMNDIyLjkwIDE2OS4zOCBMNDI0LjU3IDE2OS41OSBMNDI2LjIzIDE2OS44NSBMNDI3Ljg5IDE3MC4xNSBMNDI5LjU2IDE3MC41MCBMNDMxLjIyIDE3MC45MCBMNDMyLjg4IDE3MS4zMyBMNDM0LjU1IDE3MS44MiBMNDM2LjIxIDE3Mi4zNCBMNDM3Ljg3IDE3Mi45MSBMNDM5LjU0IDE3My41MSBMNDQxLjIwIDE3NC4xNiBMNDQyLjg2IDE3NC44NCBMNDQ0LjUzIDE3NS41NiBMNDQ2LjE5IDE3Ni4zMiBMNDQ3Ljg1IDE3Ny4xMSBMNDQ5LjUyIDE3Ny45MyBMNDUxLjE4IDE3OC43OSBMNDUyLjg0IDE3OS42OCBMNDU0LjUxIDE4MC41OSBMNDU2LjE3IDE4MS41MyBMNDU3LjgzIDE4Mi41MCBMNDU5LjUwIDE4My40OSBMNDYxLjE2IDE4NC41MCBMNDYyLjgyIDE4NS41NCBMNDY0LjQ5IDE4Ni41OSBMNDY2LjE1IDE4Ny42NiBMNDY3LjgxIDE4OC43NCBMNDY5LjQ4IDE4OS44MyBMNDcxLjE0IDE5MC45NCBMNDcyLjgwIDE5Mi4wNiBMNDc0LjQ3IDE5My4xOCBMNDc2LjEzIDE5NC4zMCBMNDc3Ljc5IDE5NS40MyBMNDc5LjQ2IDE5Ni41NyBMNDgxLjEyIDE5Ny43MCBMNDgyLjc4IDE5OC44MiBMNDg0LjQ1IDE5OS45NCBMNDg2LjExIDIwMS4wNiBMNDg3Ljc3IDIwMi4xNyBMNDg5LjQ0IDIwMy4yNiBMNDkxLjEwIDIwNC4zNCBMNDkyLjc2IDIwNS40MSBMNDk0LjQzIDIwNi40NiBMNDk2LjA5IDIwNy41MCBMNDk3Ljc1IDIwOC41MSBMNDk5LjQyIDIwOS41MCBMNTAxLjA4IDIxMC40NyBMNTAyLjc0IDIxMS40MSBMNTA0LjQxIDIxMi4zMiBMNTA2LjA3IDIxMy4yMSBMNTA3LjczIDIxNC4wNyBMNTA5LjQwIDIxNC44OSBMNTExLjA2IDIxNS42OCBMNTEyLjcyIDIxNi40NCBMNTE0LjM5IDIxNy4xNiBMNTE2LjA1IDIxNy44NCBMNTE3LjcxIDIxOC40OSBMNTE5LjM4IDIxOS4wOSBMNTIxLjA0IDIxOS42NiBMNTIyLjcwIDIyMC4xOCBMNTI0LjM3IDIyMC42NyBMNTI2LjAzIDIyMS4xMCBMNTI3LjY5IDIyMS41MCBMNTI5LjM2IDIyMS44NSBMNTMxLjAyIDIyMi4xNSBMNTMyLjY4IDIyMi40MSBMNTM0LjM1IDIyMi42MiBMNTM2LjAxIDIyMi43OSBMNTM3LjY3IDIyMi45MSBMNTM5LjM0IDIyMi45OCBMNTQxLjAwIDIyMy4wMCIgc3Ryb2tlPSIjYjk2NjI4IiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWRhc2hhcnJheT0iIiBmaWxsPSJub25lIi8+PC9zdmc+" class="lecture-figure"></p>
-<figcaption>同一驻波的场分布有正负号，真空电场方差始终非负。</figcaption>
-</figure>
+<div class="fragment" data-fragment-index="2">
+<p>同一频率下，单模的零点能固定。有效模式体积越小，能量越集中，波腹处的场方差越大。</p>
 </div>
-<p><span class="caption">同一驻波的场分布有正负号，真空电场方差始终非负。</span></p>
+<div class="fragment result" data-fragment-index="2">
+<p>位置、偶极投影和模式体积共同决定耦合：<span class="math inline">\(|g|^2\propto |u(\mathbf r)|^2\cos^2\theta/V_{\rm eff}\)</span>。</p>
 </div>
 </div>
-<div class="finding">
-<div class="fragment">
-<p>频率相同时，同一份场能量集中在更小的有效体积内，波腹处真空电场更强。</p>
-</div>
-<div class="result fragment">
-<p>固定原子和频率，位置、偶极方向与有效体积共同决定局域耦合：<span class="math inline">\(|g|^2\propto |u(\mathbf r)|^2\cos^2\theta/V_{\rm eff}\)</span>。</p>
-</div>
-</div>
-</div>
+
 </section>
 
 <section>
@@ -2929,8 +3006,9 @@ margin-right: 0; }
 <p>最佳匹配时，腔通道的发射率是同一原子自由空间辐射率的多少倍？<br>
 腔内为真空，取快泄漏弱耦合。原子与腔共振，位于波腹，偶极平行于偏振。</p>
 <div class="fragment">
-<p>腔通道的速率为 <span class="math inline">\(4|g|^2/\kappa\)</span>。代入波腹耦合和 <span class="math inline">\(Q=\omega_c/\kappa\)</span>，得 <span class="math display">\[\Gamma_c=\frac{4}{\kappa}\frac{\omega_c|\mathbf d_{ge}|^2}{2\hbar\varepsilon_0 V_{\rm eff}}
-=\frac{2Q|\mathbf d_{ge}|^2}{\hbar\varepsilon_0 V_{\rm eff}}.\]</span></p>
+<p>腔通道的速率为 <span class="math inline">\(4|g|^2/\kappa\)</span>。代入波腹耦合和 <span class="math inline">\(Q=\omega_c/\kappa\)</span>，得</p>
+<div class="equation"><span class="math display">\[\Gamma_c=\frac{4}{\kappa}\frac{\omega_c|\mathbf d_{ge}|^2}{2\hbar\varepsilon_0 V_{\rm eff}}
+=\frac{2Q|\mathbf d_{ge}|^2}{\hbar\varepsilon_0 V_{\rm eff}}.\]</span></div>
 </div>
 <div class="fragment">
 <p>三维自由空间的电偶极速率为 <span class="math inline">\(\Gamma_0=\omega_0^3|\mathbf d_{ge}|^2/(3\pi\varepsilon_0\hbar c^3)\)</span>。取比值后，跃迁偶极消去。</p>
@@ -3180,7 +3258,8 @@ margin-right: 0; }
 <div class="s-body">
 <p>在共振腔中，初态为 <span class="math inline">\(|e,0\rangle\)</span>。令 <span class="math inline">\(c_e,c_c\)</span> 分别表示激发留在原子、留在腔内的概率幅，取实耦合 <span class="math inline">\(g&gt;0\)</span>。</p>
 <div class="fragment">
-<p>在旋转表象中，耦合使两项交换，漏光使腔幅衰减： <span class="math display">\[\dot c_e=-igc_c,\qquad\dot c_c=-igc_e-\tfrac{\kappa}{2}c_c,\qquad(c_e,c_c)_{t=0}=(1,0).\]</span></p>
+<p>在旋转表象中，耦合使两项交换，漏光使腔幅衰减：</p>
+<div class="equation"><span class="math display">\[\dot c_e=-igc_c,\qquad\dot c_c=-igc_e-\tfrac{\kappa}{2}c_c,\qquad(c_e,c_c)_{t=0}=(1,0).\]</span></div>
 </div>
 <div class="fragment">
 <p>当 <span class="math inline">\(\kappa\gg g\)</span>，略过最初的腔场建立过程，腔幅迅速跟随原子。令 <span class="math inline">\(\dot c_c\simeq0\)</span>，得 <span class="math inline">\(c_c\simeq-2igc_e/\kappa\)</span>。</p>
@@ -5137,6 +5216,40 @@ function populations(t, k) {
   return [pe, pc, Math.max(0, 1 - pe - pc)];
 }
 
+function initializeOverlap() {
+  const position = $("overlap-z"), angle = $("overlap-angle");
+  function draw(id, z, degrees) {
+    const left = 18, right = 346, middle = 81, px = left + (right - left) * z;
+    const theta = degrees * Math.PI / 180;
+    const variance = Math.sin(Math.PI * z) ** 2;
+    const coupling = variance * Math.cos(theta) ** 2;
+    const scene = rect(left - 6, middle - 43, 6, 86, C.gray)
+      + rect(right, middle - 43, 6, 86, C.gray)
+      + line(left, middle, right, middle, C.grid, 2)
+      + wave(left, middle, right-left, 49, 1, C.b)
+      + line(px, middle, px, middle-49*Math.sin(Math.PI*z), C.gray, 1.5, "3 3")
+      + dot(px, middle, 6, C.o)
+      + arr(px, middle, px+36*Math.sin(theta), middle-36*Math.cos(theta), C.o, 4)
+      + arr(299, 34, 299, 7, C.ink, 2.5) + txt(288, 26, "偏振", "end", C.ink, 20);
+    svg(id, 365, 137, scene + txt(27, 130, equation`z=0`, "start", C.ink, 18)
+      + txt(337, 130, equation`z=L`, "end", C.ink, 18));
+    $(id).firstChild.setAttribute("aria-label", "同一驻波内，原子位于腔长的 "+z+" 倍处，偶极与偏振夹角 "+degrees+" 度");
+    $(id+"-values").innerHTML = [["真空场方差", variance], ["耦合强度平方", coupling]].map(([name,value]) =>
+      '<div><span>'+name+'</span><strong>'+inlineLabel(formula(fmt(value)))+'</strong></div>').join("");
+  }
+  function update() {
+    const z = Number(position.value), degrees = Number(angle.value);
+    $("overlap-z-out").innerHTML = inlineLabel(formula(fmt(z)));
+    $("overlap-angle-out").innerHTML = inlineLabel(equation`${degrees}^\circ`);
+    draw("overlap-shift", z, 0);
+    draw("overlap-turn", z, degrees);
+  }
+  draw("overlap-start", 0.5, 0);
+  position.addEventListener("input", update);
+  angle.addEventListener("input", update);
+  update();
+}
+
 function initializeTrials() {
   // The same illustrative shots and common clock as the first recap film.
   const times = [2.05, 7.30, 1.20, 9.75, 0.65, 5.45, 3.55, 2.95];
@@ -5157,8 +5270,8 @@ function initializeTrials() {
     return button;
   });
 
-  let drawing = txt(66, 21, "八次制备", "start", C.ink, 23)
-    + dot(232, 14, 5, C.o) + txt(246, 21, "首次探测到光子", "start", C.ink, 22);
+  let drawing = txt(66, 21, "首批八次（示意）", "start", C.ink, 23)
+    + dot(284, 14, 5, C.o) + txt(298, 21, "首次探测到光子", "start", C.ink, 22);
   times.forEach((t, i) => {
     drawing += txt(46, y(i) + 6, i + 1, "end", C.ink, 19)
       + line(x(0), y(i), x(end), y(i), C.grid)
@@ -5177,6 +5290,8 @@ function initializeTrials() {
       + txt(x(t), 362, t, "middle", C.ink, 18);
   }
   drawing += txt(805,362,"ns","start",C.ink,20)
+    + line(x(checkpoint),29,x(checkpoint),level(total),C.gray,1.3,"3 5")
+    + '<g class="batch-curves" fill="none" stroke-linejoin="round"><path class="first-full" stroke="'+C.b+'" stroke-width="3"/><path class="second-stair" stroke="'+C.o+'" stroke-width="3" stroke-dasharray="8 4"/><path class="many-stair" stroke="'+C.g+'" stroke-width="3.5"/></g>'
     + '<path class="survival-stair" fill="none" stroke="'+C.b+'" stroke-width="4"/>'
     + '<line class="record-guide" stroke="'+C.g+'" stroke-width="2" stroke-dasharray="5 3" y1="29" y2="338"/>'
     + '<circle class="record-tip" r="5" fill="'+C.g+'"/>'
@@ -5270,16 +5385,48 @@ function initializeTrials() {
   tool.addEventListener("keydown", e => {
     if (e.target.closest("button") && ["Enter"," "].includes(e.key)) e.stopPropagation();
   });
+  const small = root.querySelector(".batch-small"), large = root.querySelector(".batch-large");
+  const redraw = $("batch-redraw");
+  // Reproducible simulation for class and review. Each redraw advances the stream.
+  let seed = 20261130;
+  function sample(size) {
+    return Array.from({length:size}, () => {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return -4 * Math.log1p(-(seed + 0.5) / 4294967296);
+    });
+  }
+  function stepPath(batch) {
+    const sorted = batch.slice().sort((a,b) => a-b);
+    let path = "M"+x(0)+" "+level(0);
+    for (let i=0; i<sorted.length && sorted[i]<=end; i++) {
+      path += " H"+x(sorted[i]).toFixed(2)+" V"+level((i+1)*total/batch.length).toFixed(2);
+    }
+    return path+" H"+x(end);
+  }
+  function simulate() {
+    for (const [n, selector, output] of [[8,".second-stair","batch-small-share"],[800,".many-stair","batch-large-share"]]) {
+      const batch = sample(n);
+      chart.querySelector(selector).setAttribute("d",stepPath(batch));
+      const remaining = batch.filter(t => t > checkpoint).length;
+      $(output).innerHTML = inlineLabel(equation`${remaining}/${n}`) + "（" + fmt(100*remaining/n,1) + "%）";
+    }
+  }
+  chart.querySelector(".first-full").setAttribute("d",stepPath(times));
+  simulate();
+  redraw.addEventListener("click",simulate);
   let stage = -2, savedTime = 0;
   function sync() {
-    const current = reading.classList.contains("visible") ? 1 : 0;
+    const current = large.classList.contains("visible") ? 3 : small.classList.contains("visible") ? 2 : reading.classList.contains("visible") ? 1 : 0;
     if (current === stage) return;
-    if (current === 1) { savedTime = time; if (time < checkpoint) seek(checkpoint); }
-    if (current === 0) seek(stage === 1 ? savedTime : 0);
+    if (stage <= 0 && current > 0) savedTime = time;
+    if (current > 0) seek(checkpoint);
+    else seek(stage > 0 ? savedTime : 0);
+    tool.dataset.comparison = String(current);
+    redraw.hidden = current < 2;
     stage = current;
   }
   const observer = new MutationObserver(sync);
-  observer.observe(reading,{attributes:true,attributeFilter:["class"]});
+  [reading,small,large].forEach(el=>observer.observe(el,{attributes:true,attributeFilter:["class"]}));
   Reveal.on("slidechanged", () => { if (Reveal.getCurrentSlide() !== root) stop(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
   sync();
@@ -5287,6 +5434,7 @@ function initializeTrials() {
 
 function initializeLectureLabs() {
   initializeTrials();
+  initializeOverlap();
 
   control(["photons"], (n) => {
     let s = "";
