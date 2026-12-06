@@ -10,12 +10,11 @@
     8,
     9,
     10,
-    11
-  ],
-  "notes_only_lectures": [],
-  "slides_only_lectures": [
+    11,
     12
   ],
+  "notes_only_lectures": [],
+  "slides_only_lectures": [],
   "standalone_notes_lectures": [
     4,
     5,
@@ -24,13 +23,15 @@
     8,
     9,
     10,
-    11
+    11,
+    12
   ],
   "notes_acceptance": {
     "6": "quantum-notes/qa/lecture06/references-20261026/acceptance.json",
     "9": "quantum-notes/qa/lecture09-publication/acceptance.json",
     "10": "quantum-notes/qa/lecture10-publication/acceptance.json",
-    "11": "quantum-notes/qa/lecture11-local/notes-release.json"
+    "11": "quantum-notes/qa/lecture11-local/notes-release.json",
+    "12": "quantum-notes/qa/lecture12/notes-release.json"
   },
   "standalone_notes_sources": {
     "5": "quantum-notes/drafts/lecture05-study/lecture05.html"
@@ -46,7 +47,8 @@
     8,
     9,
     10,
-    11
+    11,
+    12
   ],
   "after_class_lectures": [],
   "notes_preview_acceptance": {
@@ -58,7 +60,8 @@
     ]
   },
   "note_title_aliases": {
-    "光场量子化：光为什么具有离散的能量？": "光场量子化：从一个振动模式到光子"
+    "光场量子化：光为什么具有离散的能量？": "光场量子化：从一个振动模式到光子",
+    "光与物质相互作用：Jaynes–Cummings模型": "腔中的原子与光子"
   },
   "slides_preview_acceptance": {},
   "classroom_recaps": {
@@ -113,5 +116,8 @@
   },
   "slides_only_titles": {
     "12": "腔中的原子与光子"
+  },
+  "pdf_acceptance": {
+    "12": "quantum-slides/qa/lecture12/pdf/report.json"
   }
 }

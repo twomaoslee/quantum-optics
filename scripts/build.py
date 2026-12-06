@@ -486,6 +486,16 @@ def update_notes(root, numbers):
     homepage.write_text(new_tab_material_links(sync_note_titles(home)))
     sync_notes_sidebar(DIST/'notes', root/'quantum-notes/_book/index.html')
 
+def verify_pdf_release(root, number, source):
+    report = CONFIG.get('pdf_acceptance', {}).get(str(number))
+    if report:
+        acceptance = json.loads((root / report).read_text())
+        deck = slide_source(root, number) / f'lecture{number:02d}.html'
+        if (acceptance['visual_review'] != 'passed'
+            or acceptance['pdf_sha256'] != hashlib.sha256(source.read_bytes()).hexdigest()
+            or acceptance['source_sha256'] != hashlib.sha256(deck.read_bytes()).hexdigest()):
+            raise SystemExit(f'PDF or source does not match the reviewed release: {number}')
+
 def update_pdfs(root, numbers):
     """Publish authorized PDF downloads without rebuilding notes or slides."""
     if not set(numbers) <= PUBLISHED_PDFS:
@@ -493,7 +503,7 @@ def update_pdfs(root, numbers):
     home = DIST/'index.html'
     text = home.read_text()
     for number in numbers:
-        if number not in (4, 5, 6, 7, 8, 9, 10, 11):
+        if number not in (4, 5, 6, 7, 8, 9, 10, 11, 12):
             raise SystemExit('Targeted PDF update has no configured source for this lecture.')
         name = f'lecture{number:02d}'
         files = {4: [('第四讲课件.pdf', 'slides', '课件 PDF · 46 页')],
@@ -503,7 +513,8 @@ def update_pdfs(root, numbers):
                  8: [('第八讲课件.pdf', 'slides', '课件 PDF · 52 页')],
                  9: [('第九讲课件.pdf', 'slides', '课件 PDF · 46 页')],
                  10: [('第十讲课件.pdf', 'slides', '课件 PDF · 46 页')],
-                 11: [('第十一讲课件.pdf', 'slides', '课件 PDF · 39 页')]}[number]
+                 11: [('第十一讲课件.pdf', 'slides', '课件 PDF · 39 页')],
+                 12: [('第十二讲课件.pdf', 'slides', '课件 PDF · 37 页')]}[number]
         # Handouts are local-only; remove the previously published copy.
         (DIST/f'downloads/{name}-print-9up.pdf').unlink(missing_ok=True)
         links = ''
@@ -511,6 +522,7 @@ def update_pdfs(root, numbers):
             source = root/'output/pdf'/filename
             if not source.is_file():
                 raise SystemExit(f'Missing PDF: {filename}')
+            verify_pdf_release(root, number, source)
             target = DIST/f'downloads/{name}-{suffix}.pdf'
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
@@ -615,7 +627,7 @@ def main():
                         help='Preserve other note pages and search entries from the committed release.')
     parser.add_argument('--update-curriculum', action='store_true',
                         help='Refresh the syllabus and shared titles while preserving published chapter bodies.')
-    parser.add_argument('--update-pdfs', type=int, nargs='+', choices=sorted(PUBLISHED_PDFS & {4, 5, 6, 7, 8, 9, 10, 11}), help='Publish authorized PDF downloads only.')
+    parser.add_argument('--update-pdfs', type=int, nargs='+', choices=sorted(PUBLISHED_PDFS & {4, 5, 6, 7, 8, 9, 10, 11, 12}), help='Publish authorized PDF downloads only.')
     parser.add_argument('--update-recaps', type=int, nargs='+', choices=sorted(int(n) for n in CONFIG.get('classroom_recaps', {})), help='Publish authorized anonymous classroom recaps and links only.')
     global MATERIAL_UPDATES, DESCRIPTIONS_ONLY, READING_STYLE_UPDATES, CURRICULUM_ONLY, TEXT_SOURCE_ROOT
     args = parser.parse_args()
@@ -728,7 +740,8 @@ def main():
             8: (root/'output/pdf/第八讲课件.pdf', 52),
             9: (root/'output/pdf/第九讲课件.pdf', 46),
             10: (root/'output/pdf/第十讲课件.pdf', 46),
-            11: (root/'output/pdf/第十一讲课件.pdf', 39)}
+            11: (root/'output/pdf/第十一讲课件.pdf', 39),
+            12: (root/'output/pdf/第十二讲课件.pdf', 37)}
     required = [notes/'index.html'] + list(note_sources.values()) + [pdfs[n][0] for n in PUBLISHED_PDFS] + [slide_source(root, n)/f'lecture{n:02d}.html' for n in PUBLISHED_SLIDES]
     for path in required:
         if not path.is_file():
@@ -791,6 +804,7 @@ def main():
         shutil.copy2(slides/'assets/branding/csu-logo.png', DIST/'assets/csu-logo.png')
     (DIST/'downloads').mkdir(exist_ok=True)
     for n in sorted(PUBLISHED_PDFS if not notes_only_update else set()):
+        verify_pdf_release(root, n, pdfs[n][0])
         shutil.copy2(pdfs[n][0], DIST/f'downloads/lecture{n:02d}-slides.pdf')
     shutil.copy2(SITE/'site.css', DIST/'site.css')
     (DIST/'.nojekyll').touch()
@@ -845,7 +859,7 @@ def main():
         lectures = [(number, re.sub(r'\s*\{[^}]*\}\s*$', '', title))
                     for number, title in re.findall(r'^### 第(\d+)讲[　 ]+([^\n]+)',unit_text,re.M)]
         units.append((unit_title,lectures))
-    titles = {int(number): title for _, lectures in units for number, title in lectures}
+    titles = {int(number): sync_note_titles(title) for _, lectures in units for number, title in lectures}
     titles.update((int(number), title) for number, title in CONFIG.get('slides_only_titles', {}).items()
                   if int(number) in PUBLISHED_SLIDES - PUBLISHED)
     from lecture_descriptions import load_descriptions, render_description
