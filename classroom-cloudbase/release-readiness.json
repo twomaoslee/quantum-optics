@@ -3,7 +3,7 @@
   "scope": "Lectures 7–12; fixed QR for formal classes, isolated trials, and discussion/self-check feedback.",
   "local_browser": "passed",
   "backend_tests": "passed",
-  "backend_test_count": 49,
+  "backend_test_count": 50,
   "cloud_deployment": "passed",
   "cloud_sdk_smoke": "passed",
   "real_phone_network": "pending_teacher_phone_test",
@@ -212,7 +212,7 @@
     "classroom-cloudbase/test/history.test.cjs": "4681839726a6a70202e3dbd6cc4ba64c93b47833c1c452e839a9005a4e313e37",
     "classroom/export-csv.js": "76e6687efbd2281d16601ef538b3869cca7ff9538a850ab73e475221018e2922",
     "classroom-cloudbase/test/export.test.cjs": "f2acaec10a1b3237d6379ef4c2e49c09c1e6264e0deae357fe203cf88cd89f8a",
-    "classroom-cloudbase/functions/classroom/reasons.json": "3fb10d7bafd595ff9e634dcffcfd59671920951e950d8b70ed6ceeb4213ddbff",
+    "classroom-cloudbase/functions/classroom/reasons.json": "5d6d43847891272eb346e3edd1199cf1d09e1920d892fe115da2672de1a88a50",
     "classroom-cloudbase/test/reasons.test.cjs": "404f531d8390a925adecb5dfa5e54b1cc6cf94952609e8623557bd658023d5e8",
     "classroom/comparison-view.js": "79053ced84942c4840db6b6df8fe860af855cbd09a766ca5078d31d0c8f30f76",
     "classroom-cloudbase/test/comparison.test.cjs": "a054388d4c44e4a74a1c69e5f4dc6140d8ea18fe33947b1efaf1e67728ee68b0",
@@ -537,7 +537,13 @@
     "local_browser": "Nine projected question panels verified with two independent student sessions, shared QR entry, timed submission, optional comments, results and a separately revealed slide solution.",
     "cloud_sdk": "Nine source-matched questions in an isolated classroom; reason menus, answers, counts, history and 18 export rows verified. Immediate feedback and locked self-check verified separately.",
     "real_phone_network": "pending_physical_phone_test",
-    "backend_tests": 49,
-    "cloud_deployment": "Code-only update of the existing classroom function; its original runtime, gateway and environment settings retained."
+    "backend_tests": 50,
+    "cloud_deployment": "Code-only update of the existing classroom function; its original runtime, gateway and environment settings retained.",
+    "reason_menu_revision": {
+      "version": "l12-reasons-20261207-v2",
+      "local_service": "Nine questions and 36 choices tested. Each choice has two specific reasons plus the two common options.",
+      "local_browser": "Phone-width presentation tested across all choices of question 1 and a formula-containing reason in question 2. The selected reason and optional comment survive reload.",
+      "deployment": "production_code_updated"
+    }
   }
 }

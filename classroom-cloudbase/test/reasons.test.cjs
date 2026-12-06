@@ -40,38 +40,44 @@ test('all 24 branches become available only after own answer; optional reason up
  const exported=await f.ok('teacher.export');assert.equal(exported.rows.length,6);assert(exported.rows.every(r=>r.reason.text&&r.reason.version===bank.version));
  const output=csv.create(exported);assert(output.includes('选择原因编号'));assert(output.includes('原因提交时间（北京时间）'));assert(output.includes(exported.rows[0].reason.text));
 });
-test('Lecture 8 gives each answer two or three distinct reasons and keeps optional free text and legacy snapshots',async()=>{
- const f=await fixture('l08'),version=bank.lectureVersions.l08;
- let branches=0;
- for(const [questionId,{question}]of [...questions].filter(([id])=>id.startsWith('l08-'))){
-  const choices=question.options.map(([letter])=>letter);
-  assert.deepEqual(Object.keys(bank.questions[questionId]),choices);
-  await f.ok('teacher.open',{questionId});
-  const {round}=await f.ok('student.state',{},f.student);
-  for(const choice of choices){
-   await f.ok('student.submit',{roundId:round.id,choice},f.student);
-   const {own}=await f.ok('student.state',{},f.student),options=own.reasonOptions;
-   assert.deepEqual(options,bank.questions[questionId][choice]);
-   assert.equal(own.reasonOptionsVersion,version);
-   assert.deepEqual(options.slice(-2).map(option=>option.id),['unsure','other']);
-   assert(options.length===4||options.length===5);
-   assert.equal(new Set(options.map(option=>option.text)).size,options.length);
-   const {reason}=await f.ok('student.reason',{roundId:round.id,choice,reasonId:options[0].id,comment:'自定义补充'},f.student);
-   assert.equal(reason.version,version);assert.equal(reason.text,options[0].text);assert.equal(reason.comment,'自定义补充');
-   branches++;
+for(const [lectureId,expectedBranches,legacyVersion] of [
+ ['l08',18,bank.version],
+ ['l12',36,'l12-reasons-20261205-v1'],
+]){
+ test(lectureId+' gives each answer distinct reasons and keeps optional free text and legacy snapshots',async()=>{
+  const f=await fixture(lectureId),version=bank.lectureVersions[lectureId];
+  let branches=0;
+  for(const [questionId,{question}]of [...questions].filter(([id])=>id.startsWith(lectureId+'-'))){
+   const choices=question.options.map(([letter])=>letter);
+   assert.deepEqual(Object.keys(bank.questions[questionId]),choices);
+   await f.ok('teacher.open',{questionId});
+   const {round}=await f.ok('student.state',{},f.student);
+   for(const choice of choices){
+    await f.ok('student.submit',{roundId:round.id,choice},f.student);
+    const {own}=await f.ok('student.state',{},f.student),options=own.reasonOptions;
+    assert.deepEqual(options,bank.questions[questionId][choice]);
+    assert.equal(own.reasonOptionsVersion,version);
+    assert.deepEqual(options.slice(-2).map(option=>option.id),['unsure','other']);
+    assert(options.length===4||options.length===5);
+    assert.deepEqual(options.slice(0,2).map(option=>option.id),[choice+'1',choice+'2']);
+    assert.equal(new Set(options.map(option=>option.text)).size,options.length);
+    const {reason}=await f.ok('student.reason',{roundId:round.id,choice,reasonId:options[1].id,comment:'自定义补充'},f.student);
+    assert.equal(reason.version,version);assert.equal(reason.text,options[1].text);assert.equal(reason.comment,'自定义补充');
+    branches++;
+   }
+   const choice=choices.at(-1);
+   await f.ok('student.reason',{roundId:round.id,choice,reasonId:'other',comment:'只写自己的想法'},f.student);
+   assert.equal((await f.ok('student.state',{},f.student)).own.reason.comment,'只写自己的想法');
+   const [row]=await f.repo.list({kind:'answer',roomCode:f.room,roundId:round.id});
+   const old={...row.reason,version:legacyVersion};
+   await f.repo.set('answer_'+round.id+'_'+row.userId,{...row,reason:old});
+   await f.ok('teacher.close',{questionId,roundId:round.id});
+   const history=await f.ok('student.history',{},f.student);
+   assert.deepEqual(history.questions.find(item=>item.question.id===questionId).rounds[0].own.reason,old);
   }
-  const choice=choices.at(-1);
-  await f.ok('student.reason',{roundId:round.id,choice,reasonId:'other',comment:'只写自己的想法'},f.student);
-  assert.equal((await f.ok('student.state',{},f.student)).own.reason.comment,'只写自己的想法');
-  const [row]=await f.repo.list({kind:'answer',roomCode:f.room,roundId:round.id});
-  const old={...row.reason,version:bank.version};
-  await f.repo.set('answer_'+round.id+'_'+row.userId,{...row,reason:old});
-  await f.ok('teacher.close',{questionId,roundId:round.id});
-  const history=await f.ok('student.history',{},f.student);
-  assert.deepEqual(history.questions.find(item=>item.question.id===questionId).rounds[0].own.reason,old);
- }
- assert.equal(branches,18);
-});
+  assert.equal(branches,expectedBranches);
+ });
+}
 test('reasons cannot create an answer, select another choice, overwrite another student, or cross classrooms; omission is neutral',async()=>{
  const f=await fixture();await f.ok('teacher.open');let r=(await f.ok('teacher.state')).round;
  assert.equal((await f.ok('student.state',{},f.student)).own,null);
