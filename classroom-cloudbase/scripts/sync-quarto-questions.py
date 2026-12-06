@@ -34,11 +34,22 @@ def sync_lecture(number, count):
  source=root.parent.parent/f'quantum-slides/lectures/lecture{number}/lecture{number}.qmd'
  records=[]
  for sec in re.split(r'(?m)(?=^## )',source.read_text()):
-  head=sec.split('\n')[0];m=re.search(rf'#(l{number}-q[1-9]\d*)\b',head)
+  head=sec.split('\n')[0];m=re.search(rf'#(l{number}-q[1-9]\d*)(?=[\s}}])',head)
   if not m:continue
   ref=block(sec,'reference');math=re.findall(r'\$\$(.*?)\$\$',ref,re.S)
   correct=re.search(r'correct="([A-D])"',sec)[1]
   records.append({'question':{'id':m[1],'title':head[3:].split(' {')[0],'stem':mobile_reference(block(sec,'stem')),'math':math[0] if math else '', 'mathLines':math,'reference':mobile_reference(re.sub(r'\$\$.*?\$\$','',ref,flags=re.S)), 'options':[[c,x[2:]] for c,x in zip('ABCD',block(sec,'choices').splitlines())]},'answer':{'correct':correct,'explanation':re.sub(r'^[A-D]。','',block(sec,'result'))}})
+  if number=='12':
+   question=records[-1]['question']
+   question['reference']=re.sub(r'<div class="jc-lab[^"]*" data-mode="[^"]+"></div>','',question['reference']).strip()
+   figures={'l12-q1':'低损耗腔中的三个概率','l12-q4':'腔内布居与首次完全转移时的缀饰态概率幅','l12-q5':'两个时刻的裸态概率幅','l12-q9':'原子激发概率与时间（纳秒）'}
+   if m[1] in figures:
+    question['figure']='figures/'+m[1]+'.png'
+    question['figureAlt']=figures[m[1]]
+   if m[1]=='l12-q4':
+    question['stem']=question['stem'].replace('拖动游标，到','观察图中游标，在')
+   answer=records[-1]['answer']
+   answer['explanation']=re.sub(r'(?m)(?<!\\)\\$', '', answer['explanation'])
   if m[1]=='l11-q5':
    records[-1]['question']['figure']='figures/l11-readlife.svg'
   if m[1]=='l11-q10':
@@ -52,8 +63,8 @@ def sync_lecture(number, count):
 if __name__ == '__main__':
  import argparse
  parser=argparse.ArgumentParser()
- parser.add_argument('--lecture',choices=['09','10','11'])
+ parser.add_argument('--lecture',choices=['09','10','11','12'])
  selected=parser.parse_args().lecture
- for number,count in [('09',8),('10',9),('11',10)]:
+ for number,count in [('09',8),('10',9),('11',10),('12',9)]:
   if selected in (None,number):
    sync_lecture(number,count)

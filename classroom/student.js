@@ -108,11 +108,11 @@
   // formula line, roughly 1200 times per lecture on each student's phone.
   if(drawnQuestionId!==next.question.id){
    drawnQuestionId=next.question.id;
-   const number=$('question-number');if(number)number.textContent=next.question.title.match(/^思考题\s*\d+/)?.[0]||'当前题目';
+   const number=$('question-number');if(number)number.textContent=next.question.title.match(/^(?:思考题|课堂题)\s*\d+/)?.[0]||'当前题目';
    $('title').textContent=next.question.title;richText($('stem'),next.question.stem);
    const previousFigure=$('question-figure');if(previousFigure)previousFigure.remove();
-   if(next.question.figure==='figures/l11-readlife.svg'){
-    const graph=document.createElement('img');graph.id='question-figure';graph.alt='激发态布居随时间的变化';graph.src=next.question.figure;graph.style.cssText='display:block;width:100%;max-width:38rem;margin:8px auto';$('stem').after(graph);
+   if(next.question.figure==='figures/l11-readlife.svg'||/^figures\/l12-q[1459]\.png$/.test(next.question.figure)){
+    const graph=document.createElement('img');graph.id='question-figure';graph.alt=next.question.figureAlt||'激发态布居随时间的变化';graph.src=next.question.figure;graph.style.cssText='display:block;width:100%;max-width:38rem;margin:8px auto';$('stem').after(graph);
    }
    richText($('reference'),next.question.reference);$('math').replaceChildren();
    for(let math of next.question.mathLines||[next.question.math]){

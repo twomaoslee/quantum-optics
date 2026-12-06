@@ -386,8 +386,10 @@ def update_slides(root, numbers):
         if not match:
             if number in PUBLISHED:
                 raise SystemExit(f'Missing homepage entry for {name}')
-            title = re.search(r'^### 第'+str(number)+r'讲[　 ]+([^\n{]+)',
-                              (root/'quantum-notes/outline.qmd').read_text(), re.M)[1].strip()
+            title = CONFIG.get('slides_only_titles', {}).get(str(number))
+            if title is None:
+                title = re.search(r'^### 第'+str(number)+r'讲[　 ]+([^\n{]+)',
+                                  (root/'quantum-notes/outline.qmd').read_text(), re.M)[1].strip()
             card = (f'<article class="lecture"><div class="lecture-number" aria-hidden="true">{number:02d}</div>'
                     f'<div><h3><a href="slides/{name}.html"><span class="sr-only">第 {number} 讲：</span>{escape(title)}</a></h3>'
                     '<p>课堂课件与两处互动演示。</p><p class="revision">资料更新：2000-01-01</p></div>'
@@ -541,7 +543,8 @@ def update_curriculum(root):
                 label = f'<a href="notes/lecture{number:02d}.html">{label}</a>'
                 status = '可阅读'
             elif number in PUBLISHED_SLIDES:
-                label = f'<a href="slides/lecture{number:02d}.html">{label}</a>'
+                slide_title = CONFIG.get('slides_only_titles', {}).get(str(number), name)
+                label = f'<a href="slides/lecture{number:02d}.html">{escape(slide_title)}</a>'
                 status = '课件已发布'
             rows.append(f'<li><span class="num">{number:02d}</span><span class="lecture-title">{label}</span><span class="status">{status}</span></li>')
         blocks.append(f'<section class="unit" aria-labelledby="unit-{unit_number}"><div class="unit-heading"><h3 id="unit-{unit_number}">{escape(title)}</h3><p class="unit-range">第 {lectures[0][0]}—{lectures[-1][0]} 讲</p></div><ol start="{lectures[0][0]}">{"".join(rows)}</ol></section>')
@@ -843,6 +846,8 @@ def main():
                     for number, title in re.findall(r'^### 第(\d+)讲[　 ]+([^\n]+)',unit_text,re.M)]
         units.append((unit_title,lectures))
     titles = {int(number): title for _, lectures in units for number, title in lectures}
+    titles.update((int(number), title) for number, title in CONFIG.get('slides_only_titles', {}).items()
+                  if int(number) in PUBLISHED_SLIDES - PUBLISHED)
     from lecture_descriptions import load_descriptions, render_description
     descriptions = load_descriptions(SITE)
     summaries = {number: (titles[number], render_description(descriptions[str(number)]))

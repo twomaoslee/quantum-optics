@@ -13,7 +13,9 @@
     11
   ],
   "notes_only_lectures": [],
-  "slides_only_lectures": [],
+  "slides_only_lectures": [
+    12
+  ],
   "standalone_notes_lectures": [
     4,
     5,
@@ -106,6 +108,10 @@
     "8": "quantum-slides/lectures/lecture08",
     "9": "quantum-slides/lectures/lecture09",
     "10": "quantum-slides/lectures/lecture10",
-    "11": "quantum-slides/lectures/lecture11"
+    "11": "quantum-slides/lectures/lecture11",
+    "12": "quantum-slides/lectures/lecture12"
+  },
+  "slides_only_titles": {
+    "12": "腔中的原子与光子"
   }
 }

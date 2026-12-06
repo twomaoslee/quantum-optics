@@ -1204,5 +1204,305 @@
       "correct": "B",
       "explanation": "留在腔内的激发可以转回原子，使原子布居回升。原子布居第一次下降时，激发既可能仍在腔内，也可能已经漏出。"
     }
+  },
+  {
+    "question": {
+      "id": "l12-q1",
+      "title": "课堂题 1 · 腔内光子再吸收的证据",
+      "stem": "蓝线首次到达谷底后，哪种变化表明原子重新吸收了腔内光子？",
+      "math": "",
+      "mathLines": [],
+      "reference": "",
+      "options": [
+        [
+          "A",
+          "原子激发上升，腔内光子下降"
+        ],
+        [
+          "B",
+          "原子激发上升，累计逸出下降"
+        ],
+        [
+          "C",
+          "原子激发与腔内光子同增"
+        ],
+        [
+          "D",
+          "腔外光子返回，累计逸出增加"
+        ]
+      ],
+      "figure": "figures/l12-q1.png",
+      "figureAlt": "低损耗腔中的三个概率"
+    },
+    "answer": {
+      "correct": "A",
+      "explanation": "蓝线上升、绿线下降，腔内的激发返回原子。 橙线仍在上升。"
+    }
+  },
+  {
+    "question": {
+      "id": "l12-q2",
+      "title": "课堂题 2 · 单激发子空间的哈密顿矩阵",
+      "stem": "保留共同裸能量时，哪个矩阵表示共振 JC 哈密顿量？",
+      "math": "",
+      "mathLines": [],
+      "reference": "按 $|e,0\\rangle,\\ |g,1\\rangle$ 排列行与列。两态的裸能量均为 $+\\tfrac{\\hbar\\omega}{2}$。\n\n提示　交换项把两态互换，例如 $H_{\\rm int}|e,0\\rangle=\\hbar g|g,1\\rangle$。",
+      "options": [
+        [
+          "A",
+          "$\\hbar\\begin{pmatrix}\\tfrac{\\omega}{2}&g\\\\g&-\\tfrac{\\omega}{2}\\end{pmatrix}$"
+        ],
+        [
+          "B",
+          "$\\hbar\\begin{pmatrix}\\tfrac{\\omega}{2}&g\\\\g&\\tfrac{\\omega}{2}\\end{pmatrix}$"
+        ],
+        [
+          "C",
+          "$\\hbar\\begin{pmatrix}g&\\tfrac{\\omega}{2}\\\\\\tfrac{\\omega}{2}&g\\end{pmatrix}$"
+        ],
+        [
+          "D",
+          "$\\hbar\\begin{pmatrix}\\tfrac{\\omega}{2}&0\\\\0&\\tfrac{\\omega}{2}\\end{pmatrix}$"
+        ]
+      ]
+    },
+    "answer": {
+      "correct": "B",
+      "explanation": "共同裸能量在对角线上，交换项在非对角线上。\n\n$H=(\\tfrac{\\hbar\\omega}{2})I+\\hbar g\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$。"
+    }
+  },
+  {
+    "question": {
+      "id": "l12-q3",
+      "title": "课堂题 3 · 单个缀饰态的原子激发概率",
+      "stem": "共振无损且耦合固定，上支缀饰态的原子激发概率如何变化？",
+      "math": "|+\\rangle=\\frac{|e,0\\rangle+|g,1\\rangle}{\\sqrt{2}}.",
+      "mathLines": [
+        "|+\\rangle=\\frac{|e,0\\rangle+|g,1\\rangle}{\\sqrt{2}}."
+      ],
+      "reference": "提示　能量本征态的时间因子为 $e^{-i\\frac{Et}{\\hbar}}$。",
+      "options": [
+        [
+          "A",
+          "在 0 和 1 之间周期振荡。"
+        ],
+        [
+          "B",
+          "始终保持为 $\\tfrac{1}{2}$。"
+        ],
+        [
+          "C",
+          "从 $\\tfrac{1}{2}$ 逐渐增加到 1，激发完全返回原子。"
+        ],
+        [
+          "D",
+          "从 $\\tfrac{1}{2}$ 逐渐下降到 0，激发完全进入光腔。"
+        ]
+      ]
+    },
+    "answer": {
+      "correct": "B",
+      "explanation": "整个态只乘同一个相位，所以原子激发概率保持 $\\tfrac{1}{2}$。"
+    }
+  },
+  {
+    "question": {
+      "id": "l12-q4",
+      "title": "课堂题 4 · 缀饰态的相对相位与布居",
+      "stem": "腔模首次获得全部激发时，两支缀饰态的相位差和布居是多少？",
+      "math": "",
+      "mathLines": [],
+      "reference": "",
+      "options": [
+        [
+          "A",
+          "相位差为 $0$，两支布居各半。"
+        ],
+        [
+          "B",
+          "相位差为 $\\tfrac{\\pi}{2}$，两支布居各半。"
+        ],
+        [
+          "C",
+          "相位差为 $\\pi$，一支布居为 1。"
+        ],
+        [
+          "D",
+          "相位差为 $\\pi$，两支布居各半。"
+        ]
+      ],
+      "figure": "figures/l12-q4.png",
+      "figureAlt": "腔内布居与首次完全转移时的缀饰态概率幅"
+    },
+    "answer": {
+      "correct": "D",
+      "explanation": "两箭头反向、长度不变，相位差为 $\\pi$，两支布居各半。"
+    }
+  },
+  {
+    "question": {
+      "id": "l12-q5",
+      "title": "课堂题 5 · 两个时刻的裸态概率幅",
+      "stem": "比较 $gt=\\tfrac{\\pi}{4}$ 与 $gt=\\tfrac{3\\pi}{4}$，哪项判断正确？",
+      "math": "",
+      "mathLines": [],
+      "reference": "$A_e=\\cos(gt)$，$A_c=-i\\sin(gt)$。\n\n读图　实轴向右，虚轴向上。",
+      "options": [
+        [
+          "A",
+          "布居和概率幅均相同。"
+        ],
+        [
+          "B",
+          "布居相同，相对相位不同。"
+        ],
+        [
+          "C",
+          "仅原子激发概率不同。"
+        ],
+        [
+          "D",
+          "两态只差整体相位。"
+        ]
+      ],
+      "figure": "figures/l12-q5.png",
+      "figureAlt": "两个时刻的裸态概率幅"
+    },
+    "answer": {
+      "correct": "B",
+      "explanation": "布居均为 $1/2$。原子分量变号，单光子分量不变。"
+    }
+  },
+  {
+    "question": {
+      "id": "l12-q6",
+      "title": "课堂题 6 · 激发交换中的原子与腔场纠缠",
+      "stem": "比较下列两个时刻，原子与腔场的纠缠有何不同？",
+      "math": "",
+      "mathLines": [],
+      "reference": "等概率共享　$\\tfrac{1}{\\sqrt2}\\big(|e,0\\rangle-i|g,1\\rangle\\big)$\n\n完全转移　$-i|g,1\\rangle$\n\n提示　先判两态能否写成直积，再用第六讲的局部熵判断纠缠强弱。",
+      "options": [
+        [
+          "A",
+          "完全进入光腔时纠缠最强，因为激发成功转移。"
+        ],
+        [
+          "B",
+          "等概率共享时具有最大纠缠，完全转移时没有纠缠。"
+        ],
+        [
+          "C",
+          "两个时刻都具有最大纠缠，因为存在相互作用。"
+        ],
+        [
+          "D",
+          "两个时刻都没有纠缠，因为始终只有一个激发。"
+        ]
+      ]
+    },
+    "answer": {
+      "correct": "B",
+      "explanation": "共享时局部熵为 1 bit，纠缠最大。 完全转移时为直积态 $-i|g\\rangle\\otimes|1\\rangle$，无纠缠。"
+    }
+  },
+  {
+    "question": {
+      "id": "l12-q7",
+      "title": "课堂题 7 · 约化态与纠缠判定",
+      "stem": "联合态纯度未知。仅凭此矩阵，能断定原子与腔场最大纠缠吗？",
+      "math": "\\rho_a=\\frac{1}{2}\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}.",
+      "mathLines": [
+        "\\rho_a=\\frac{1}{2}\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}."
+      ],
+      "reference": "在基底 $(|e\\rangle,|g\\rangle)$ 中，原子的约化密度矩阵为",
+      "options": [
+        [
+          "A",
+          "可以，因为约化态完全混合。"
+        ],
+        [
+          "B",
+          "可以，因为原子基态与激发态的布居相等。"
+        ],
+        [
+          "C",
+          "不能。若另知联合态为纯态，此矩阵对应最大纠缠。"
+        ],
+        [
+          "D",
+          "不能，因为约化密度矩阵没有非对角元，所以一定无纠缠。"
+        ]
+      ]
+    },
+    "answer": {
+      "correct": "C",
+      "explanation": "同一个原子约化态可以来自最大纠缠纯态，也可以来自可分混态。"
+    }
+  },
+  {
+    "question": {
+      "id": "l12-q8",
+      "title": "课堂题 8 · 初始光子数对 Rabi 振荡的影响",
+      "stem": "腔场初态改为 $|1\\rangle$ 后，原子激发概率的周期和范围怎样变？",
+      "math": "",
+      "mathLines": [],
+      "reference": "真空周期为 $T_0$。共振无损，初态 $|e,n\\rangle$ 只与 $|g,n+1\\rangle$ 耦合。\n\n提示　比较 $n=0$ 与 $n=1$ 的交换矩阵元 $\\hbar g\\sqrt{n+1}$。",
+      "options": [
+        [
+          "A",
+          "$T=T_0$，范围缩小。"
+        ],
+        [
+          "B",
+          "$T=\\tfrac{T_0}{2}$，范围 $[0,1]$。"
+        ],
+        [
+          "C",
+          "$T=\\tfrac{T_0}{\\sqrt2}$，范围 $[0,1]$。"
+        ],
+        [
+          "D",
+          "$T=\\sqrt2T_0$，范围 $[0,1]$。"
+        ]
+      ]
+    },
+    "answer": {
+      "correct": "C",
+      "explanation": "交换矩阵元增至真空时的 $\\sqrt2$ 倍，周期缩为 $T_0/\\sqrt2$。\n共振时两态等能，激发仍完全交换，概率范围仍为 $[0,1]$。"
+    }
+  },
+  {
+    "question": {
+      "id": "l12-q9",
+      "title": "课堂题 9 · 真空 Rabi 振荡曲线的判读",
+      "stem": "由图判断 $\\tfrac{g}{2\\pi}$、$\\tfrac{\\Delta E}{h}$ 和首次最大纠缠时刻，按此顺序选择。",
+      "math": "",
+      "mathLines": [],
+      "reference": "初态 $|e,0\\rangle$，共振且无损。选项单位依次为 MHz、MHz、ns。\n\n提示　$\\Omega_R=2g$，$\\tfrac{\\Delta E}{h}=\\tfrac{1}{T}$。",
+      "options": [
+        [
+          "A",
+          "25，50，10"
+        ],
+        [
+          "B",
+          "12.5，25，20"
+        ],
+        [
+          "C",
+          "12.5，25，10"
+        ],
+        [
+          "D",
+          "25，25，20"
+        ]
+      ],
+      "figure": "figures/l12-q9.png",
+      "figureAlt": "原子激发概率与时间（纳秒）"
+    },
+    "answer": {
+      "correct": "C",
+      "explanation": "三项依次为 12.5 MHz、25 MHz 和 10 ns。"
+    }
   }
 ]
