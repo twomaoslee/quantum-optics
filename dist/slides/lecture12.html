@@ -738,6 +738,13 @@ transform: none;
 .reveal .room-local .room-status{position:absolute;bottom:15px;color:#667b8d}
 .reveal .video-summary .s-body{display:flex;flex-direction:column;gap:16px}
 .reveal .video-summary .s-body>p{margin:0}
+.reveal .recap-screen{display:flex;flex:1;min-height:0;flex-direction:column;gap:16px}
+.reveal .recap-screen>p{margin:0}
+.reveal .recap-print{display:none}
+@media print{
+.reveal .recap-screen{display:none!important}
+.reveal .recap-print{display:contents!important}
+}
 .reveal .video-summary .video-frame{position:relative;flex:1;min-height:0;width:100%;align-self:stretch}
 .reveal .video-summary video{display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;object-fit:contain;background:#071827}
 .reveal .video-summary .video-launch{position:absolute;right:16px;top:14px;background:#0070c0;color:white;border:2px solid white;border-radius:6px;padding:12px 22px;font:inherit;cursor:pointer}
@@ -830,7 +837,6 @@ body.media-window-mode .reveal .is-presenting > :is(video,iframe) {flex:1;min-he
 .reveal .mc-slide .jc-lab .diagram{height:131px}
 .reveal .mc-slide .jc-controls{margin:2px 0 5px;gap:6px}
 .reveal .mc-slide .jc-controls button{padding:2px 8px}
-.reveal .video-summary .video-slide-poster{object-fit:contain;background:#eaf2f6}
 .reveal #l12-q9-analysis:not(:has(.period-evidence.visible)) .period-mark,
 .reveal #l12-q9-analysis:not(:has(.half-height-evidence.visible)) .quarter-mark{visibility:hidden;opacity:0}
 .reveal #l12-trace .s-body{gap:10px}
@@ -2235,10 +2241,19 @@ margin-right: 0; }
 </div>
 </section>
 
-<section id="l12-film1" class="title-slide slide level1 recap-page lecture-slide" data-section="dressed">
+<section id="l12-film1" class="title-slide slide level1 recap-page video-summary lecture-slide" data-section="dressed">
 <h1>课时回顾 · 从光子再吸收到缀饰能级</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 12　腔中的原子与光子</span><a href="#/l12-index-strong" class>激发返回</a><a href="#/l12-index-jc" class>JC 模型</a><a href="#/l12-index-dressed" class="active">缀饰态</a><a href="#/l12-index-rabi" class>真空振荡</a><a href="#/l12-index-ent" class>原子与场的纠缠</a><a href="#/l12-index-number" class>光子数依赖</a></nav>
 <div class="s-body">
+<div class="recap-screen">
+<p>留意同一单光子态的两支概率幅在初始时刻怎样相加。</p>
+<div class="video-frame">
+<span class="fragment video-play-step" data-fragment-index="0" aria-hidden="true"></span>
+<video data-external="1" controls playsinline preload="metadata" poster="assets/video/dressed-levels-poster.jpg?v=ba3cff6c" src="assets/video/dressed-levels.mp4?v=ba3cff6c" aria-label="腔中的原子与光子：两条缀饰能级"></video>
+<button type="button" class="video-launch" aria-label="播放《腔中的原子与光子：两条缀饰能级》">▶ 播放短片 · 2分31秒</button>
+</div>
+</div>
+<div class="recap-print">
 <div class="columns pair">
 <div class="column block">
 <h3 id="从曲线认出再吸收">从曲线认出再吸收</h3>
@@ -2246,15 +2261,16 @@ margin-right: 0; }
 <div class="jc-lab" data-mode="recap-loss">
 
 </div>
-</div><div class="column block fragment" data-fragment-index="0">
+</div><div class="column block">
 <h3 id="从能级看同一份激发">从能级看同一份激发</h3>
 <p>共振时，裸态 <span class="math inline">\(|e,0\rangle\)</span> 与 <span class="math inline">\(|g,1\rangle\)</span> <span style="white-space: nowrap">等能。</span>交换耦合把它们组成同相和反相的缀饰态。</p>
 <div class="jc-lab" data-mode="recap-levels">
 
 </div>
 </div></div>
-<div class="result fragment" data-fragment-index="1">
+<div class="result">
 <p>初态 <span class="math inline">\(|e,0\rangle\)</span> 中，单光子概率幅恰好相消。<strong>缀饰能量不同，两支会积累相对相位。</strong></p>
+</div>
 </div>
 </div>
 </section>
@@ -2846,10 +2862,19 @@ margin-right: 0; }
 </div>
 </section>
 
-<section id="l12-film2" class="title-slide slide level1 recap-page lecture-slide" data-section="number">
+<section id="l12-film2" class="title-slide slide level1 recap-page video-summary lecture-slide" data-section="number">
 <h1>课时回顾 · 相位、激发交换与纠缠</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 12　腔中的原子与光子</span><a href="#/l12-index-strong" class>激发返回</a><a href="#/l12-index-jc" class>JC 模型</a><a href="#/l12-index-dressed" class>缀饰态</a><a href="#/l12-index-rabi" class>真空振荡</a><a href="#/l12-index-ent" class>原子与场的纠缠</a><a href="#/l12-index-number" class="active">光子数依赖</a></nav>
 <div class="s-body">
+<div class="recap-screen">
+<p>留意首次等概率和首次完全转移时，原子与腔场的联合态有何不同。</p>
+<div class="video-frame">
+<span class="fragment video-play-step" data-fragment-index="0" aria-hidden="true"></span>
+<video data-external="1" controls playsinline preload="metadata" poster="assets/video/vacuum-rabi-poster.jpg?v=90f0ceb5" src="assets/video/vacuum-rabi.mp4?v=90f0ceb5" aria-label="真空 Rabi 振荡：一份激发怎样来回交换"></video>
+<button type="button" class="video-launch" aria-label="播放《真空 Rabi 振荡：一份激发怎样来回交换》">▶ 播放短片 · 2分45秒</button>
+</div>
+</div>
+<div class="recap-print">
 <p>共振无损，初态 <span class="math inline">\(|e,0\rangle\)</span>，周期 <span class="math inline">\(T=\pi/g\)</span>。</p>
 <table class="caption-top">
 <colgroup>
@@ -2875,29 +2900,30 @@ margin-right: 0; }
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\tfrac{T}{4}\)</span></td>
-<td><span class="fragment" data-fragment-index="0"><span class="math inline">\(\tfrac{\pi}{2}\)</span></span></td>
-<td><span class="fragment" data-fragment-index="1">原子与腔等概率共享</span></td>
-<td><span class="fragment" data-fragment-index="2">等权相干叠加，纠缠最大</span></td>
+<td><span class="math inline">\(\tfrac{\pi}{2}\)</span></td>
+<td>原子与腔等概率共享</td>
+<td>等权相干叠加，纠缠最大</td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(\tfrac{T}{2}\)</span></td>
-<td><span class="fragment" data-fragment-index="0"><span class="math inline">\(\pi\)</span></span></td>
-<td><span class="fragment" data-fragment-index="1">全部在腔内</span></td>
-<td><span class="fragment" data-fragment-index="2">回到直积态</span></td>
+<td><span class="math inline">\(\pi\)</span></td>
+<td>全部在腔内</td>
+<td>回到直积态</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(T\)</span></td>
-<td><span class="fragment" data-fragment-index="0"><span class="math inline">\(2\pi\)</span></span></td>
-<td><span class="fragment" data-fragment-index="1">完整返回原子</span></td>
-<td><span class="fragment" data-fragment-index="2">直积态（相差整体相位）</span></td>
+<td><span class="math inline">\(2\pi\)</span></td>
+<td>完整返回原子</td>
+<td>直积态（相差整体相位）</td>
 </tr>
 </tbody>
 </table>
-<div class="result fragment" data-fragment-index="3">
+<div class="result">
 <p><strong>共振时，能级劈裂给出往返频率 <span class="math inline">\(\tfrac{1}{T}=\tfrac{\Delta E}{h}\)</span>。</strong></p>
 </div>
-<div class="fragment" data-fragment-index="4">
+<div>
 <p>若把原子频率调离腔的共振频率，激发还能完全转移吗？</p>
+</div>
 </div>
 </div>
 </section>
