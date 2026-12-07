@@ -193,7 +193,7 @@
     "classroom-cloudbase/test/race.test.cjs": "a2f8a715dd793e1e0011a0538489da476a44c283cd25c35e7a2a21680029d3e8",
     "classroom-cloudbase/test/repository.test.cjs": "50c60b4f9f40729e82ebdd656e742ed4537f2d72dcb35ef23972277f16ee36a5",
     "classroom-cloudbase/test/service.test.cjs": "87937aae4f61040444e250bbc1030acd3998c612428ebb1f67ccac72cd062aa7",
-    "scripts/build.py": "2a3be505523cbd1e4f2a043f9f1c71862e3d8371e856887e1849568201756442",
+    "scripts/build.py": "b3a81723565e527d089d1bd72785a0f59ab000825567177b8a734ea2508dd941",
     "scripts/check.py": "4fd96057910bcaf082d2cd1d302a457f33abf0ecc0a48cdc090fede5adcad2ce",
     "classroom-cloudbase/functions/classroom/.npmrc": "0ed44e7d606cd7a9eba915a10f13a13a09ea85e4b2bb4415bb0c481dbdcded51",
     "classroom-cloudbase/function-access.rego": "15f2a9a23982b9feee20475f0d1e668eba47d375a722773fd013698009a5686d",

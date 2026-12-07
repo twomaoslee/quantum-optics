@@ -381,12 +381,13 @@ def update_slides(root, numbers):
         source = slide_source(root, number)
         files = slide_delivery_files(source, number, root/'quantum-slides/qa'/name)
         copy_slide_files(source, name, files)
+        course_title = CONFIG.get('lecture_titles', {}).get(str(number))
         pattern = r'<article class="lecture">(?:(?!</article>).)*href="(?:notes|slides)/'+name+r'\.html".*?</article>'
         match = re.search(pattern, text, re.S)
         if not match:
             if number in PUBLISHED:
                 raise SystemExit(f'Missing homepage entry for {name}')
-            title = CONFIG.get('slides_only_titles', {}).get(str(number))
+            title = course_title
             if title is None:
                 title = re.search(r'^### 第'+str(number)+r'讲[　 ]+([^\n{]+)',
                                   (root/'quantum-notes/outline.qmd').read_text(), re.M)[1].strip()
@@ -412,7 +413,28 @@ def update_slides(root, numbers):
         card = card.replace('在线讲义与互动演示。', '在线讲义、课堂课件与互动演示。')
         changed = datetime.fromtimestamp((source/f'{name}.html').stat().st_mtime).strftime('%Y-%m-%d')
         card = re.sub(r'资料更新：\d{4}-\d{2}-\d{2}', '资料更新：'+changed, card)
+        if course_title:
+            card, count = re.subn(r'(<h3><a\b[^>]*><span class="sr-only">[^<]*</span>)[^<]*(</a></h3>)',
+                                  lambda m: m[1]+escape(course_title)+m[2], card, count=1)
+            if count != 1:
+                raise SystemExit(f'Missing homepage title for {name}')
         text = text[:match.start()] + card + text[match.end():]
+        if course_title:
+            curriculum_title = rf'(<span class="num">{number:02d}</span><span class="lecture-title"><a\b[^>]*>)[^<]*(</a>)'
+            text, count = re.subn(curriculum_title, lambda m: m[1]+escape(course_title)+m[2], text, count=1)
+            if count != 1:
+                raise SystemExit(f'Missing curriculum title for {name}')
+    if any(str(number) in CONFIG.get('lecture_titles', {}) for number in numbers):
+        outline = DIST/'notes/outline.html'
+        outline.write_text(sync_note_titles(outline.read_text()))
+        search = DIST/'notes/search.json'
+        entries = json.loads(search.read_text())
+        for entry in entries:
+            if entry.get('href', '').startswith('outline.html'):
+                for key in ('title', 'section', 'text'):
+                    if isinstance(entry.get(key), str):
+                        entry[key] = sync_note_titles(entry[key])
+        search.write_text(json.dumps(entries, ensure_ascii=False))
     text = re.sub(r'目前可阅读第 [^<]+讲 · 后续资料在授课后发布',
                   '按讲次选择已发布的讲义与课件 · 后续资料在授课后发布', text)
     homepage.write_text(text)
@@ -549,14 +571,13 @@ def update_curriculum(root):
             raise SystemExit(f'Empty curriculum unit: {title}')
         rows = []
         for number, name in lectures:
-            label = escape(name)
+            label = escape(CONFIG.get('lecture_titles', {}).get(str(number), name))
             status = '课题汇报' if number == 15 else '授课后发布'
             if number in PUBLISHED:
                 label = f'<a href="notes/lecture{number:02d}.html">{label}</a>'
                 status = '可阅读'
             elif number in PUBLISHED_SLIDES:
-                slide_title = CONFIG.get('slides_only_titles', {}).get(str(number), name)
-                label = f'<a href="slides/lecture{number:02d}.html">{escape(slide_title)}</a>'
+                label = f'<a href="slides/lecture{number:02d}.html">{label}</a>'
                 status = '课件已发布'
             rows.append(f'<li><span class="num">{number:02d}</span><span class="lecture-title">{label}</span><span class="status">{status}</span></li>')
         blocks.append(f'<section class="unit" aria-labelledby="unit-{unit_number}"><div class="unit-heading"><h3 id="unit-{unit_number}">{escape(title)}</h3><p class="unit-range">第 {lectures[0][0]}—{lectures[-1][0]} 讲</p></div><ol start="{lectures[0][0]}">{"".join(rows)}</ol></section>')
@@ -860,8 +881,8 @@ def main():
                     for number, title in re.findall(r'^### 第(\d+)讲[　 ]+([^\n]+)',unit_text,re.M)]
         units.append((unit_title,lectures))
     titles = {int(number): sync_note_titles(title) for _, lectures in units for number, title in lectures}
-    titles.update((int(number), title) for number, title in CONFIG.get('slides_only_titles', {}).items()
-                  if int(number) in PUBLISHED_SLIDES - PUBLISHED)
+    titles.update((int(number), title) for number, title in CONFIG.get('lecture_titles', {}).items()
+                  if int(number) in PUBLISHED_SLIDES | PUBLISHED)
     from lecture_descriptions import load_descriptions, render_description
     descriptions = load_descriptions(SITE)
     summaries = {number: (titles[number], render_description(descriptions[str(number)]))
