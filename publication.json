@@ -100,13 +100,28 @@
       "acceptance": "recaps/lecture11-20261130.release.json",
       "notes_recap_anchor": "intro",
       "quiz_feedback_links": true
+    },
+    "12": {
+      "data": "recaps/lecture12-20261207.json",
+      "editorial": "recaps/lecture12-20261207.editorial.json",
+      "output": "recaps/lecture12-20261207.html",
+      "acceptance": "recaps/lecture12-20261207.release.json",
+      "notes_recap_anchor": "intro",
+      "quiz_feedback_links": {
+        "1": 1,
+        "2": 5,
+        "3": 6,
+        "4": 8,
+        "6": 13
+      }
     }
   },
   "video_recaps": {
     "8": "recaps/lecture08-videos.html",
     "9": "recaps/lecture09-videos.html",
     "10": "recaps/lecture10-videos.html",
-    "11": "recaps/lecture11-videos.html"
+    "11": "recaps/lecture11-videos.html",
+    "12": "recaps/lecture12-videos.html"
   },
   "slide_source_directories": {
     "8": "quantum-slides/lectures/lecture08",

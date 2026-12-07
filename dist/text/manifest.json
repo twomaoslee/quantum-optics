@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "updated_at": "2026-12-07T09:51:31+08:00",
+  "updated_at": "2026-12-07T12:30:02+08:00",
   "documents": [
     {
       "id": "outline",
@@ -126,11 +126,11 @@
       "id": "lecture12",
       "title": "腔中的原子与光子：从强耦合到真空 Rabi 振荡",
       "source": "notes/lecture12.html",
-      "source_sha256": "22530994daddf55568f5ec1009965e778655634146ccfd23e33ea13ebdbb6d37",
+      "source_sha256": "4fb4f7974c6457ac361cf5110e473807c16dc8de4fd2bd6259dda2d9cf771087",
       "text": "text/lecture12.txt",
-      "text_sha256": "43b65c20577719052668404de0120f23059aa45bd0e19af84bd62cdb2b55f8cc",
-      "file_sha256": "25af763ae979a403dfa1f610eb09efe505a9f047829cc645683745385c96eb3a",
-      "updated_at": "2026-12-06T23:57:19+08:00"
+      "text_sha256": "c3e874f91bdfbafb2e83c0b900ecfaca13d1c4683872886eeab482568e56f404",
+      "file_sha256": "4ef78a3e553cea3179418ebbf2636ea01ce39f350241f99097571649f6ee1881",
+      "updated_at": "2026-12-07T12:30:02+08:00"
     }
   ]
 }

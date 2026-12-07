@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="第十二讲课后回顾：从共振缀饰能级的劈裂到真空 Rabi 振荡。">
+  <title>第十二讲 · 视频回顾 | 量子光学</title>
+  <link rel="stylesheet" href="../site.css?v=title-enter-3">
+  <style>
+    .video-heading {
+      padding: clamp(28px, 5vw, 56px) 0 24px;
+      border-bottom: 2px solid var(--deep);
+    }
+    .video-heading h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 12px; }
+    .video-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      padding: 28px 0 44px;
+    }
+    .video-list h2 { font-size: 1.2rem; }
+    .video-list p { color: var(--muted); margin: 6px 0 14px; }
+    .video-list video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--deep);
+    }
+    @media (min-width: 781px) {
+      .video-list { row-gap: 0; }
+      .video-list > section {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+      }
+    }
+    @media (max-width: 780px) {
+      .video-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至视频</a>
+  <header>
+    <div class="shell topbar">
+      <a class="brand" href="../index.html" aria-label="量子光学课程首页">
+        <img src="../assets/csu-logo.png" alt="中南大学"><span>课程资料</span>
+      </a>
+      <nav aria-label="课程资料">
+        <a href="../index.html#lecture12">返回第十二讲资料</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <div class="video-heading">
+      <p class="eyebrow">第十二讲 · Jaynes–Cummings 模型</p>
+      <h1>课后回顾视频</h1>
+      <p class="lede">先看一个激发怎样在原子和腔模之间转移，再从两支缀饰态的相位变化理解这种转移为何会周期性发生。</p>
+    </div>
+    <div class="video-list">
+      <section data-note-section="u3" data-next="u4" data-next-label="真空 Rabi 振荡" data-prompt="顺着光子被重新吸收的过程，看同一份激发怎样对应两条缀饰能级。">
+        <h2 id="dressed-levels-title">腔中的原子与光子：两条缀饰能级</h2>
+        <p>2 分 31 秒 · 顺着光子被重新吸收的过程，看同一份激发怎样对应两条缀饰能级。</p>
+        <video controls playsinline preload="none" aria-labelledby="dressed-levels-title"
+               src="../slides/assets/video/dressed-levels.mp4?v=ba3cff6c"
+               poster="../slides/assets/video/dressed-levels-poster.jpg?v=ba3cff6c"></video>
+      </section>
+      <section data-note-section="u5" data-next="u6" data-next-label="初始光子数怎样改变交换速度？" data-prompt="跟随两支缀饰态的相位变化，找出腔模取得全部激发和原子与腔场最大纠缠的时刻。">
+        <h2 id="vacuum-rabi-title">真空 Rabi 振荡：一份激发怎样来回交换</h2>
+        <p>2 分 45 秒 · 跟随两支缀饰态的相位变化，找出腔模取得全部激发和原子与腔场最大纠缠的时刻。</p>
+        <video controls playsinline preload="none" aria-labelledby="vacuum-rabi-title"
+               src="../slides/assets/video/vacuum-rabi.mp4?v=90f0ceb5"
+               poster="../slides/assets/video/vacuum-rabi-poster.jpg?v=90f0ceb5"></video>
+      </section>
+    </div>
+  </main>
+  <footer><div class="shell"><span>中南大学 · 量子光学 · 2026 秋季</span><a href="../index.html#lecture12">返回第十二讲资料 ↑</a></div></footer>
+  <script>
+    const recapVideos = document.querySelectorAll('.video-list video');
+    for (const video of recapVideos) {
+      video.addEventListener('play', () => {
+        if (video.paused) return;
+        for (const other of recapVideos) {
+          if (other !== video && !other.paused) other.pause();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "lecture": 12,
+  "date": "2026-12-07",
+  "authorization": "教师要求把课堂答题情况和课后视频回顾按惯例更新到课程网站。",
+  "scope": "12月7日正式课堂五轮匿名汇总、逐题分析与自查、两段视频回顾及首页、讲义链接。",
+  "dimensions": {
+    "understanding": "passed",
+    "physics": "passed",
+    "data": "passed",
+    "visuals": "passed",
+    "browser_operation": "passed"
+  },
+  "evidence_summary": {
+    "understanding": "按第1、2、3、4、6题顺序独立冷读，逐题自做后核对反馈。第1题补足单初始激发和概率归一前提后由新读者复验。第5题后续链接明确两裸态布居相等。",
+    "physics": "独立计算交换矩阵对基矢的作用，以及共振无损模型在初始、四分之一周期、半周期和完整周期的布居与纯态纠缠熵。核对再吸收曲线与题面。",
+    "data": "独立用 SQL 按轮次与账号去重并核对归档题号、各选项、正确答案及理由覆盖。正式课堂5轮、12个账号、54份提交、43份正确。公开文件仅包含匿名汇总。",
+    "visuals": "桌面 1280 像素与手机 390 像素检查统计总览、矩阵选项、题图、视频封面和标题。桌面目录六项一行，手机两行，定位时标题避开固定目录。",
+    "browser_operation": "桌面和手机尺寸实际验证总览跳题、五道自查的提交和重置、两段视频实际进度及互相暂停。"
+  },
+  "sources": {
+    "recaps/lecture12-20261207.json": "99fa5302fb7d4e531bdb73f904863dedff222814c5c42d416e51c4fbd0a5cca9",
+    "recaps/lecture12-20261207.editorial.json": "6b164205e32b74e5e56d732a89990824e27437e7d511f637ccb175a1eda4b6ee",
+    "scripts/recaps.py": "19b2650dfce125223ddd59eb722728fa41d61ad67d0f1c344772d5b588ed125a",
+    "recaps/review.css": "b82df125e545532d4e711a6a7fbee11d1e1d822c64898f16fc3b6d9dfaa215bb",
+    "recaps/review.js": "41f7a3d7a5d6fa626ce778470a2e8f22540f5c8b3a1cea076caf3926c630feb9"
+  },
+  "html_sha256": "a6d0b5d95f41d694c7122637e0465d5d63da5ff470721f80dcdec5eaf8a891b9"
+}

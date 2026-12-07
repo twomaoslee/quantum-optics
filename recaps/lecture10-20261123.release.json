@@ -13,7 +13,7 @@
   "sources": {
     "recaps/lecture10-20261123.json": "170584ef80575d9f5d5bab73a0aee61cab2ea7c62d1c3327bb848fae17cde4f2",
     "recaps/lecture10-20261123.editorial.json": "a5302be1fc2eb1b98da170a35a87a2882909c32d6496b11c8d2074035379ed82",
-    "scripts/recaps.py": "bd886da17a6cd770b0dadc37db2323ddd8483a08ef4196d1f769d87fd0b9870d",
+    "scripts/recaps.py": "19b2650dfce125223ddd59eb722728fa41d61ad67d0f1c344772d5b588ed125a",
     "recaps/review.css": "b82df125e545532d4e711a6a7fbee11d1e1d822c64898f16fc3b6d9dfaa215bb",
     "recaps/review.js": "41f7a3d7a5d6fa626ce778470a2e8f22540f5c8b3a1cea076caf3926c630feb9"
   },

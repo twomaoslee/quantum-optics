@@ -104,7 +104,19 @@ def render(data, editorial, *, include_pdf=True):
     overview = []
     max_total = max(r['total'] for q in data['questions'] for r in q['rounds'])
     chart_maximum = (max_total + 4) // 5 * 5
-    for index, q in enumerate(data['questions'], 1):
+    question_numbers = [int(q['id'].rsplit('-q', 1)[1]) for q in data['questions']]
+    navigation_style = ''
+    if question_numbers == list(range(1, len(question_numbers) + 1)):
+        scope = f'思考题 1—{len(question_numbers)}'
+    else:
+        scope = '思考题 ' + '、'.join(map(str, question_numbers))
+        if len(question_numbers) == 5:
+            navigation_style = (
+                '<style>@media screen{.section-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}'
+                '@media screen and (max-width:480px){.section-nav{grid-template-columns:repeat(3,minmax(0,1fr))}'
+                '#overview,#continue,.question-section{scroll-margin-top:116px}}</style>'
+            )
+    for index, q in zip(question_numbers, data['questions']):
         text = editorial[f'q{index}']
         question = f'思考题{index}'
         multiple_rounds = len(q['rounds']) > 1
@@ -155,14 +167,14 @@ def render(data, editorial, *, include_pdf=True):
     points = ''.join(f'<li><h3>{escape(heading)}</h3><p>{rich(body)}</p></li>'
                      for heading, body in findings['points'])
     question_links = ''.join(f'<a href="#q{i}">思考题{i}</a>'
-                             for i in range(1, len(data['questions']) + 1))
+                             for i in question_numbers)
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}">
 <title>{escape(editorial['title'])} · 量子光学</title><link rel="stylesheet" href="review.css?v=choice-summary"><link rel="stylesheet" href="../classroom/vendor/katex/katex.min.css">
-<script defer src="../classroom/vendor/katex/katex.min.js"></script><script defer src="review.js?v=choice-charts"></script></head><body>
+{navigation_style}<script defer src="../classroom/vendor/katex/katex.min.js"></script><script defer src="review.js?v=choice-charts"></script></head><body>
 <a class="skip-link" href="#main">跳到正文</a><header><div class="topbar"><a class="brand" href="../index.html"><img src="../assets/csu-logo.png" alt="中南大学"><span>量子光学</span></a><nav aria-label="课程资料"><a href="../notes/{lecture}.html">讲义</a><a href="../slides/{lecture}.html">课件</a>{pdf_link}</nav></div></header>
 <main id="main"><section class="opening"><p class="eyebrow">{held.year} 秋季 · {held.month} 月 {held.day} 日</p><h1>{escape(editorial['title'])}</h1><p class="subtitle">{escape(editorial['subtitle'])}</p><p class="intro">{escape(editorial['intro'])}</p>
-<ul class="scope"><li>{data['participants']} 个账号参与</li><li>{data['submissions']} 份答案计入统计</li><li>{data['roundCount']} 轮作答</li><li>思考题 1—{len(data["questions"])}</li></ul>
+<ul class="scope"><li>{data['participants']} 个账号参与</li><li>{data['submissions']} 份答案计入统计</li><li>{data['roundCount']} 轮作答</li><li>{scope}</li></ul>
 </section>
 <nav class="section-nav" aria-label="课堂答题分析目录"><a href="#overview" aria-current="location">总览</a>{question_links}</nav>
 <div id="overview" tabindex="-1">
@@ -232,7 +244,24 @@ def sync_recaps(site):
             text, count = re.subn(pattern, insert_notes_link, text, flags=re.S)
             if count != 1:
                 raise ValueError('Recap notes anchor not found: ' + anchor)
-            if entry.get('quiz_feedback_links'):
+            feedback_links = entry.get('quiz_feedback_links')
+            if isinstance(feedback_links, dict):
+                recorded = {str(int(q['id'].rsplit('-q', 1)[1])) for q in data['questions']}
+                if set(feedback_links) != recorded or len(set(feedback_links.values())) != len(recorded):
+                    raise ValueError(f'Invalid quiz feedback mapping in lecture {number}')
+                style = ('<!-- quiz-recap:start --><style>.quiz:not(:has(.feedback > *)) + '
+                         '.classroom-quiz-recap{display:none}</style><!-- quiz-recap:end -->')
+                if style not in text:
+                    text = text.replace('<head>', '<head>' + style, 1)
+                for question, notes_quiz in feedback_links.items():
+                    marker = (f'<p class="classroom-quiz-recap"><a class="quiz-recap" '
+                              f'href="../{entry["output"]}#q{question}">查看本次课堂作答分布 ↗</a></p>')
+                    pattern = (rf'(<div class="quiz" data-q="{int(notes_quiz)}"></div>)'
+                               r'(?:<p class="classroom-quiz-recap">.*?</p>)?')
+                    text, count = re.subn(pattern, lambda match: match[1] + marker, text)
+                    if count != 1:
+                        raise ValueError(f'Missing quiz feedback in lecture {number}: {notes_quiz}')
+            elif feedback_links:
                 for q in data['questions']:
                     i = int(q['id'].split('q')[-1])
                     marker = f'<a class="quiz-recap" href="../{entry["output"]}#q{i}">查看本次课堂作答分布 ↗</a>'
@@ -262,7 +291,8 @@ def sync_recaps(site):
             items = [item for item in json.loads(search.read_text()) if item.get('href', '').split('#')[0] != href]
             items.append({'objectID': href, 'href': href, 'title': editorial['title'], 'section': '答题概览',
                           'text': editorial['overview']['summary']})
-            for i in range(1, len(data['questions']) + 1):
+            for q in data['questions']:
+                i = int(q['id'].rsplit('-q', 1)[1])
                 part = editorial[f'q{i}']
                 items.append({'objectID': f'{href}#q{i}', 'href': f'{href}#q{i}', 'title': editorial['title'],
                               'section': f'思考题{i}：' + part['heading'], 'text': ' '.join(part['analysis'])})

@@ -1,0 +1,210 @@
+{
+  "lecture": 12,
+  "date": "2026-12-07",
+  "participants": 12,
+  "submissions": 54,
+  "roundCount": 5,
+  "questions": [
+    {
+      "id": "l12-q1",
+      "title": "课堂题 1 · 腔内光子再吸收的证据",
+      "stem": "蓝线首次到达谷底后，哪种变化表明原子重新吸收了腔内光子？",
+      "reference": "",
+      "mathLines": [],
+      "options": [
+        [
+          "A",
+          "原子激发上升，腔内光子下降"
+        ],
+        [
+          "B",
+          "原子激发上升，累计逸出下降"
+        ],
+        [
+          "C",
+          "原子激发与腔内光子同增"
+        ],
+        [
+          "D",
+          "腔外光子返回，累计逸出增加"
+        ]
+      ],
+      "correct": "A",
+      "figure": "figures/l12-q1.png",
+      "figure_alt": "低损耗腔中的三个概率",
+      "rounds": [
+        {
+          "label": "单轮作答",
+          "total": 11,
+          "correct": 9,
+          "choices": {
+            "A": 9,
+            "B": 0,
+            "C": 1,
+            "D": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-q2",
+      "title": "课堂题 2 · 单激发子空间的哈密顿矩阵",
+      "stem": "保留共同裸能量时，哪个矩阵表示共振 JC 哈密顿量？",
+      "reference": "按 $|e,0\\rangle,\\ |g,1\\rangle$ 排列行与列。两态的裸能量均为 $+\\tfrac{\\hbar\\omega}{2}$。\n\n提示　交换项把两态互换，例如 $H_{\\rm int}|e,0\\rangle=\\hbar g|g,1\\rangle$。",
+      "mathLines": [],
+      "options": [
+        [
+          "A",
+          "$\\hbar\\begin{pmatrix}\\tfrac{\\omega}{2}&g\\\\g&-\\tfrac{\\omega}{2}\\end{pmatrix}$"
+        ],
+        [
+          "B",
+          "$\\hbar\\begin{pmatrix}\\tfrac{\\omega}{2}&g\\\\g&\\tfrac{\\omega}{2}\\end{pmatrix}$"
+        ],
+        [
+          "C",
+          "$\\hbar\\begin{pmatrix}g&\\tfrac{\\omega}{2}\\\\\\tfrac{\\omega}{2}&g\\end{pmatrix}$"
+        ],
+        [
+          "D",
+          "$\\hbar\\begin{pmatrix}\\tfrac{\\omega}{2}&0\\\\0&\\tfrac{\\omega}{2}\\end{pmatrix}$"
+        ]
+      ],
+      "correct": "B",
+      "rounds": [
+        {
+          "label": "单轮作答",
+          "total": 10,
+          "correct": 8,
+          "choices": {
+            "A": 0,
+            "B": 8,
+            "C": 0,
+            "D": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-q3",
+      "title": "课堂题 3 · 单个缀饰态的原子激发概率",
+      "stem": "共振无损且耦合固定，上支缀饰态的原子激发概率如何变化？",
+      "reference": "提示　能量本征态的时间因子为 $e^{-i\\frac{Et}{\\hbar}}$。",
+      "mathLines": [
+        "|+\\rangle=\\frac{|e,0\\rangle+|g,1\\rangle}{\\sqrt{2}}."
+      ],
+      "options": [
+        [
+          "A",
+          "在 0 和 1 之间周期振荡。"
+        ],
+        [
+          "B",
+          "始终保持为 $\\tfrac{1}{2}$。"
+        ],
+        [
+          "C",
+          "从 $\\tfrac{1}{2}$ 逐渐增加到 1，激发完全返回原子。"
+        ],
+        [
+          "D",
+          "从 $\\tfrac{1}{2}$ 逐渐下降到 0，激发完全进入光腔。"
+        ]
+      ],
+      "correct": "B",
+      "rounds": [
+        {
+          "label": "单轮作答",
+          "total": 11,
+          "correct": 8,
+          "choices": {
+            "A": 3,
+            "B": 8,
+            "C": 0,
+            "D": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-q4",
+      "title": "课堂题 4 · 缀饰态的相对相位与布居",
+      "stem": "腔模首次获得全部激发时，两支缀饰态的相位差和布居是多少？",
+      "reference": "",
+      "mathLines": [],
+      "options": [
+        [
+          "A",
+          "相位差为 $0$，两支布居各半。"
+        ],
+        [
+          "B",
+          "相位差为 $\\tfrac{\\pi}{2}$，两支布居各半。"
+        ],
+        [
+          "C",
+          "相位差为 $\\pi$，一支布居为 1。"
+        ],
+        [
+          "D",
+          "相位差为 $\\pi$，两支布居各半。"
+        ]
+      ],
+      "correct": "D",
+      "figure": "figures/l12-q4.png",
+      "figure_alt": "腔内布居与首次完全转移时的缀饰态概率幅",
+      "rounds": [
+        {
+          "label": "单轮作答",
+          "total": 12,
+          "correct": 9,
+          "choices": {
+            "A": 0,
+            "B": 1,
+            "C": 2,
+            "D": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12-q6",
+      "title": "课堂题 6 · 激发交换中的原子与腔场纠缠",
+      "stem": "比较下列两个时刻，原子与腔场的纠缠有何不同？",
+      "reference": "等概率共享　$\\tfrac{1}{\\sqrt2}\\big(|e,0\\rangle-i|g,1\\rangle\\big)$\n\n完全转移　$-i|g,1\\rangle$\n\n提示　先判两态能否写成直积，再用第六讲的局部熵判断纠缠强弱。",
+      "mathLines": [],
+      "options": [
+        [
+          "A",
+          "完全进入光腔时纠缠最强，因为激发成功转移。"
+        ],
+        [
+          "B",
+          "等概率共享时具有最大纠缠，完全转移时没有纠缠。"
+        ],
+        [
+          "C",
+          "两个时刻都具有最大纠缠，因为存在相互作用。"
+        ],
+        [
+          "D",
+          "两个时刻都没有纠缠，因为始终只有一个激发。"
+        ]
+      ],
+      "correct": "B",
+      "rounds": [
+        {
+          "label": "单轮作答",
+          "total": 10,
+          "correct": 9,
+          "choices": {
+            "A": 0,
+            "B": 9,
+            "C": 1,
+            "D": 0
+          }
+        }
+      ]
+    }
+  ]
+}
