@@ -413,28 +413,7 @@ def update_slides(root, numbers):
         card = card.replace('在线讲义与互动演示。', '在线讲义、课堂课件与互动演示。')
         changed = datetime.fromtimestamp((source/f'{name}.html').stat().st_mtime).strftime('%Y-%m-%d')
         card = re.sub(r'资料更新：\d{4}-\d{2}-\d{2}', '资料更新：'+changed, card)
-        if course_title:
-            card, count = re.subn(r'(<h3><a\b[^>]*><span class="sr-only">[^<]*</span>)[^<]*(</a></h3>)',
-                                  lambda m: m[1]+escape(course_title)+m[2], card, count=1)
-            if count != 1:
-                raise SystemExit(f'Missing homepage title for {name}')
         text = text[:match.start()] + card + text[match.end():]
-        if course_title:
-            curriculum_title = rf'(<span class="num">{number:02d}</span><span class="lecture-title"><a\b[^>]*>)[^<]*(</a>)'
-            text, count = re.subn(curriculum_title, lambda m: m[1]+escape(course_title)+m[2], text, count=1)
-            if count != 1:
-                raise SystemExit(f'Missing curriculum title for {name}')
-    if any(str(number) in CONFIG.get('lecture_titles', {}) for number in numbers):
-        outline = DIST/'notes/outline.html'
-        outline.write_text(sync_note_titles(outline.read_text()))
-        search = DIST/'notes/search.json'
-        entries = json.loads(search.read_text())
-        for entry in entries:
-            if entry.get('href', '').startswith('outline.html'):
-                for key in ('title', 'section', 'text'):
-                    if isinstance(entry.get(key), str):
-                        entry[key] = sync_note_titles(entry[key])
-        search.write_text(json.dumps(entries, ensure_ascii=False))
     text = re.sub(r'目前可阅读第 [^<]+讲 · 后续资料在授课后发布',
                   '按讲次选择已发布的讲义与课件 · 后续资料在授课后发布', text)
     homepage.write_text(text)
@@ -557,6 +536,48 @@ def update_pdfs(root, numbers):
         card = card.replace('</div></article>', links+'</div></article>')
         text = text[:match.start()] + card + text[match.end():]
     home.write_text(text)
+
+def sync_lecture_titles():
+    """Use the configured labels for the homepage and syllabus listings."""
+    titles = CONFIG.get('lecture_titles', {})
+    if not titles:
+        return
+    homepage = DIST/'index.html'
+    outline = DIST/'notes/outline.html'
+    search = DIST/'notes/search.json'
+    home_text = homepage.read_text()
+    outline_text = outline.read_text()
+    items = json.loads(search.read_text())
+    for number, title in titles.items():
+        padded = f'{int(number):02d}'
+        label = escape(title)
+        patterns = (
+            rf'(<h3><a href="(?:notes|slides)/lecture{padded}\.html"[^>]*><span class="sr-only">[^<]*</span>)[^<]*(</a></h3>)',
+            rf'(<span class="num">{padded}</span><span class="lecture-title"><a\b[^>]*>)[^<]*(</a>)',
+        )
+        for pattern in patterns:
+            home_text, count = re.subn(pattern, lambda match: match[1]+label+match[2], home_text)
+            if count != 1:
+                raise SystemExit(f'Missing homepage title for lecture {number}')
+        anchor = f'lecture{padded}-plan'
+        heading = f'第{int(number)}讲　{label}'
+        pattern = rf'(<(?:a|h3)\b[^>]*(?:id="toc-{anchor}"|data-anchor-id="{anchor}")[^>]*>)([^<]*)(</(?:a|h3)>)'
+        old_headings = {unescape(match[2]) for match in re.finditer(pattern, outline_text)}
+        outline_text, count = re.subn(pattern, lambda match: match[1]+heading+match[3], outline_text)
+        if count != 2:
+            raise SystemExit(f'Missing syllabus title for lecture {number}')
+        for item in items:
+            if item.get('href', '').split('#')[0] == 'outline.html':
+                for key in ('title', 'section', 'text'):
+                    if isinstance(item.get(key), str):
+                        item[key] = '\n'.join(
+                            unescape(heading) if sync_note_titles(line) in old_headings else line
+                            for line in item[key].split('\n')
+                        )
+    homepage.write_text(home_text)
+    outline.write_text(outline_text)
+    search.write_text(json.dumps(items, ensure_ascii=False))
+
 
 def update_curriculum(root):
     """Refresh curriculum pages without repackaging unrelated teaching material."""
@@ -941,6 +962,7 @@ if __name__=='__main__':
         sync_dates(SITE, MATERIAL_UPDATES)
     from lecture_descriptions import sync_descriptions
     sync_descriptions(SITE)
+    sync_lecture_titles()
     from video_recaps import sync_video_recaps
     sync_video_recaps(SITE, CONFIG, PUBLISHED_SLIDES)
     from text_export import sync_text
