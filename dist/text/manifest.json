@@ -1,16 +1,16 @@
 {
   "format_version": 1,
-  "updated_at": "2026-12-07T12:35:59+08:00",
+  "updated_at": "2026-12-13T22:12:51+08:00",
   "documents": [
     {
       "id": "outline",
       "title": "全课程讲义目录",
       "source": "notes/outline.html",
-      "source_sha256": "f105c239310158029bdda11e4f99a7e5242f6113a4cdda4abf58d312cb6ba89a",
+      "source_sha256": "c95916f42342c2fab6a3ee3f89a5bdc694ef04d9d11ab208475da15dd2300f10",
       "text": "text/outline.txt",
-      "text_sha256": "ef9c57ef190775e2ef2e38b2c22431b1b1b774ac8313e3c7480c8f53eea1fb8a",
-      "file_sha256": "aada32f92495821d7f98a0f59163ecc2e2fa9d8bb211c243ae89c79687341b1a",
-      "updated_at": "2026-12-07T12:35:59+08:00"
+      "text_sha256": "318b2692672dc74d340cc45cdd527150850983cbdad5cc0a8486096b228c819d",
+      "file_sha256": "49e5c39ba602962b26b91ad71831bfb7f8e42ba643d79a6ab558a741c49849f9",
+      "updated_at": "2026-12-13T22:12:51+08:00"
     },
     {
       "id": "lecture01",
