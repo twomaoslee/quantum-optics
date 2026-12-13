@@ -1,7 +1,7 @@
 ﻿失谐 Jaynes–Cummings 模型：从避免交叉到色散频移
 原网页：https://zimin.li/quantum-optics/notes/lecture13.html
-文本更新时间：2026-12-14T01:23:40+08:00
-正文版本：3a1b7ea2d1d4e211
+文本更新时间：2026-12-14T01:48:16+08:00
+正文版本：c394c5ad4514d25f
 格式：UTF-8纯文本，数学公式保留LaTeX。含原文选学与答案；图片和互动仅保留说明及可用链接，完整图示见原网页。
 
 QUANTUM OPTICS · 2026 秋季 · 第十三讲
@@ -271,13 +271,13 @@ QUANTUM OPTICS · 2026 秋季 · 第十三讲
 
 能级间距决定振荡周期，裸态混合程度决定最大转移概率。 随着失谐绝对值增大，振荡变快，激发交换的幅度变小。
 
-视频回顾 · 2 分 28 秒
+视频回顾 · 2 分 56 秒
 
 #### 失谐 Rabi 振荡：激发为什么转不完？
 
 比较两支缀饰态的相位差和裸态成分，分别解释首峰为什么提前、峰值为什么降低。
 
-[图像或互动，参见原网页] (https://zimin.li/quantum-optics/slides/assets/video/detuned-rabi.mp4?v=d640c0da)
+[图像或互动，参见原网页] (https://zimin.li/quantum-optics/slides/assets/video/detuned-rabi.mp4?v=df0a6c85)
 
 继续阅读 · 从微弱激发交换到能量修正 → (https://zimin.li/quantum-optics/notes/lecture13.html#u5)
 
@@ -544,13 +544,13 @@ QUANTUM OPTICS · 2026 秋季 · 第十三讲
 
 最大激发转移概率（精确）
 
-视频回顾 · 2 分 32 秒
+视频回顾 · 2 分 41 秒
 
 #### 色散频移：如何从腔外读出原子状态？
 
 跟踪加一个光子前后的能量差，看原子处在基态和激发态时，腔的透射峰分别移向哪一侧。
 
-[图像或互动，参见原网页] (https://zimin.li/quantum-optics/slides/assets/video/dispersive-shift.mp4?v=0a588d76)
+[图像或互动，参见原网页] (https://zimin.li/quantum-optics/slides/assets/video/dispersive-shift.mp4?v=c266def8)
 
 继续阅读 · 两个量子比特的失谐补偿 → (https://zimin.li/quantum-optics/notes/lecture13.html#detuning-case)
 
