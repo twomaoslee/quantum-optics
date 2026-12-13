@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "updated_at": "2026-12-14T01:03:27+08:00",
+  "updated_at": "2026-12-14T01:23:40+08:00",
   "documents": [
     {
       "id": "outline",
@@ -126,7 +126,7 @@
       "id": "lecture12",
       "title": "腔中的原子与光子：从强耦合到真空 Rabi 振荡",
       "source": "notes/lecture12.html",
-      "source_sha256": "4fb4f7974c6457ac361cf5110e473807c16dc8de4fd2bd6259dda2d9cf771087",
+      "source_sha256": "a4304faf92f6d0c4f7e0c719eb6185474b30b71d0c58c7104c1555d5cef3b44d",
       "text": "text/lecture12.txt",
       "text_sha256": "c3e874f91bdfbafb2e83c0b900ecfaca13d1c4683872886eeab482568e56f404",
       "file_sha256": "4ef78a3e553cea3179418ebbf2636ea01ce39f350241f99097571649f6ee1881",
@@ -136,11 +136,11 @@
       "id": "lecture13",
       "title": "失谐 Jaynes–Cummings 模型：从避免交叉到色散频移",
       "source": "notes/lecture13.html",
-      "source_sha256": "11c5e9a6ab65eeb02b669194da9c8d0d08f452ff132c9406d14af2bf0b50d003",
+      "source_sha256": "11431d254e937d36216935f15b9c048243f06c68d3fd9f1838961f424b712f11",
       "text": "text/lecture13.txt",
-      "text_sha256": "4a7a8277de88dbbbbc18dd6426881a11bdbb6116bbdad26a368bafd6a29225e7",
-      "file_sha256": "a5ff738a451819baca3198a24f2bdb8f18370bcd4ac24f5e449387dd5cebc7e6",
-      "updated_at": "2026-12-14T01:03:27+08:00"
+      "text_sha256": "3a1b7ea2d1d4e21189fd6db2e88973484234ee699d8ab52eb74a194012529d67",
+      "file_sha256": "fbb03f72c0e75e937e83078f59d7c94d20d033a8c1b0be639a1c264e7cb47523",
+      "updated_at": "2026-12-14T01:23:40+08:00"
     }
   ]
 }

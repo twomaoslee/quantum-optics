@@ -64,9 +64,21 @@ svg foreignObject .mlabel{line-height:1}
 [data-viz="ncompare"]:has(.reveal[hidden]) .scene{aspect-ratio:auto;height:3em}
 [data-viz="ncompare"]:has(.reveal[hidden]) .scene-content{position:static;width:auto;transform:none}
 @media print{.scene-content .control,.scene-content .buttons{display:none}}
+
+/* Reading track uses the shared lecture 10/11 theme. The toolbar counts solved questions. */
+.progress-track{pointer-events:none;background:var(--line)}
+@media(max-width:360px){
+  .topbar-inner{padding-inline:9px}
+  .top-right{align-items:center}
+  .progress-info{line-height:1.5;text-align:center}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress-bar{transition:none}}
+.track{background:var(--line);overflow:hidden}
+.progress-info{font-variant-numeric:tabular-nums}
 </style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{enableMenu:false}};</script><style>.course-site-return{display:inline-block;margin:0 0 18px;font:500 15px/1.6 sans-serif;color:#07529c;text-decoration:none}.course-site-return:hover{text-decoration:underline}</style><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 </head><body>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="https://zimin.li/quantum-optics/">量子光学导论 / 第十二讲</a><div class="top-right"><div class="progress-info"><span id="progressText">已完成 0 / 17 题</span><div class="track" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><span id="bar"></span></div></div><button class="small-btn" id="print-page" type="button">打印讲义</button></div></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="https://zimin.li/quantum-optics/">量子光学导论 / 第十二讲</a><div class="top-right"><div class="progress-info"><span id="progressText">已完成 0 / 17 题</span><div class="track" role="progressbar" aria-label="思考题答对进度" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><span id="bar"></span></div></div><button class="small-btn" id="print-page" type="button">打印讲义</button></div></div></header>
 <div class="layout"><aside class="toc" aria-label="讲义目录">
 <h2>本讲目录</h2><label class="toc-filter">查找章节<input type="search" aria-label="桌面目录查找章节" placeholder="输入节号或标题"></label><nav aria-label="桌面目录"><a href="#intro">本讲导读</a>
 <a href="#u1">1. 激发为什么能返回原子？</a>
@@ -376,6 +388,7 @@ svg foreignObject .mlabel{line-height:1}
 <p id="summaryStatus" aria-live="polite">已完成 0/17 道题。</p><div id="notes" class="review small"></div><div class="buttons"><button id="export">导出作答与点评</button><button id="reset">重置学习记录</button></div></div></section>
 <footer class="footer">量子光学导论 · 第十二讲。图形均为教学示意或基于模型的解析计算，非实验测量数据。</footer>
 </main></div>
+<div class="progress-track" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="reading-bar"></div></div>
 <script>'use strict';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)], PI=Math.PI;
 const A='var(--blue)',C='var(--green)',O='var(--orange)',D='var(--purple)',M='var(--pink)',F='var(--muted)',I='var(--ink)',L='var(--line)';
@@ -474,21 +487,36 @@ for (const scene of $$('.scene')) {
   sceneObserver.observe(scene.firstElementChild);
 }
 fitScenes();
-const sectionLinks = $$('nav a');
+// Only the lecture's own menus participate, including in the course website shell.
+const sectionLinks = $$('.toc nav a, .mobile-toc nav a');
 const anchors = [...new Set(sectionLinks.map(link => link.hash))].map(hash => $(hash));
-function highlightSection() {
+const readingBar = $('#reading-bar');
+let scrollFrame = 0;
+function updateReadingPosition() {
+  scrollFrame = 0;
+  const page = document.scrollingElement;
+  const distance = page.scrollHeight - page.clientHeight;
+  const ratio = distance > 0 ? Math.min(1, Math.max(0, page.scrollTop / distance)) : 0;
   let current = anchors[0];
   for (const anchor of anchors) {
     if (anchor.getBoundingClientRect().top > 100) break;
     current = anchor;
   }
+  if (ratio === 1) current = anchors.at(-1);
+  readingBar.style.width = (100 * ratio) + '%';
+  readingBar.parentElement.setAttribute('aria-valuenow', Math.round(100 * ratio));
   for (const link of sectionLinks) link.classList.toggle('active', link.hash === '#' + current.id);
 }
-let scrollFrame = 0;
-window.addEventListener('scroll', () => {
-  if (!scrollFrame) scrollFrame = requestAnimationFrame(() => {highlightSection(); scrollFrame = 0;});
-}, {passive:true});
-highlightSection();
+function scheduleReadingPosition() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateReadingPosition);
+}
+window.addEventListener('scroll', scheduleReadingPosition, {passive:true});
+window.addEventListener('resize', scheduleReadingPosition);
+window.addEventListener('pageshow', scheduleReadingPosition);
+// Math typesetting, feedback and embedded media can change page height without scrolling.
+const readingObserver = new ResizeObserver(scheduleReadingPosition);
+readingObserver.observe(document.body);
+updateReadingPosition();
 for (const input of $$('.toc-filter input')) {
   const links = $$('nav a', input.closest('aside, details'));
   input.oninput = () => {
