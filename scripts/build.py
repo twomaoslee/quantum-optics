@@ -516,7 +516,7 @@ def update_pdfs(root, numbers):
                  10: [('第十讲课件.pdf', 'slides', '课件 PDF · 46 页')],
                  11: [('第十一讲课件.pdf', 'slides', '课件 PDF · 39 页')],
                  12: [('第十二讲课件.pdf', 'slides', '课件 PDF · 37 页')],
-                 13: [('第十三讲课件.pdf', 'slides', '课件 PDF · 40 页')]}[number]
+                 13: [('第十三讲课件.pdf', 'slides', '课件 PDF · 42 页')]}[number]
         # Handouts are local-only; remove the previously published copy.
         (DIST/f'downloads/{name}-print-9up.pdf').unlink(missing_ok=True)
         links = ''
@@ -785,7 +785,7 @@ def main():
             10: (root/'output/pdf/第十讲课件.pdf', 46),
             11: (root/'output/pdf/第十一讲课件.pdf', 39),
             12: (root/'output/pdf/第十二讲课件.pdf', 37),
-            13: (root/'output/pdf/第十三讲课件.pdf', 40)}
+            13: (root/'output/pdf/第十三讲课件.pdf', 42)}
     required = [notes/'index.html'] + list(note_sources.values()) + [pdfs[n][0] for n in PUBLISHED_PDFS] + [slide_source(root, n)/f'lecture{n:02d}.html' for n in PUBLISHED_SLIDES]
     for path in required:
         if not path.is_file():

@@ -641,7 +641,8 @@ top:calc(50% + 28.125vw + 34px);
 .reveal .lecture-slide.section-index .s-body{justify-content:stretch;grid-template-rows:342px 116px;align-content:center;gap:24px}
 .reveal .section-index .section-index-list{display:grid;grid-auto-rows:minmax(0,1fr);height:342px;gap:4px}
 .reveal .section-index a.section-entry{min-height:0;padding:6px 24px}
-.reveal .slides section.lecture-slide .fragment{transition:none}
+.reveal .slides section.lecture-slide .fragment{transition:opacity 140ms ease-out}
+@media (prefers-reduced-motion:reduce){.reveal .slides section.lecture-slide .fragment{transition:none}}
 .reveal .source-note{font-size:24px;line-height:1.35}
 .reveal .cover .cover-web{display:none}
 .reveal .cover .cover-author{padding-top:18px}
@@ -797,9 +798,50 @@ body.media-window-mode .reveal .is-presenting > :is(video,iframe) {flex:1;min-he
 @media print{.video-play-step,.video-launch,.lecture-media-controls{display:none!important}}
 
 .reveal .qo-classroom-inline.mc-slide .s-body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-content:stretch}
-.reveal .qo-classroom-inline.mc-slide .question{min-height:0;justify-content:space-between}
+.reveal .qo-classroom-inline.mc-slide .question{min-height:0;justify-content:flex-start}
 .reveal .qo-classroom-inline.mc-slide .s-body>.quiz-reveal{align-self:end;margin:0}
-.reveal .lecture-slide:not(.mc-slide,.section-index,.closing-slide,.cover,.video-summary) .s-body{justify-content:space-between}
+
+.reveal .lecture-slide:not(.mc-slide,.section-index,.closing-slide,.cover,.video-summary,.guide-slide) .s-body{gap:var(--step-space,28px);justify-content:flex-start}
+.reveal .lecture-slide .s-body>.equation{margin:0}
+.reveal .lecture-slide .s-body>p+.equation{margin-top:-8px}
+.reveal .lecture-slide .s-body p{text-wrap:pretty}
+.reveal .lecture-slide .s-body>.block>p{text-wrap:pretty}
+.reveal :is(#l13-detuning,#l13-matrix,#l13-gaplaw,#l13-uv,#l13-uv-extra,#l13-exact,#l13-expand) .s-body{--step-space:32px}
+.reveal :is(#l13-zero,#l13-nav-case,#l13-project,#l13-excited,#l13-finish) .s-body{--step-space:26px}
+.reveal #l13-add .block{padding:14px 20px}
+.reveal #l13-add .block table{margin:14px 0}
+.reveal #l13-add .block table+p{margin:0}
+.reveal #l13-add .block table :is(td,th){padding-block:9px}
+.reveal #l13-add .s-body{--step-space:21px}
+.reveal #l13-ground .s-body{--step-space:19px}
+.reveal #l13-ground .s-body>.block{padding:16px 22px}
+.reveal #l13-disp .column.result .equation{margin:8px 0}
+.reveal #l13-disp .block .equation{margin:10px 0}
+.reveal #l13-nav-levels .s-body :is(td,th){padding-block:16px}
+.reveal #l13-zero .block>p,.reveal #l13-finish .block>p{text-wrap:pretty}
+.reveal #l13-nav-gap .s-body{--step-space:24px}
+.reveal #l13-probe .s-body{--step-space:30px}
+.reveal #l13-law .s-body{--step-space:27px}
+.reveal #l13-disp .s-body{--step-space:16px}
+.reveal #l13-matrix .s-body>.block .equation,.reveal #l13-uv .s-body>.block .equation{margin-top:22px}
+.reveal #l13-exact .s-body>.block .equation{margin-top:24px}
+.reveal #l13-uv-extra .s-body>.block .equation,.reveal #l13-expand .s-body>.block .equation{margin-top:21px}
+.reveal #l13-uv-extra .s-body .result p,.reveal #l13-expand .s-body .result p{line-height:1.38}
+.reveal .lecture-slide .s-body:has(>.lab.course-interactive){--step-space:25px}
+.reveal .lab .controls13{padding-top:8px}
+.reveal .mc-slide .s-body .question{justify-content:flex-start;gap:20px;padding:16px 18px}
+.reveal .mc-slide .mc-stem p{text-wrap:pretty}
+.reveal .mc-slide .question .mc-reference{border-left:3px solid #91acbe;padding-left:15px}
+.reveal .mc-slide .question .mc-reference p{line-height:1.42}
+.reveal #l13-q1 .mc-options{grid-template-columns:1fr;gap:7px}
+.reveal #l13-q1 .mc-option{min-height:0;padding:4px 12px;line-height:1.26}
+.reveal #l13-q1 .question{gap:21px;padding-block:16px}
+.reveal :is(#l13-q2,#l13-q4,#l13-q6) .s-body .question{padding:22px 20px;gap:30px}
+.reveal :is(#l13-q2,#l13-q4,#l13-q6) .question .mc-reference{padding-block:8px}
+.reveal :is(#l13-q2,#l13-q4,#l13-q6) .mc-options{row-gap:16px}
+.reveal #l13-q5 .question{gap:16px;padding-block:14px}
+.reveal #l13-q3 .question{gap:12px;padding-block:10px}
+.reveal #l13-q3 .mc-options{gap:8px}
 .reveal .lecture-slide.guide-slide .guide-steps{height:100%;grid-template-rows:repeat(5,1fr)}
 .reveal .guide-slide .guide-steps>li{border-top:1px solid #ceddea;align-content:center}
 .reveal .guide-slide .guide-steps>li:first-child{border:0}
@@ -809,7 +851,7 @@ body.media-window-mode .reveal .is-presenting > :is(video,iframe) {flex:1;min-he
 .reveal .mc-slide .mc-option{padding:7px 12px;line-height:1.32}
 .reveal .mc-slide .mc-answer .result{line-height:1.36}
 .reveal .lab{width:100%;font-size:25px;line-height:1.28}
-.reveal .lab svg{display:block;width:100%;height:266px;overflow:visible}
+.reveal .lab svg{display:block;width:100%;height:auto;overflow:visible}
 .reveal .lab .controls13{display:flex;justify-content:center;align-items:center;gap:16px;margin:6px 0 0}
 .reveal .lab button{border:1.5px solid #91b0c8;border-radius:6px;background:white;color:#145681;padding:5px 17px;font:inherit;line-height:1.25;cursor:pointer}
 .reveal .lab button[aria-pressed=true]{background:#006cb0;border-color:#006cb0;color:white}
@@ -818,30 +860,24 @@ body.media-window-mode .reveal .is-presenting > :is(video,iframe) {flex:1;min-he
 .reveal .lab .value13{display:inline-block;width:90px;text-align:right;font-variant-numeric:tabular-nums}
 .reveal .lab svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 .reveal .lab .controls13 :focus-visible{outline:3px solid #e3a24a}
-.reveal .lab[data-lab=resonance] svg{height:241px}
-.reveal .lab[data-lab=ladder] svg{height:285px}
 .reveal .s-body .columns>.column.result{padding:14px 24px}
 .reveal .column.result h3{margin-bottom:6px}
 .reveal .column.result .equation{margin:6px}
 .reveal .lecture-slide .s-body .result strong{color:#005791}
 .reveal .lecture-slide .s-body .result{font-weight:500}
 .reveal .lecture-slide:not(.mc-slide) .s-body .result strong{font-weight:700}
-.reveal .mc-slide .question{justify-content:space-between}
 .reveal .lecture-slide .s-body .result .math{color:inherit}
 .reveal .lecture-slide .s-body .choices{margin:0}
-.reveal .lecture-slide .s-body .lab[data-lab=number] svg{height:228px}
-.reveal #l13-probe .s-body>svg{height:166px}
-.reveal #l13-cover .cover-art{width:460px;right:30px}
-.reveal #l13-cover .cover-title{letter-spacing:-1px}
+.reveal #l13-probe .s-body>svg{height:190px}
 .reveal #l13-cover .cover-art{width:390px;right:13px}
 .reveal #l13-cover .cover-title{letter-spacing:-1.5px}
 .reveal #l13-detuning table{margin-top:12px}
 .reveal #l13-project .s-body table :is(td,th){padding:12px 10px}
-.reveal .lecture-slide .s-body .lab[data-lab=compare] svg{height:299px}
-.reveal .lecture-slide .s-body .lab[data-lab=number] svg{height:258px}
 .reveal .lecture-slide.guide-slide .guide-steps{width:100%}
-.reveal #l13-film3 .video-frame{background:#15191a}
-.reveal #l13-film3 .video-slide-poster{inset:0 6%;width:88%;object-position:center 47%}
+.reveal #l13-film3 .video-frame{background:#f5f2eb}
+.reveal #l13-film3 .video-launch{top:auto;bottom:18px;right:18px}
+.reveal #l13-film3 .video-frame video{background:#f5f2eb}
+.reveal #l13-film3 .video-slide-poster{inset:0;width:100%;object-fit:contain;object-position:center}
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -1400,7 +1436,8 @@ margin-right: 0; }
 <h1>失谐改变两个裸态的能量差</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class="active">避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>用角频率表示原子跃迁频率 <span class="math inline">\(\omega_a\)</span> 和腔模频率 <span class="math inline">\(\omega_c\)</span>。定义原子与腔模的失谐</p>
+<p>用角频率表示原子跃迁频率 <span class="math inline">\(\omega_a\)</span> 和腔模频率 <span class="math inline">\(\omega_c\)</span>。<br>
+定义原子与腔模的<strong>失谐</strong></p>
 <div class="equation"><span class="math display">\[\Delta=\omega_a-\omega_c.\]</span></div>
 <div class="fragment">
 <p>以 <span class="math inline">\(|g,0\rangle\)</span> 的能量为零。旋波近似下，发射和吸收都保持总激发数 <span class="math inline">\(N\)</span> 不变。</p>
@@ -1439,7 +1476,8 @@ margin-right: 0; }
 <h1>减去平均能量，保留交换矩阵元</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class="active">避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>按 <span class="math inline">\(|e,0\rangle,\ |g,1\rangle\)</span> 排列。发射或吸收一个光子的矩阵元仍是 <span class="math inline">\(\hbar g\)</span>。</p>
+<p>按 <span class="math inline">\(|e,0\rangle,\ |g,1\rangle\)</span> 排列。<br>
+发射或吸收一个光子的矩阵元仍是 <span class="math inline">\(\hbar g\)</span>。</p>
 <div class="equation"><span class="math display">\[ H_0=\hbar\begin{pmatrix}\omega_a&amp;g\\g&amp;\omega_c\end{pmatrix},\qquad
 \bar E_0=\frac{\hbar}{2}(\omega_a+\omega_c). \]</span></div>
 <div class="fragment block">
@@ -1447,7 +1485,8 @@ margin-right: 0; }
 <div class="equation"><span class="math display">\[ H&#39;_0=H_0-\bar E_0 I=\hbar\begin{pmatrix}\Delta/2&amp;g\\g&amp;-\Delta/2\end{pmatrix}. \]</span></div>
 </div>
 <div class="fragment">
-<p>先令耦合为零。调节 <span class="math inline">\(\Delta\)</span> 穿过零，两个对角元对应的能量在哪里相等？</p>
+<p>先令耦合为零。<br>
+调节 <span class="math inline">\(\Delta\)</span> 穿过零，两个对角元对应的能量在哪里相等？</p>
 </div>
 </div>
 </section>
@@ -1461,7 +1500,7 @@ margin-right: 0; }
 
 </div>
 <div class="fragment result">
-<p>从 <span class="math inline">\(g=0\)</span> 调到 <span class="math inline">\(g=g_0\)</span>，交点变成了一个<strong>最小间隙</strong>。这种现象称为避免交叉。</p>
+<p>从 <span class="math inline">\(g=0\)</span> 调到 <span class="math inline">\(g=g_0\)</span>，交点变成了一个<strong>最小间隙</strong>。这种现象称为<strong>避免交叉</strong>。</p>
 </div>
 </div>
 </section>
@@ -1470,10 +1509,12 @@ margin-right: 0; }
 <h1>最小间距给出耦合强度</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class="active">避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>把两个本征值记为 <span class="math inline">\(E&#39;_+\)</span> 和 <span class="math inline">\(E&#39;_-\)</span>。令 <span class="math inline">\(\lambda=E&#39;/\hbar\)</span>，由二阶矩阵得到</p>
+<p>把两个本征值记为 <span class="math inline">\(E&#39;_+\)</span> 和 <span class="math inline">\(E&#39;_-\)</span>。<br>
+令 <span class="math inline">\(\lambda=E&#39;/\hbar\)</span>，由二阶矩阵得到</p>
 <div class="equation"><span class="math display">\[\lambda^2-\frac{\Delta^2}{4}-g^2=0.\]</span></div>
 <div class="fragment block">
-<p>定义 <span class="math inline">\(\Omega=\sqrt{\Delta^2+4g^2}\)</span>，两支缀饰态能量分别是</p>
+<p>定义<strong>广义 Rabi 角频率</strong> <span class="math inline">\(\Omega=\sqrt{\Delta^2+4g^2}\)</span>。</p>
+<p>两支缀饰态的能量及间距为</p>
 <div class="equation"><span class="math display">\[ E&#39;_\pm=\pm\frac{\hbar\Omega}{2},\qquad E&#39;_+-E&#39;_-=\hbar\Omega. \]</span></div>
 </div>
 <div class="fragment result">
@@ -1513,7 +1554,7 @@ margin-right: 0; }
 <div class="fragment quiz-reveal">
 <div class="answer mc-answer" data-correct="C">
 <div class="result">
-<p>C。以 <span class="math inline">\(\hbar g\)</span> 为单位，间距从 <span class="math inline">\(2\)</span> 增至 <span class="math inline">\(6.32\)</span>，单支偏移量从 <span class="math inline">\(1\)</span> 降至 <span class="math inline">\(0.16\)</span>。<strong>增大的是裸态能量差。</strong></p>
+<p>C。以 <span class="math inline">\(\hbar g\)</span> 为单位，间距从 <span class="math inline">\(2\)</span> 增至 <span class="math inline">\(6.32\)</span>，<br>单支偏移量从 <span class="math inline">\(1\)</span> 降至 <span class="math inline">\(0.16\)</span>。<strong>耦合不变，裸态能量差增大。</strong></p>
 </div>
 </div>
 </div>
@@ -1553,8 +1594,12 @@ margin-right: 0; }
 <h1>两个权重决定缀饰态的组成</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class="active">失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>取实数 <span class="math inline">\(u,v\geq 0\)</span>。把上、下两支写成相互正交的归一化态</p>
-<div class="equation"><span class="math display">\[ |+\rangle=u|e,0\rangle+v|g,1\rangle,\qquad |-\rangle=v|e,0\rangle-u|g,1\rangle. \]</span></div>
+<p>取实数 <span class="math inline">\(u,v\geq 0\)</span>。<br>
+把上、下两支写成相互正交的归一化态</p>
+<div class="equation"><span class="math display">\[ \begin{aligned}
+|+\rangle&amp;=u|e,0\rangle+v|g,1\rangle,\\[0.45em]
+|-\rangle&amp;=v|e,0\rangle-u|g,1\rangle.
+\end{aligned} \]</span></div>
 <div class="fragment block">
 <p>解本征方程，得到上支中原子激发和单光子的权重</p>
 <div class="equation"><span class="math display">\[ u^2=\frac12\left(1+\frac{\Delta}{\Omega}\right),\qquad
@@ -1569,7 +1614,8 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <h2>从本征方程求出上支权重</h2>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class="active">失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>上支能量为 <span class="math inline">\(+\hbar\Omega/2\)</span>。读取本征方程第一行：</p>
+<p>上支能量为 <span class="math inline">\(+\hbar\Omega/2\)</span>。<br>
+读取本征方程第一行，得到</p>
 <div class="equation"><span class="math display">\[ \frac{\Delta}{2}u+gv=\frac{\Omega}{2}u,\qquad \frac vu=\frac{\Omega-\Delta}{2g}. \]</span></div>
 <div class="fragment block">
 <p>用 <span class="math inline">\(4g^2=(\Omega-\Delta)(\Omega+\Delta)\)</span> 约去一个因子，</p>
@@ -1586,7 +1632,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="s-body">
 <div class="question question-box">
 <div class="stem mc-stem">
-<p>将 <span class="math inline">\(\Delta\)</span> 从 <span class="math inline">\(+6g\)</span> 改为 <span class="math inline">\(-6g\)</span>，上支中的原子激发成分和两支能量间距各有什么变化？</p>
+<p>将 <span class="math inline">\(\Delta\)</span> 从 <span class="math inline">\(+6g\)</span> 改为 <span class="math inline">\(-6g\)</span>，<br>上支中的原子激发成分和两支能量间距各有什么变化？</p>
 </div>
 <div class="reference mc-reference">
 <p>上支原子激发权重 <span class="math inline">\(u^2=\tfrac12(1+\Delta/\Omega)\)</span>。<br>
@@ -1597,7 +1643,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="fragment quiz-reveal">
 <div class="answer mc-answer" data-correct="B">
 <div class="result">
-<p>B。上支的原子激发权重从约 <span class="math inline">\(97.4\%\)</span> 降至 <span class="math inline">\(2.6\%\)</span>。<strong>间距只依赖失谐的平方</strong>，保持不变。</p>
+<p>B。上支的原子激发权重从约 <span class="math inline">\(97.4\%\)</span> 降至 <span class="math inline">\(2.6\%\)</span>。<br><strong>间距只依赖失谐的平方</strong>，保持不变。</p>
 </div>
 </div>
 </div>
@@ -1611,7 +1657,8 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <h1>两支概率幅在初始时刻恰好抵消</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class="active">失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>初态 <span class="math inline">\(|e,0\rangle=u|+\rangle+v|-\rangle\)</span>。省略整体相位，分别追踪两支对 <span class="math inline">\(|g,1\rangle\)</span> 的贡献。</p>
+<p>初态 <span class="math inline">\(|e,0\rangle=u|+\rangle+v|-\rangle\)</span>。<br>
+省略整体相位，分别追踪两支对 <span class="math inline">\(|g,1\rangle\)</span> 的贡献。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -1622,7 +1669,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <thead>
 <tr class="header">
 <th>缀饰态</th>
-<th>初始振幅</th>
+<th>初始概率幅</th>
 <th>相位因子</th>
 <th>单光子概率幅</th>
 </tr>
@@ -1646,7 +1693,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="equation"><span class="math display">\[ c_{g,1}(t)=uv\left(e^{-i\Omega t/2}-e^{i\Omega t/2}\right)=-2iuv\sin\frac{\Omega t}{2}. \]</span></div>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p><span class="math inline">\(t=0\)</span> 时两项相消。相对相位改变了 <span class="math inline">\(\pi\)</span> 时，两项同向相加，振幅大小达到 <span class="math inline">\(2uv\)</span>。</p>
+<p><span class="math inline">\(t=0\)</span> 时两项相消。相对相位改变了 <span class="math inline">\(\pi\)</span> 时，两项同向相加，概率幅的模达到 <span class="math inline">\(2uv\)</span>。</p>
 </div>
 </div>
 </section>
@@ -1655,7 +1702,8 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <h1>单光子概率的周期和峰值</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class="active">失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>对总概率幅取模平方，得到 <span class="math inline">\(P_{g,1}(t)=4u^2v^2\sin^2(\Omega t/2)\)</span>。</p>
+<p>对总概率幅取模平方，得到</p>
+<div class="equation"><span class="math display">\[P_{g,1}(t)=4u^2v^2\sin^2\!\left(\frac{\Omega t}{2}\right).\]</span></div>
 <div class="fragment block">
 <p>由 <span class="math inline">\(4u^2v^2=1-\Delta^2/\Omega^2=4g^2/\Omega^2\)</span>，得到</p>
 <div class="equation"><span class="math display">\[ P_{g,1}(t)=\frac{4g^2}{\Delta^2+4g^2}\sin^2\!\left(\frac{\Omega t}{2}\right). \]</span></div>
@@ -1691,7 +1739,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="s-body">
 <div class="question question-box">
 <div class="stem mc-stem">
-<p>无损腔内，固定 <span class="math inline">\(g\)</span>，增大 <span class="math inline">\(|\Delta|\)</span>。为什么第一个单光子概率峰来得更早、峰值却更低？</p>
+<p>无损腔内，固定 <span class="math inline">\(g\)</span>，增大 <span class="math inline">\(|\Delta|\)</span>。<br>为什么第一个单光子概率峰来得更早、峰值却更低？</p>
 </div>
 <div class="reference mc-reference">
 <p>初态为 <span class="math inline">\(|e,0\rangle\)</span>，第一次到峰时间为 <span class="math inline">\(\pi/\Omega\)</span>，峰值为 <span class="math inline">\(4u^2v^2\)</span>。</p>
@@ -1701,7 +1749,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="fragment quiz-reveal">
 <div class="answer mc-answer" data-correct="D">
 <div class="result">
-<p>D。<strong>能量差增大使相位差更早达到 <span class="math inline">\(\pi\)</span>，混合减弱使 <span class="math inline">\(uv\)</span> 变小。</strong> 总激发数始终为 1。</p>
+<p>D。<strong>能量差增大使相位差更早达到 <span class="math inline">\(\pi\)</span>，</strong><br><strong>混合减弱使 <span class="math inline">\(uv\)</span> 变小。</strong> 总激发数始终为 1。</p>
 </div>
 </div>
 </div>
@@ -1790,22 +1838,29 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <h1>大失谐下，能级偏移比转移概率衰减得慢</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class="active">能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>在单激发子空间，<span class="math inline">\(|\Delta|\gg 2g\)</span>。按主要裸态标记缀饰态，用 <span class="math inline">\(\delta E\)</span> 表示相对裸能量的修正。</p>
+<p>单激发子空间中，<span class="math inline">\(|\Delta|\gg 2g\)</span>。单支偏移量除以 <span class="math inline">\(\hbar\)</span> 得</p>
+<div class="equation"><span class="math display">\[\frac{\Omega-|\Delta|}{2}=\frac{2g^2}{\Omega+|\Delta|}\simeq\frac{g^2}{|\Delta|}.\]</span></div>
 <div class="fragment block">
-<p>定义带符号的色散频移系数 <span class="math inline">\(\chi=g^2/\Delta\)</span>。保留耦合的二阶修正，</p>
+<p>用主要裸态标记能级。定义<strong>色散频移系数</strong> <span class="math inline">\(\chi=g^2/\Delta\)</span>，二阶能量修正为</p>
 <div class="equation"><span class="math display">\[\delta E_{e,0}\simeq+\hbar\chi,\qquad \delta E_{g,1}\simeq-\hbar\chi.\]</span></div>
-<p>高能级被推高，低能级被推低。改变失谐符号，原子激发态与单光子态的高低互换。</p>
+<p>高能级上移，低能级下移。失谐反号时，两个裸态的高低互换。</p>
 </div>
-<div class="fragment result">
-<p><strong>能级偏移量</strong> <span class="math inline">\(|\delta E|/\hbar\simeq g^2/|\Delta|\)</span>，<strong>最大转移概率</strong> <span class="math inline">\(P_{\max}\simeq4g^2/\Delta^2\)</span>。</p>
-</div>
+<div class="columns fragment pair">
+<div class="column result">
+<h3 id="能级偏移量">能级偏移量</h3>
+<div class="equation"><span class="math display">\[\frac{|\delta E|}{\hbar}\simeq\frac{g^2}{|\Delta|}.\]</span></div>
+</div><div class="column result">
+<h3 id="最大转移概率">最大转移概率</h3>
+<div class="equation"><span class="math display">\[P_{\max}\simeq\frac{4g^2}{\Delta^2}.\]</span></div>
+</div></div>
 </div>
 </section>
 <section id="l13-expand" class="slide level2 supplement-slide lecture-slide" data-supplement="l13-disp" data-section="levels">
 <h2>大失谐下的根号展开</h2>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class="active">能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>先取 <span class="math inline">\(\Delta&gt;0\)</span>，上支以 <span class="math inline">\(|e,0\rangle\)</span> 为主。与原子激发裸态相比，</p>
+<p>先取 <span class="math inline">\(\Delta&gt;0\)</span>，上支以 <span class="math inline">\(|e,0\rangle\)</span> 为主。<br>
+与原子激发裸态相比，</p>
 <div class="equation"><span class="math display">\[\frac{\delta E_{e,0}}{\hbar}=\frac{\sqrt{\Delta^2+4g^2}-\Delta}{2}.\]</span></div>
 <div class="fragment block">
 <p>用 <span class="math inline">\(\sqrt{1+x}\simeq 1+x/2\)</span>，其中 <span class="math inline">\(x=4g^2/\Delta^2\ll1\)</span>，</p>
@@ -1822,7 +1877,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="s-body">
 <div class="question question-box">
 <div class="stem mc-stem">
-<p>固定 <span class="math inline">\(g\)</span>，把 <span class="math inline">\(\Delta\)</span> 从 <span class="math inline">\(10g\)</span> 改成 <span class="math inline">\(-20g\)</span>。原子激发型能级修正和最大转移概率各怎样变化？</p>
+<p>固定 <span class="math inline">\(g\)</span>，把 <span class="math inline">\(\Delta\)</span> 从 <span class="math inline">\(10g\)</span> 改成 <span class="math inline">\(-20g\)</span>。<br>原子激发型能级修正和最大转移概率各怎样变化？</p>
 </div>
 <div class="reference mc-reference">
 <p>单激发子空间内，<span class="math inline">\(\delta E_{e,0}\simeq\hbar g^2/\Delta\)</span>，<span class="math inline">\(P_{\max}\simeq4g^2/\Delta^2\)</span>。<br>
@@ -1837,7 +1892,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="fragment quiz-reveal">
 <div class="answer mc-answer" data-correct="A">
 <div class="result">
-<p>A。能级修正与失谐成反比，<strong>反号且大小减半</strong>。概率随失谐平方的倒数变化，降至约四分之一。</p>
+<p>A。能级修正与失谐成反比，<strong>反号且大小减半</strong>。<br>概率随失谐平方的倒数变化，降至约四分之一。</p>
 </div>
 </div>
 </div>
@@ -1854,12 +1909,32 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <p>先看裸腔。光子数从 <span class="math inline">\(n\)</span> 变到 <span class="math inline">\(n+1\)</span>，所需能量是 <span class="math inline">\(\hbar\omega_c\)</span>。</p>
 <div class="fragment block">
 <p>耦合后，在大失谐下，用波浪号标记主要成分接近相应裸态的能量本征态。</p>
-<div class="equation"><span class="math display">\[ |g,0\rangle\longrightarrow|\widetilde{g,1}\rangle,\qquad
-|\widetilde{e,0}\rangle\longrightarrow|\widetilde{e,1}\rangle. \]</span></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>原子状态</th>
+<th>加光子前</th>
+<th>加光子后</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>接近基态</td>
+<td><span class="math inline">\(|g,0\rangle\)</span></td>
+<td><span class="math inline">\(|\widetilde{g,1}\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td>接近激发态</td>
+<td><span class="math inline">\(|\widetilde{e,0}\rangle\)</span></td>
+<td><span class="math inline">\(|\widetilde{e,1}\rangle\)</span></td>
+</tr>
+</tbody>
+</table>
 <p>两条跃迁都主要增加一个腔光子，原子分别保持在基态或激发态附近。</p>
 </div>
 <div class="fragment result">
-<p>原来追踪激发在原子和腔之间交换，<span class="math inline">\(N\)</span> 不变。<strong>现在从外面送入能量，总激发数增加 1。</strong></p>
+<p>原来追踪激发在原子和腔之间交换，<span class="math inline">\(N\)</span> 不变。<br>
+<strong>现在从外面送入能量，总激发数增加 1。</strong></p>
 </div>
 </div>
 </section>
@@ -1892,7 +1967,8 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 </tbody>
 </table>
 <div class="fragment block">
-<p>两个平均能量之差恰好是 <span class="math inline">\(\hbar\omega_c\)</span>。若只用减去各自平均值的能量，就会漏掉整个裸腔频率。</p>
+<p>两个平均能量之差恰好是 <span class="math inline">\(\hbar\omega_c\)</span>。<br>
+若只用减去各自平均值的能量，就会漏掉整个裸腔频率。</p>
 </div>
 <div class="fragment result">
 <p><strong>统一取 <span class="math inline">\(E_{g,0}=0\)</span>。</strong> 全基态既无原子激发又无光子，发射项和吸收项都给零。</p>
@@ -1911,7 +1987,8 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="equation"><span class="math display">\[\frac{E_{n,\pm}}{\hbar}=(n+1)\omega_c+\frac{\Delta}{2}\pm\frac12\sqrt{\Delta^2+4g^2(n+1)}.\]</span></div>
 </div>
 <div class="fragment">
-<p>这里 <span class="math inline">\(n=0,1,\ldots\)</span>。全基态 <span class="math inline">\(|g,0\rangle\)</span> 属于 <span class="math inline">\(N=0\)</span>，要单独列出。</p>
+<p>这里 <span class="math inline">\(n=0,1,\ldots\)</span>。<br>
+全基态 <span class="math inline">\(|g,0\rangle\)</span> 属于 <span class="math inline">\(N=0\)</span>，要单独列出。</p>
 </div>
 </div>
 </section></section>
@@ -1921,7 +1998,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="s-body">
 <div class="question question-box">
 <div class="stem mc-stem">
-<p>原子接近激发态，腔内从零光子变为一个光子。哪一项给出这次跃迁所需的能量？</p>
+<p>原子接近激发态，腔内从零光子变为一个光子。<br>哪一项给出这次跃迁所需的能量？</p>
 </div>
 <div class="reference mc-reference">
 <p>大失谐下，波浪号按主要裸态标记缀饰态。各组中心不同。</p>
@@ -1971,7 +2048,28 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <h1>二阶近似下，基态原子使腔频率偏移 <span class="math inline">\(-\chi\)</span></h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class="active">色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>考察 <span class="math inline">\(|g,0\rangle\to|\widetilde{g,1}\rangle\)</span>。起点能量为零，终点的裸能量是 <span class="math inline">\(\hbar\omega_c\)</span>。</p>
+<p>考察 <span class="math inline">\(|g,0\rangle\to|\widetilde{g,1}\rangle\)</span>。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>跃迁端点</th>
+<th>主要裸态</th>
+<th>裸态能量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>起点</td>
+<td><span class="math inline">\(|g,0\rangle\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td>终点</td>
+<td><span class="math inline">\(|g,1\rangle\)</span></td>
+<td><span class="math inline">\(\hbar\omega_c\)</span></td>
+</tr>
+</tbody>
+</table>
 <div class="fragment block">
 <p>由单激发结果，单光子型能级的修正为 <span class="math inline">\(-\hbar\chi\)</span>，其中 <span class="math inline">\(\chi=g^2/\Delta\)</span>。</p>
 <div class="equation"><span class="math display">\[ \omega_c^{(g)}=\frac{\widetilde E_{g,1}-E_{g,0}}{\hbar}
@@ -1989,7 +2087,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="s-body">
 <div class="question question-box">
 <div class="stem mc-stem">
-<p>现在 <span class="math inline">\(\Delta&lt;0\)</span> 且 <span class="math inline">\(|\Delta|\gg 2g\)</span>。原子接近基态，测得的腔跃迁将向哪边移动？</p>
+<p>现在 <span class="math inline">\(\Delta&lt;0\)</span> 且 <span class="math inline">\(|\Delta|\gg 2g\)</span>。<br>原子接近基态，测得的腔跃迁将向哪边移动？</p>
 </div>
 <div class="reference mc-reference">
 <p>起点为 <span class="math inline">\(|g,0\rangle\)</span>，终点以 <span class="math inline">\(|g,1\rangle\)</span> 为主。<br>
@@ -2000,7 +2098,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <div class="fragment quiz-reveal">
 <div class="answer mc-answer" data-correct="B">
 <div class="result">
-<p>B。<span class="math inline">\(\omega_c&gt;\omega_a\)</span>，单光子裸态在上方。耦合把它推高，<strong>起点不动，跃迁频率升高</strong>。</p>
+<p>B。<span class="math inline">\(\omega_c&gt;\omega_a\)</span>，单光子裸态在上方。<br>耦合把它推高，<strong>起点不动，跃迁频率升高</strong>。</p>
 </div>
 </div>
 </div>
@@ -2014,7 +2112,8 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <h1>二阶近似下，激发态原子使腔频率偏移 <span class="math inline">\(+\chi\)</span></h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class="active">色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>考察 <span class="math inline">\(|\widetilde{e,0}\rangle\to|\widetilde{e,1}\rangle\)</span>。由 <span class="math inline">\(a^\dagger|n\rangle=\sqrt{n+1}|n+1\rangle\)</span>，两组交换矩阵元不同。</p>
+<p>考察 <span class="math inline">\(|\widetilde{e,0}\rangle\to|\widetilde{e,1}\rangle\)</span>。<br>
+由 <span class="math inline">\(a^\dagger|n\rangle=\sqrt{n+1}|n+1\rangle\)</span>，两组交换矩阵元不同。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -2041,7 +2140,7 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <td><span class="math inline">\(|e,1\rangle\)</span></td>
 <td><span class="math inline">\(|g,2\rangle\)</span></td>
 <td><span class="math inline">\(\sqrt{2}g\)</span></td>
-<td><span class="fragment" data-fragment-index="0"><span class="math inline">\(2\chi\)</span></span></td>
+<td><span class="fragment" data-fragment-index="0"><span class="math inline">\((\sqrt{2}g)^2/\Delta=2\chi\)</span></span></td>
 </tr>
 </tbody>
 </table>
@@ -2096,12 +2195,13 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <h1>增加探测光子数会改变近似条件</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class="active">色散读出</a><a href="#/l13-index-case" class>失谐补偿</a></nav>
 <div class="s-body">
-<p>在 <span class="math inline">\(N=n+1\)</span> 子空间，耦合变为 <span class="math inline">\(g\sqrt{N}\)</span>。根号展开要求 <span class="math inline">\(4g^2N/\Delta^2\ll1\)</span>。</p>
+<p>在 <span class="math inline">\(N=n+1\)</span> 子空间，用 <span class="math inline">\(g\sqrt N\)</span> 代替 <span class="math inline">\(g\)</span>，得到 <span class="math inline">\(\Omega_N=|\Delta|\sqrt{1+4g^2N/\Delta^2}\)</span>。<br>
+用 <span class="math inline">\(|\Delta|\)</span> 近似 <span class="math inline">\(\Omega_N\)</span>，要求根号内的第二项远小于 1。</p>
 <div class="lab course-interactive" data-lab="number">
 
 </div>
 <div class="fragment result">
-<p>本讲两条跃迁最多涉及 <span class="math inline">\(N=2\)</span>，要求 <strong><span class="math inline">\(8g^2/\Delta^2\ll1\)</span></strong>。探测光更强时，应检查实际占据的更高激发数。</p>
+<p>两条跃迁最高到 <span class="math inline">\(N=2\)</span>，需 <strong><span class="math inline">\(8g^2/\Delta^2\ll1\)</span></strong>。强探测还须检查更高的 <span class="math inline">\(N\)</span>。</p>
 </div>
 </div>
 </section>
@@ -2184,8 +2284,8 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 <p>观察补偿前后两比特的激发如何分配，以及制备纠缠时腔场回到什么状态。</p>
 <div class="video-frame">
 <span class="fragment video-play-step" data-fragment-index="0" aria-hidden="true"></span>
-<video data-external="1" controls playsinline preload="metadata" poster="assets/video/compensation.jpg" src="assets/video/compensation.mp4" aria-label="两个比特与同一腔耦合不等，如何实现纠缠"></video>
-<button type="button" class="video-launch" aria-label="播放课题组研究短片">▶ 播放研究短片 · 4分14秒</button>
+<video data-external="1" controls playsinline preload="metadata" poster="assets/video/compensation.jpg?v=0df85a0e" src="assets/video/compensation.mp4?v=1187c995" aria-label="两个比特与同一腔耦合不等，如何实现纠缠"></video>
+<button type="button" class="video-launch" aria-label="播放课题组研究短片">▶ 播放研究短片 · 4分03秒</button>
 </div>
 </div>
 <div class="recap-print">
@@ -2194,18 +2294,54 @@ v^2=\frac12\left(1-\frac{\Delta}{\Omega}\right). \]</span></div>
 </div>
 </section>
 
-<section id="l13-finish" class="title-slide slide level1 lecture-slide" data-section="case">
-<h1>补偿让两个比特接近有效共振</h1>
+<section id="l13-exchange" class="title-slide slide level1 lecture-slide" data-section="case">
+<h1>大失谐下，光腔仍能介导两个比特交换激发</h1>
 <nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class="active">失谐补偿</a></nav>
 <div class="s-body">
-<p>两个比特都能与同一个单光子态耦合。即使腔内的单光子概率很小，经过足够长的相干演化，比特间的激发转移概率仍可以很大。</p>
+<p>前两位表示比特状态，末位是光子数。两个比特都与同一个单光子态耦合。</p>
+<div class="equation"><span class="math display">\[ |e,g,0\rangle \ \overset{g_1}{\longleftrightarrow}\ |g,g,1\rangle \ \overset{g_2}{\longleftrightarrow}\ |g,e,0\rangle . \]</span></div>
+<div class="fragment block">
+<p>两个比特对腔的失谐都接近 <span class="math inline">\(\Delta\gg g_1,g_2&gt;0\)</span>，中间态的布居很小。<br>
+消去中间态，双比特模型给出二阶有效交换强度 <strong><span class="math inline">\(J\simeq g_1g_2/\Delta\)</span></strong>。</p>
+</div>
+<div class="fragment result">
+<p>补偿到有效共振后，从 <span class="math inline">\(|e,g,0\rangle\)</span> 出发，<strong><span class="math inline">\(P_{ge}(t)\simeq\sin^2(Jt)\)</span></strong>。<br>
+首峰在 <span class="math inline">\(t\simeq\pi/(2J)\)</span>。交换虽慢，相干时间足够长就能大幅转移。</p>
+</div>
+</div>
+</section>
+
+<section id="l13-finish" class="title-slide slide level1 lecture-slide" data-section="case">
+<h1>两个比特各有一半激发概率，能确认纠缠吗？</h1>
+<nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class="active">失谐补偿</a></nav>
+<div class="s-body">
+<p>若腔回到真空，测得 <span class="math inline">\(|e,g\rangle\)</span> 和 <span class="math inline">\(|g,e\rangle\)</span> 的概率各为一半。<br>
+若每次等概率地随机制备这两个态之一，也能得到相同的布居。</p>
 <div class="fragment block">
 <p>若腔回到真空，同时一份激发在两个比特间形成等权相干叠加，</p>
 <div class="equation"><span class="math display">\[ |\Psi\rangle=\frac{|e,g\rangle+e^{i\phi}|g,e\rangle}{\sqrt2}\otimes|0\rangle_c, \]</span></div>
-<p>任一比特的约化态都是 <span class="math inline">\(I/2\)</span>，两比特达到最大纠缠。仅凭布居无法验证相干性。</p>
+<p>任一比特的约化态都是 <span class="math inline">\(I/2\)</span>，两比特达到最大纠缠。</p>
 </div>
 <div class="fragment result">
-<p><strong>同一份能级修正，既能用于读出，也能用来选择补偿方向。</strong> 精确的补偿量和演化时间由双比特模型决定。</p>
+<p><strong>还需检验两项之间的相干性。</strong> 补偿量和演化时间要用完整的双比特模型检验。</p>
+</div>
+</div>
+</section>
+
+<section id="l13-summary" class="title-slide slide level1 lecture-slide" data-section="case">
+<h1>本讲小结 · 失谐怎样改变激发交换？</h1>
+<nav class="s-nav"><span class="lecture-label">量子光学 / 13　失谐 Jaynes–Cummings 模型</span><a href="#/l13-index-gap" class>避免交叉</a><a href="#/l13-index-rabi" class>失谐振荡</a><a href="#/l13-index-levels" class>能级修正</a><a href="#/l13-index-probe" class>色散读出</a><a href="#/l13-index-case" class="active">失谐补偿</a></nav>
+<div class="s-body">
+<p>从共振出发，固定 <span class="math inline">\(g\)</span> 和腔频率，调高原子频率。仍从 <span class="math inline">\(|e,0\rangle\)</span> 出发，忽略损耗。</p>
+<div class="fragment block">
+<p><strong>第一个峰更早，也更低。</strong> 能级间距 <span class="math inline">\(\hbar\Omega\)</span> 增大，首峰时间 <span class="math inline">\(\pi/\Omega\)</span> 缩短。<br>
+两个裸态的混合减弱，最大转移概率 <span class="math inline">\(4g^2/\Omega^2\)</span> 降低。</p>
+</div>
+<div class="fragment result">
+<p>大失谐下，交换很弱，<strong>能级修正仍可测量</strong>。弱探测时，基态、激发态对应的腔频率依次约为 <span class="math inline">\(\omega_c\mp g^2/\Delta\)</span>。两比特的频移若不相等，预调裸频率可改善交换。</p>
+</div>
+<div class="fragment">
+<p>接下来，腔镜漏光和原子辐射会怎样改变振荡曲线与透射峰的宽度？</p>
 </div>
 </div>
 </section>
@@ -3906,10 +4042,11 @@ function curve(X,Y,f,min,max,col,width=4,dash=''){
 const fmt=(x,n=2)=>x.toFixed(n).replace(/^-/,'−'), signed=(x,n=2)=>(x>0?'+':'')+fmt(x,n);
 const percent=x=>fmt(x*100,1)+'%';
 function spectrum(d,g=1,w=640,mark=true,ref=false){
- const b=w-72,X=x=>60+(b-60)*(x+6)/12,Y=y=>130-y*29;
- let s=T(14,24,ref?'E′/(ℏg₀)':'E′/(ℏg)',ink,21,'start')+T(w-4,251,ref?'Δ/g₀':'Δ/g',ink,22,'end');
+ const axis=w<500?264:300;
+ const b=w-72,X=x=>60+(b-60)*(x+6)/12,Y=y=>axis/2+3-y*(axis-88)/6;
+ let s=T(14,24,ref?'E′/(ℏg₀)':'E′/(ℏg)',ink,21,'start')+T(w-4,axis,ref?'Δ/g₀':'Δ/g',ink,22,'end');
  for(const y of [-3,0,3])s+=L(60,Y(y),b,Y(y),y===0?gray:pale,1.5)+T(43,Y(y)+7,y,gray,20,'end');
- for(const x of [-6,-3,0,3,6])s+=L(X(x),31,X(x),227,pale,1.5)+T(X(x),251,x,gray,20);
+ for(const x of [-6,-3,0,3,6])s+=L(X(x),31,X(x),axis-25,pale,1.5)+T(X(x),axis,x,gray,20);
  s+=L(60,Y(-3),b,Y(3),blue,3,'8 6')+L(60,Y(3),b,Y(-3),orange,3,'8 6');
  if(g>0)for(let sign of [1,-1])s+=curve(X,Y,x=>sign*Math.hypot(x,2*g)/2,-6,6,purple,4);
  if(mark){const y=Math.hypot(d,2*g)/2;s+=L(X(d),Y(y),X(d),Y(-y),purple,3)+dot(X(d),Y(y),purple)+dot(X(d),Y(-y),purple)}
@@ -3917,26 +4054,27 @@ function spectrum(d,g=1,w=640,mark=true,ref=false){
 }
 function trace(d,start,w,res=false){
  const R=Math.hypot(d,2),peak=4/(R*R),xmax=res?2*Math.PI:Math.PI;
- const X=x=>start+62+(w-120)*x/xmax,Y=p=>217-164*p;
- let s=T(start+4,26,'概率',ink,22,'start')+T(start+w-2,249,'gt',ink,22,'end');
+ const axis=res?300:264;
+ const X=x=>start+62+(w-120)*x/xmax,Y=p=>axis-36-(axis-89)*p;
+ let s=T(start+4,26,'概率',ink,22,'start')+T(start+w-2,axis,'gt',ink,22,'end');
  for(const y of [0,.5,1])s+=L(X(0),Y(y),X(xmax),Y(y),y? pale:gray,1.6)+T(X(0)-12,Y(y)+7,y,gray,21,'end');
- ['0','π/2','π','3π/2','2π'].slice(0,res?5:3).forEach((v,i)=>{let x=X(i*Math.PI/2);s+=L(x,53,x,217,pale,1.3)+T(x,249,v,gray,22)});
+ ['0','π/2','π','3π/2','2π'].slice(0,res?5:3).forEach((v,i)=>{let x=X(i*Math.PI/2);s+=L(x,Y(1),x,Y(0),pale,1.3)+T(x,axis,v,gray,22)});
  if(res)s+=curve(X,Y,t=>Math.cos(t)**2,0,xmax,blue)+T(start+w*.35,26,'原子激发',blue,24);
  else s+=curve(X,Y,t=>Math.sin(t)**2,0,xmax,gray,2.5,'8 6')+T(start+w*.37,26,'共振参考',gray,22);
  return s+curve(X,Y,t=>peak*Math.sin(t*R/2)**2,0,xmax,orange)+dot(X(Math.PI/R),Y(peak),orange)+T(start+w*.74,26,'单光子概率',orange,24);
 }
 function readouts(rows,x=718){
- return rows.map(([name,v,c],i)=>T(x,49+67*i,name,c||ink,25,'start')+T(1180,49+67*i,v,c||ink,29,'end',650)).join('')
+ return rows.map(([name,v,c],i)=>T(x,65+83*i,name,c||ink,25,'start')+T(1180,65+83*i,v,c||ink,29,'end',650)).join('')
 }
 function branches(d){
  const a=(1+d/Math.hypot(d,2))/2;
  let s=spectrum(d)+T(784,31,'原子激发 |e,0⟩',blue,24)+T(1070,31,'单光子 |g,1⟩',orange,24);
- [a,1-a].forEach((v,i)=>{const y=87+i*99;s+=T(694,y,i?'下支':'上支',purple,25,'start',650)+T(880,y,percent(v),blue,26)+T(1090,y,percent(1-v),orange,26)+rect(693,y+17,485,22,orange)+rect(693,y+17,485*v,22,blue)});
+ [a,1-a].forEach((v,i)=>{const y=99+i*121;s+=T(694,y,i?'下支':'上支',purple,25,'start',650)+T(880,y,percent(v),blue,26)+T(1090,y,percent(1-v),orange,26)+rect(693,y+17,485,22,orange)+rect(693,y+17,485*v,22,blue)});
  return s;
 }
 function ladder(d){
- const Y=e=>247-3.85*e,shift=N=>Math.sign(d)*2*N/(Math.hypot(d,2*Math.sqrt(N))+Math.abs(d));
- let s=T(6,24,'E/(ℏg)',gray,21,'start')+L(83,35,83,247,gray);
+ const Y=e=>304-4.93*e,shift=N=>Math.sign(d)*2*N/(Math.hypot(d,2*Math.sqrt(N))+Math.abs(d));
+ let s=T(6,24,'E/(ℏg)',gray,21,'start')+L(83,35,83,304,gray);
  for(let e of [0,20,40])s+=T(70,Y(e)+6,e,gray,19,'end')+L(83,Y(e),670,Y(e),pale,1,'5 6');
  const G=n=>Y(20*n-shift(n)),E=n=>Y(20*(n+1)+d+shift(n+1));
  for(let n=0;n<=2;n++){
@@ -3946,17 +4084,17 @@ function ladder(d){
  }
  function up(x,a,b,c){return L(x,a,x,b+4,c,4)+L(x-9,b+16,x,b+3,c,4)+L(x+9,b+16,x,b+3,c,4)}
  s+=up(155,G(0),G(1),orange)+up(626,E(0),E(1),blue);
- return s+T(757,37,'腔跃迁角频率（精确值）',ink,26,'start',650)+T(757,103,'原子近基态',orange,26,'start')+T(1170,103,fmt(20-shift(1),4)+' g',orange,28,'end')+T(757,166,'原子近激发态',blue,26,'start')+T(1170,166,fmt(20+shift(2)-shift(1),4)+' g',blue,28,'end')+T(757,232,'横线标的是缀饰态的主要成分',gray,23,'start');
+ return s+T(757,37,'腔跃迁角频率（精确值）',ink,26,'start',650)+T(757,124,'原子近基态',orange,26,'start')+T(1170,124,fmt(20-shift(1),4)+' g',orange,28,'end')+T(757,198,'原子近激发态',blue,26,'start')+T(1170,198,fmt(20+shift(2)-shift(1),4)+' g',blue,28,'end')+T(757,279,'横线标的是缀饰态的主要成分',gray,23,'start');
 }
 function read(d){
  const shift=n=>Math.sign(d)*2*n/(Math.hypot(d,2*Math.sqrt(n))+Math.abs(d));
  const X=v=>404+1790*v, g=-shift(1),e=shift(2)-shift(1);
- let s=L(46,161,762,161,gray)+L(X(0),37,X(0),161,gray,2,'5 6')+T(X(0),26,'裸腔',gray,22);
- for(const v of [-.2,-.1,0,.1,.2])s+=L(X(v),161,X(v),168)+T(X(v),214,signed(v,1),gray,20);
+ let s=L(46,204,762,204,gray)+L(X(0),37,X(0),204,gray,2,'5 6')+T(X(0),26,'裸腔',gray,22);
+ for(const v of [-.2,-.1,0,.1,.2])s+=L(X(v),204,X(v),211)+T(X(v),257,signed(v,1),gray,20);
  for(const [v,a,col,label] of [[g,-1/d,orange,'基态'],[e,1/d,blue,'激发态']]){
- s+=L(X(v),55,X(v),161,col,5)+T(X(v),41,label,col,24)+L(X(a),165,X(a),190,col,4,'6 4');
+ s+=L(X(v),55,X(v),204,col,5)+T(X(v),41,label,col,24)+L(X(a),208,X(a),233,col,4,'6 4');
  }
- return s+T(404,254,'(ω − ωc) / g',ink,22)+readouts([['基态频移',signed(g,4)+' g',orange],['激发态频移',signed(e,4)+' g',blue],['实际间距',fmt(Math.abs(e-g),4)+' g',purple]],831);
+ return s+T(404,297,'(ω − ωc) / g',ink,22)+readouts([['基态频移',signed(g,4)+' g',orange],['激发态频移',signed(e,4)+' g',blue],['实际间距',fmt(Math.abs(e-g),4)+' g',purple]],831);
 }
 function plot(mode,d){
  const R=Math.hypot(d,2);
@@ -3965,14 +4103,14 @@ function plot(mode,d){
  case 'cross':return spectrum(0,d,660,true,true)+readouts([['裸态 |e,0⟩','+ℏΔ/2',blue],['裸态 |g,1⟩','−ℏΔ/2',orange],['共振间距',fmt(2*d,1)+' ℏg₀',purple]]);
  case 'gap':return spectrum(d)+readouts([['裸态间距',fmt(Math.abs(d))+' ℏg',gray],['缀饰态间距',fmt(R)+' ℏg',purple],['单支偏移量',fmt((R-Math.abs(d))/2,3)+' ℏg',green]]);
  case 'weights':return branches(d);
- case 'compare':return spectrum(d,1,493)+trace(d,520,660)+T(240,288,'能隙  '+fmt(R)+' ℏg',purple,25)+T(660,288,'周期  gT = '+fmt(2*Math.PI/R),ink,24)+T(1015,288,'峰值  '+percent(4/R**2),orange,25);
+ case 'compare':return spectrum(d,1,493)+trace(d,520,660)+T(240,303,'能隙  '+fmt(R)+' ℏg',purple,25)+T(660,303,'周期  gT = '+fmt(2*Math.PI/R),ink,24)+T(1015,303,'峰值  '+percent(4/R**2),orange,25);
  case 'ladder':return ladder(d);
  case 'read':return read(d);
  case 'number':{
  const x=4*(d+1)/100;
  let s=T(30,38,'固定 |Δ| = 10g，初态 |e,n⟩，N = '+(d+1),ink,28,'start',600);
  for(const [i,label,v,c] of [[0,'展开参数  4g²N/Δ²',x,purple],[1,'最大转移概率（精确）',x/(1+x),orange]]){
- let y=113+85*i;s+=T(30,y,label,c,25,'start')+rect(360,y-24,600,26,'#e6eff5')+rect(360,y-24,600*v,26,c)+T(1140,y,i?percent(v):fmt(v),c,28,'end',650)}
+ let y=121+100*i;s+=T(30,y,label,c,25,'start')+rect(360,y-24,600,26,'#e6eff5')+rect(360,y-24,600*v,26,c)+T(1140,y,i?percent(v):fmt(v),c,28,'end',650)}
  return s;
  }
  }
@@ -3985,7 +4123,7 @@ const modes={
 for(const el of document.querySelectorAll('.lab[data-lab]')){
  const mode=el.dataset.lab;
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
- svg.setAttribute('viewBox','0 0 1200 '+(mode==='compare'?300:267));svg.setAttribute('role','img');
+ svg.setAttribute('viewBox','0 0 1200 '+({resonance:309,compare:315,number:265,ladder:325,weights:315,read:310,gap:343,cross:315}[mode]));svg.setAttribute('role','img');
  svg.setAttribute('aria-label',el.closest('section').querySelector('h1,h2').textContent);
  el.append(svg);
  if(mode==='resonance'){svg.innerHTML=plot(mode,0);continue}

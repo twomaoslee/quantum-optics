@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "updated_at": "2026-12-14T00:20:30+08:00",
+  "updated_at": "2026-12-14T01:03:27+08:00",
   "documents": [
     {
       "id": "outline",
@@ -136,11 +136,11 @@
       "id": "lecture13",
       "title": "失谐 Jaynes–Cummings 模型：从避免交叉到色散频移",
       "source": "notes/lecture13.html",
-      "source_sha256": "9dd590d35e1bafba293a7feb7bef42b3d7b309853d64f824182ec94e577b79d7",
+      "source_sha256": "11c5e9a6ab65eeb02b669194da9c8d0d08f452ff132c9406d14af2bf0b50d003",
       "text": "text/lecture13.txt",
-      "text_sha256": "710ec65eccde3ad9da49d7ca29ad110bae279ab03dac2c869b32acc611802a0c",
-      "file_sha256": "1a809553389f71a5a9b62a1ce303dfaa959de0d206cdea4f2303bbce8584cd74",
-      "updated_at": "2026-12-14T00:20:30+08:00"
+      "text_sha256": "4a7a8277de88dbbbbc18dd6426881a11bdbb6116bbdad26a368bafd6a29225e7",
+      "file_sha256": "a5ff738a451819baca3198a24f2bdb8f18370bcd4ac24f5e449387dd5cebc7e6",
+      "updated_at": "2026-12-14T01:03:27+08:00"
     }
   ]
 }

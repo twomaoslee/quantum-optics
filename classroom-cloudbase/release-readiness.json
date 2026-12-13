@@ -193,7 +193,7 @@
     "classroom-cloudbase/test/race.test.cjs": "a2f8a715dd793e1e0011a0538489da476a44c283cd25c35e7a2a21680029d3e8",
     "classroom-cloudbase/test/repository.test.cjs": "50c60b4f9f40729e82ebdd656e742ed4537f2d72dcb35ef23972277f16ee36a5",
     "classroom-cloudbase/test/service.test.cjs": "87937aae4f61040444e250bbc1030acd3998c612428ebb1f67ccac72cd062aa7",
-    "scripts/build.py": "43b48ccf8e7090bb07570bfa921f776e4339d99062db96096157f0a0fbbdd8f5",
+    "scripts/build.py": "92f0c1bc82277fabe05ddcc9d8d393be26d12e39e01a2ed589a5e8ad0013966a",
     "scripts/check.py": "4fd96057910bcaf082d2cd1d302a457f33abf0ecc0a48cdc090fede5adcad2ce",
     "classroom-cloudbase/functions/classroom/.npmrc": "0ed44e7d606cd7a9eba915a10f13a13a09ea85e4b2bb4415bb0c481dbdcded51",
     "classroom-cloudbase/function-access.rego": "15f2a9a23982b9feee20475f0d1e668eba47d375a722773fd013698009a5686d",
@@ -203,7 +203,7 @@
     "classroom/presenter.html": "883050f11ccda5d3c470b2671637e96afd9b3707fca811e43bb7a55544a9cbe8",
     "classroom/presenter.css": "920a77dea01089e6cabfda16b03173cf5c1e4f864f1c5c2eb88f92f1b6f04f28",
     "classroom/presenter.js": "326d71c3165034711ee3506a342758a93ccbf720b797a79fa43a6df20d394783",
-    "classroom-cloudbase/functions/classroom/questions.json": "db4b8f4261ed818afbc2c6b867358a7b40835ded910813d964b098e4deed1bb5",
+    "classroom-cloudbase/functions/classroom/questions.json": "cc3e3a0090a4d5631ceb79f544a5aadc1b67c5466c418560f9af84f3562711f6",
     "classroom-cloudbase/scripts/sync-questions.py": "0b4f51ba738f4795889dd1e2f7ef3589ee721c92bdb7180ca55da7822823a5c1",
     "classroom-cloudbase/test/multiple.test.cjs": "4dfd7872c350ea6ec8b1811a850e87d92febb918c45b8a8f76ac873a966444c5",
     "classroom/history.html": "b52d4e381851da8a8744375709747bdd0fe4d7cedf77feeab0dde290110de376",
@@ -548,6 +548,7 @@
     }
   },
   "lecture13": {
+    "revision": "42 main slides, 3 supplements. Checked QMD question regeneration, 51 backend tests, function readback, empty round timeout and isolated live smoke test.",
     "local_browser": "Edge 1280x720 with a separate 390px student viewport. Decoded all six QR canvases to a single entry, submitted all 24 answer branches, selected and saved reasons, displayed results and advanced to the slide solutions.",
     "cloud_verification": "Code read back and matched. Two fictional students in an isolated discussion tested all six questions and twelve export rows. AI summary returned ready for both roles on question 1. An independent self-check verified immediate feedback and answer locking.",
     "real_phone_network": "not tested",
