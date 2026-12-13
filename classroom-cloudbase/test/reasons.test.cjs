@@ -43,6 +43,7 @@ test('all 24 branches become available only after own answer; optional reason up
 for(const [lectureId,expectedBranches,legacyVersion] of [
  ['l08',18,bank.version],
  ['l12',36,'l12-reasons-20261205-v1'],
+ ['l13',24,'l13-test-snapshot'],
 ]){
  test(lectureId+' gives each answer distinct reasons and keeps optional free text and legacy snapshots',async()=>{
   const f=await fixture(lectureId),version=bank.lectureVersions[lectureId];

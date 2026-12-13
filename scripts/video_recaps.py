@@ -32,6 +32,15 @@ def embed_note_videos(notes, recap, relative):
 </aside><!-- note-video:end -->'''
         # These standalone notes use leaf lesson sections. Fail explicitly on a layout change.
         section = re.search(rf'<section\b[^>]*\bid="{re.escape(options["note-section"])}"[^>]*>(.*?)</section>', text, re.S)
+        if section and options.get('before-key'):
+            heading = f'<h4>{escape(options["before-key"])}</h4>'
+            original = f'<aside class="key">{heading}'
+            anchor = f'<aside class="key" id="{escape(options["next"])}">{heading}'
+            body = section[1].replace(original, anchor)
+            if body.count(anchor) != 1:
+                raise ValueError(f'Missing unique recap target in {notes.name}: {heading}')
+            text = text[:section.start(1)] + body.replace(anchor, card + anchor) + text[section.end(1):]
+            continue
         if not section or '<section ' in section[1] or f'id="{options["next"]}"' not in text:
             raise ValueError(f'Invalid video location in {notes.name}: {options}')
         end = section.end(1)

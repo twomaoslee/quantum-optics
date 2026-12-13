@@ -1,12 +1,12 @@
 {
   "format_version": 1,
-  "updated_at": "2026-12-13T22:12:51+08:00",
+  "updated_at": "2026-12-14T00:20:30+08:00",
   "documents": [
     {
       "id": "outline",
       "title": "全课程讲义目录",
       "source": "notes/outline.html",
-      "source_sha256": "c95916f42342c2fab6a3ee3f89a5bdc694ef04d9d11ab208475da15dd2300f10",
+      "source_sha256": "57b68cd2a63516aae0f951abc3dc1ada4fab1a3097e9dd8901817ac7a6faf7b0",
       "text": "text/outline.txt",
       "text_sha256": "318b2692672dc74d340cc45cdd527150850983cbdad5cc0a8486096b228c819d",
       "file_sha256": "49e5c39ba602962b26b91ad71831bfb7f8e42ba643d79a6ab558a741c49849f9",
@@ -16,7 +16,7 @@
       "id": "lecture01",
       "title": "第一讲 绪论：从量子力学到量子信息科学",
       "source": "notes/lecture01.html",
-      "source_sha256": "608c3ded8df191f9ecd4ce9aebcc34407298c2101a99b60207a51a925a35637d",
+      "source_sha256": "f7cd37d2808aa38d08501295d2188e2c4e78f28b0999e93cff48ec72644cef16",
       "text": "text/lecture01.txt",
       "text_sha256": "cef6eeabb21c13b6d95704fde1618629c3c838fc200bc89f9f812b7a063874d6",
       "file_sha256": "fd66d43461b03be3e2f1583b48cc0d4c236576a7fe44fb655bbf3a304d9e8a1c",
@@ -26,7 +26,7 @@
       "id": "lecture02",
       "title": "第二讲 量子比特：如何描述状态与预测测量？",
       "source": "notes/lecture02.html",
-      "source_sha256": "18600b7b65fcb024a35784e2be0a46099f916c5799390cf7f2d0ed59cd8aab49",
+      "source_sha256": "f6db5a21d14c28ccd15060ef3fd7412585ae460298ddfc3f3103b293d5a567f0",
       "text": "text/lecture02.txt",
       "text_sha256": "599544241523bee58e25191cd61fd7ff2dcf79be5c8330c9c6b1dd2609ca7450",
       "file_sha256": "4cecf449d98a7a4059679eef914aa56a86df38ea20a4cdc2174442daca552ffe",
@@ -36,7 +36,7 @@
       "id": "lecture03",
       "title": "第三讲 量子调控：如何控制量子态？",
       "source": "notes/lecture03.html",
-      "source_sha256": "76a66f36ef8af863dfb467ab8e12ea1f29fcf3842e24b93a59ed208fe86b9791",
+      "source_sha256": "08478de05ebc28f2bbf6a7463044249841b7cd5523c046433b8ded7c5dffb8d0",
       "text": "text/lecture03.txt",
       "text_sha256": "a89f26e837f65159daa75073b628e293ce8a724469ad3987f9b54c8d069a49ce",
       "file_sha256": "ab758c9c07d89270cac3426e47ad4b90cb1e058bca99a30a249b27165f0c55f4",
@@ -131,6 +131,16 @@
       "text_sha256": "c3e874f91bdfbafb2e83c0b900ecfaca13d1c4683872886eeab482568e56f404",
       "file_sha256": "4ef78a3e553cea3179418ebbf2636ea01ce39f350241f99097571649f6ee1881",
       "updated_at": "2026-12-07T12:30:02+08:00"
+    },
+    {
+      "id": "lecture13",
+      "title": "失谐 Jaynes–Cummings 模型：从避免交叉到色散频移",
+      "source": "notes/lecture13.html",
+      "source_sha256": "9dd590d35e1bafba293a7feb7bef42b3d7b309853d64f824182ec94e577b79d7",
+      "text": "text/lecture13.txt",
+      "text_sha256": "710ec65eccde3ad9da49d7ca29ad110bae279ab03dac2c869b32acc611802a0c",
+      "file_sha256": "1a809553389f71a5a9b62a1ce303dfaa959de0d206cdea4f2303bbce8584cd74",
+      "updated_at": "2026-12-14T00:20:30+08:00"
     }
   ]
 }

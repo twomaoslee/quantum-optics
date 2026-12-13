@@ -11,7 +11,8 @@
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
   "notes_only_lectures": [],
   "slides_only_lectures": [],
@@ -24,14 +25,16 @@
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
   "notes_acceptance": {
     "6": "quantum-notes/qa/lecture06/references-20261026/acceptance.json",
     "9": "quantum-notes/qa/lecture09-publication/acceptance.json",
     "10": "quantum-notes/qa/lecture10-publication/acceptance.json",
     "11": "quantum-notes/qa/lecture11-local/notes-release.json",
-    "12": "quantum-notes/qa/lecture12/notes-release.json"
+    "12": "quantum-notes/qa/lecture12/notes-release.json",
+    "13": "quantum-slides/qa/lecture13/notes-release.json"
   },
   "standalone_notes_sources": {
     "5": "quantum-notes/drafts/lecture05-study/lecture05.html"
@@ -48,7 +51,8 @@
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
   "after_class_lectures": [],
   "notes_preview_acceptance": {
@@ -121,19 +125,23 @@
     "9": "recaps/lecture09-videos.html",
     "10": "recaps/lecture10-videos.html",
     "11": "recaps/lecture11-videos.html",
-    "12": "recaps/lecture12-videos.html"
+    "12": "recaps/lecture12-videos.html",
+    "13": "recaps/lecture13-videos.html"
   },
   "slide_source_directories": {
     "8": "quantum-slides/lectures/lecture08",
     "9": "quantum-slides/lectures/lecture09",
     "10": "quantum-slides/lectures/lecture10",
     "11": "quantum-slides/lectures/lecture11",
-    "12": "quantum-slides/lectures/lecture12"
+    "12": "quantum-slides/lectures/lecture12",
+    "13": "quantum-slides/lectures/lecture13"
   },
   "pdf_acceptance": {
-    "12": "quantum-slides/qa/lecture12/pdf/report.json"
+    "12": "quantum-slides/qa/lecture12/pdf/report.json",
+    "13": "quantum-slides/qa/lecture13/pdf/report.json"
   },
   "lecture_titles": {
-    "12": "Jaynes–Cummings 模型：从强耦合到真空 Rabi 振荡"
+    "12": "Jaynes–Cummings 模型：从强耦合到真空 Rabi 振荡",
+    "13": "失谐 Jaynes–Cummings 模型：从避免交叉到色散频移"
   }
 }

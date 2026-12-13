@@ -28,7 +28,9 @@ const port=Number(process.env.QO_DEV_PORT || 8765),origin='http://localhost:'+po
     if(process.env.QO_DEV_CLOUD==='1')return res.end(await fs.readFile(path.join(site,'classroom/config.js')));
     return res.end('window.QO_CLASSROOM_CONFIG={dev:true,devEndpoint:"/__classroom_rpc"};');
    }
-   if(url.pathname==='/lecture12.html')target=path.join(site,'../quantum-slides/lectures/lecture12/lecture12.html');
+   if(url.pathname==='/lecture13.html')target=path.join(site,'../quantum-slides/lectures/lecture13/lecture13.html');
+   else if(/^\/assets\/video\/(detuned-rabi|dispersive-shift|compensation)\.(mp4|jpg)$/.test(url.pathname))target=path.join(site,'../quantum-slides/lectures/lecture13',url.pathname);
+   else if(url.pathname==='/lecture12.html')target=path.join(site,'../quantum-slides/lectures/lecture12/lecture12.html');
    else if(url.pathname==='/lecture11.html')target=path.join(site,'../quantum-slides/lectures/lecture11/lecture11.html');
    else if(url.pathname==='/lecture10.html')target=path.join(site,'../quantum-slides/lectures/lecture10/lecture10.html');
    else if(url.pathname==='/lecture09.html')target=path.join(site,'../quantum-slides/lectures/lecture09/lecture09.html');

@@ -39,6 +39,11 @@ def sync_lecture(number, count):
   ref=block(sec,'reference');math=re.findall(r'\$\$(.*?)\$\$',ref,re.S)
   correct=re.search(r'correct="([A-D])"',sec)[1]
   records.append({'question':{'id':m[1],'title':head[3:].split(' {')[0],'stem':mobile_reference(block(sec,'stem')),'math':math[0] if math else '', 'mathLines':math,'reference':mobile_reference(re.sub(r'\$\$.*?\$\$','',ref,flags=re.S)), 'options':[[c,x[2:]] for c,x in zip('ABCD',block(sec,'choices').splitlines())]},'answer':{'correct':correct,'explanation':re.sub(r'^[A-D]。','',block(sec,'result'))}})
+  if number=='13':
+   item=records[-1]
+   item['question']['reference']=re.sub(r'\\\n', '\n',item['question']['reference'])
+   item['answer']['explanation']=item['answer']['explanation'].strip()
+   assert int(re.search(r'data-seconds="(\d+)"',head)[1])==60
   if number=='12':
    question=records[-1]['question']
    question['reference']=re.sub(r'<div class="jc-lab[^"]*" data-mode="[^"]+"></div>','',question['reference']).strip()
@@ -63,8 +68,8 @@ def sync_lecture(number, count):
 if __name__ == '__main__':
  import argparse
  parser=argparse.ArgumentParser()
- parser.add_argument('--lecture',choices=['09','10','11','12'])
+ parser.add_argument('--lecture',choices=['09','10','11','12','13'])
  selected=parser.parse_args().lecture
- for number,count in [('09',8),('10',9),('11',10),('12',9)]:
+ for number,count in [('09',8),('10',9),('11',10),('12',9),('13',6)]:
   if selected in (None,number):
    sync_lecture(number,count)
