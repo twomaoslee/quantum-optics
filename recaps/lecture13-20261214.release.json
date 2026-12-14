@@ -1,0 +1,28 @@
+{
+  "lecture": 13,
+  "date": "2026-12-14",
+  "authorization": "教师课后要求同步第十三讲全部最新版资料和答题情况。",
+  "scope": "12 月 14 日正式课堂四轮匿名汇总、逐题分析与自查、讲义反馈链接及课程入口。",
+  "dimensions": {
+    "understanding": "passed",
+    "physics": "passed",
+    "data": "passed",
+    "visuals": "passed",
+    "browser_operation": "passed"
+  },
+  "evidence_summary": {
+    "understanding": "按第 1 至 4 题顺序独立试读与计算自查，明确单支偏移量对应的间距差以及首峰观察对象。",
+    "physics": "复算能级间距、权重、首峰时间和峰值、反号与大失谐近似，并核对四道变式。",
+    "data": "逐轮按账号取末次提交并用 SQL 分别核算各选项和得分。排除五个测试场次，正式课堂 16 个账号，52 份提交，42 份正确，21 份附有预设理由。",
+    "visuals": "1280 和 390 像素宽度检查总览、题干与选项、公式、分布图、逐题复盘和自查反馈。",
+    "browser_operation": "桌面和模拟手机宽度均检查从总览跳转、四题错答、重置、正确反馈和再次重置。"
+  },
+  "sources": {
+    "recaps/lecture13-20261214.json": "9c5240bd830990df96e02fdd7d32ed4087b528811d3548c2a81d00543117bc23",
+    "recaps/lecture13-20261214.editorial.json": "8ceac1ec2eb66f7f86305a471610676ed3f558ac61236fcef292605f15f7ee0e",
+    "scripts/recaps.py": "19b2650dfce125223ddd59eb722728fa41d61ad67d0f1c344772d5b588ed125a",
+    "recaps/review.css": "b82df125e545532d4e711a6a7fbee11d1e1d822c64898f16fc3b6d9dfaa215bb",
+    "recaps/review.js": "41f7a3d7a5d6fa626ce778470a2e8f22540f5c8b3a1cea076caf3926c630feb9"
+  },
+  "html_sha256": "34ebc0500d6250fd9f7143c263d650defe734d712c3d4b98e6737f45985aad0e"
+}

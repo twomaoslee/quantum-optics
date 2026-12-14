@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><!-- note-video:start --><link rel="stylesheet" href="../assets/notes/video-recap.css"><script defer src="../assets/notes/video-recap.js"></script><!-- note-video:end --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第十三讲｜失谐 Jaynes–Cummings 模型：从避免交叉到色散频移</title><style>/* Course reading theme, from the approved lecture 10 handout. */
+<html lang="zh-CN"><head><!-- note-video:start --><link rel="stylesheet" href="../assets/notes/video-recap.css"><script defer src="../assets/notes/video-recap.js"></script><!-- note-video:end --><!-- quiz-recap:start --><style>.quiz:not(:has(.feedback > *)) + .classroom-quiz-recap{display:none}</style><!-- quiz-recap:end --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第十三讲｜失谐 Jaynes–Cummings 模型：从避免交叉到色散频移</title><style>/* Course reading theme, from the approved lecture 10 handout. */
 
 :root{--bg:#fff;--panel:#fff;--panel2:#f4f7fa;--ink:#202c39;--muted:#627184;--line:#dce4ec;--blue:#2875af;--blue-light:#edf6fc;--warm:#b77c3e;--purple:#7862a6;--right:#257349;--wrong:#b14e4a;--radius:12px;--font:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#101821;--panel:#151f2a;--panel2:#1b2a37;--ink:#e8edf5;--muted:#b1c0d0;--line:#304456;--blue:#83c4ed;--blue-light:#1b384b;--warm:#e4aa65;--purple:#b9a5df;--right:#7dc49d;--wrong:#e9a09d}}
@@ -209,7 +209,8 @@ figure[id]{scroll-margin-top:86px}
 <p>上一讲中，原子与腔模共振。一份激发可以从原子完全转移到腔内，再回到原子。现在保持腔频率和耦合强度不变，每次实验前只调原子的跃迁频率。我们把原子频率减去腔频率，称为<strong>失谐</strong>。</p>
 <p>先把两条能量曲线画到同一张图上。没有耦合时，两条线在共振处相交。打开耦合后，两条线在这里仍有一段距离，形成<strong>避免交叉</strong>。离开共振，间距变大了。要判断激发能转移多少，还得看每条曲线所代表的缀饰态中，原子激发和单光子各占多少。</p>
 <p>接着让两个缀饰态随时间积累相位。它们的能量差决定单光子概率何时到达第一个峰，而它们的成分决定这个峰有多高。沿着同一条时间轴比较，就能把振荡快慢和转移程度分开。</p>
-<p>当原子与腔模的频率相差很远，腔内几乎见不到原子发出的光子。这时可以从腔外送入很弱的探测光，测量给腔增加一个光子需要多少能量。我们将分别计算原子接近基态和接近激发态时的腔跃迁频率，看看能否借助透射光辨认原子状态。</p></section>
+<p>当原子与腔模的频率相差很远，腔内几乎见不到原子发出的光子。这时可以从腔外送入很弱的探测光，测量给腔增加一个光子需要多少能量。我们将分别计算原子接近基态和接近激发态时的腔跃迁频率，看看能否借助透射光辨认原子状态。</p><p class="classroom-recap-link"><a href="../recaps/lecture13-20261214.html">课堂答题情况分析</a></p>
+</section>
 <p class="small storage">答对后计入进度。页末可查看自己的点评，或导出逐题作答记录和点评。</p>
 <section class="part lesson unit" id="u1" data-unit="1">
 <h2>1. 从共振完全转移到失谐 JC 矩阵</h2>
@@ -270,7 +271,7 @@ figure[id]{scroll-margin-top:86px}
 <p>对于任意失谐，缀饰态能级间距 \(\hbar\sqrt{\Delta^2+4g^2}\) 始终大于裸态能级间距 \(\hbar|\Delta|\)。上方能级被推高，下方能级被压低。</p>
 <p>然而，随着失谐绝对值增大，虽然两支缀饰态之间的间距增大，每支能级偏离同侧裸态的程度却减小。例如，\(\Delta=4g\) 时，能级间距约为 \(4.47\hbar g\)，单支能级的偏移仅为 \(0.236\hbar g\)。</p>
 <div class="key"><strong>能级间距大，并不意味着耦合强度大。</strong> 远离共振时，能级间距主要来自原本就存在的裸态能量差。</div>
-<div class="quiz" data-q="2"></div></article>
+<div class="quiz" data-q="2"></div><p class="classroom-quiz-recap"><a class="quiz-recap" href="../recaps/lecture13-20261214.html#q1">查看本次课堂作答分布 ↗</a></p></article>
 </section>
 <section class="part lesson unit" id="u3" data-unit="3">
 <h2>3. 缀饰态的裸态成分与混合程度</h2>
@@ -300,7 +301,7 @@ figure[id]{scroll-margin-top:86px}
 <h3>3.3 失谐如何抑制裸态混合？</h3>
 <p>例如，当 \(\Delta=4g\) 时，上支缀饰态有约 94.7% 的原子激发成分，只有约 5.3% 的单光子成分。耦合强度没有改变，但混合程度已经显著降低。</p>
 <p>再次观察图 1：当 \(|\Delta|\) 增大时，缀饰态能级间距增大，裸态混合程度减弱。这两个不同的变化趋势，将分别决定下一节中的振荡周期和最大转移概率。</p>
-<div class="quiz" data-q="3"></div></article>
+<div class="quiz" data-q="3"></div><p class="classroom-quiz-recap"><a class="quiz-recap" href="../recaps/lecture13-20261214.html#q2">查看本次课堂作答分布 ↗</a></p></article>
 </section>
 <section class="part lesson unit" id="u4" data-unit="4">
 <h2>4. 失谐 Rabi 振荡：为什么激发交换不再完全？</h2>
@@ -340,7 +341,7 @@ figure[id]{scroll-margin-top:86px}
 <div class="tablewrap"><table><thead><tr><th>失谐</th><th>最大转移概率</th><th>振荡周期</th></tr></thead><tbody><tr><td>\(0\)</td><td>100%</td><td>\(3.142/g\)</td></tr><tr><td>\(2g\)</td><td>50%</td><td>\(2.221/g\)</td></tr><tr><td>\(4g\)</td><td>20%</td><td>\(1.405/g\)</td></tr><tr><td>\(6g\)</td><td>10%</td><td>\(0.993/g\)</td></tr></tbody></table></div>
 <p>峰值降低与耗散无关。我们研究的是一个完全无损的系统，未转移给腔模的激发概率仍保留在原子中。</p>
 <div class="key"><strong>能级间距决定振荡周期，裸态混合程度决定最大转移概率。</strong> 随着失谐绝对值增大，振荡变快，激发交换的幅度变小。</div>
-<div class="quiz" data-q="4"></div></article>
+<div class="quiz" data-q="4"></div><p class="classroom-quiz-recap"><a class="quiz-recap" href="../recaps/lecture13-20261214.html#q3">查看本次课堂作答分布 ↗</a></p></article>
 <!-- note-video:start --><aside class="note-video" id="video-detuned-rabi" aria-labelledby="video-detuned-rabi-title">
 <p class="note-video-meta">视频回顾 · 2 分 56 秒</p>
 <h4 id="video-detuned-rabi-title">失谐 Rabi 振荡：激发为什么转不完？</h4>
@@ -381,7 +382,7 @@ figure[id]{scroll-margin-top:86px}
 <div class="eq">\[P_{\max}\simeq\frac{4g^2}{\Delta^2},\qquad\frac{|\delta E|}{\hbar}\simeq\frac{g^2}{|\Delta|}.\]</div>
 <div class="tablewrap"><table><thead><tr><th>失谐绝对值</th><th>最大转移概率</th><th>能量偏移绝对值</th></tr></thead><tbody><tr><td>\(10g\)</td><td>3.85%</td><td>\(0.0990\hbar g\)</td></tr><tr><td>\(20g\)</td><td>0.99%</td><td>\(0.0499\hbar g\)</td></tr><tr><td>\(100g\)</td><td>0.040%</td><td>\(0.0100\hbar g\)</td></tr></tbody></table></div>
 <p>表中的数值由精确能谱与动力学公式计算。失谐增大十倍时，激发转移概率大约下降为原来的百分之一，而能量修正大约下降为原来的十分之一。能量修正可以导致相位积累，也可以改变两个能级之间的跃迁频率。</p>
-<div class="quiz" data-q="5"></div></article>
+<div class="quiz" data-q="5"></div><p class="classroom-quiz-recap"><a class="quiz-recap" href="../recaps/lecture13-20261214.html#q4">查看本次课堂作答分布 ↗</a></p></article>
 </section>
 <section class="part lesson unit" id="u6" data-unit="6">
 <h2>6. 恢复完整能谱与构造腔跃迁</h2>

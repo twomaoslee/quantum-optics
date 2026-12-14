@@ -118,6 +118,19 @@
         "4": 8,
         "6": 13
       }
+    },
+    "13": {
+      "data": "recaps/lecture13-20261214.json",
+      "editorial": "recaps/lecture13-20261214.editorial.json",
+      "output": "recaps/lecture13-20261214.html",
+      "acceptance": "recaps/lecture13-20261214.release.json",
+      "notes_recap_anchor": "intro",
+      "quiz_feedback_links": {
+        "1": 2,
+        "2": 3,
+        "3": 4,
+        "4": 5
+      }
     }
   },
   "video_recaps": {
