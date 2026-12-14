@@ -851,13 +851,14 @@ body.media-window-mode .reveal .is-presenting > :is(video,iframe) {flex:1;min-he
 .reveal .mc-slide .mc-option{padding:7px 12px;line-height:1.32}
 .reveal .mc-slide .mc-answer .result{line-height:1.36}
 .reveal .lab{width:100%;font-size:25px;line-height:1.28}
-.reveal .lab svg{display:block;width:100%;height:auto;overflow:visible}
+.reveal .lab>svg{display:block;width:100%;height:auto;overflow:visible}
 .reveal .lab .controls13{display:flex;justify-content:center;align-items:center;gap:16px;margin:6px 0 0}
 .reveal .lab button{border:1.5px solid #91b0c8;border-radius:6px;background:white;color:#145681;padding:5px 17px;font:inherit;line-height:1.25;cursor:pointer}
 .reveal .lab button[aria-pressed=true]{background:#006cb0;border-color:#006cb0;color:white}
 .reveal .lab input[type=range]{width:300px;accent-color:#1376b3}
 .reveal .lab label{font-weight:600;color:#244258}
-.reveal .lab .value13{display:inline-block;width:90px;text-align:right;font-variant-numeric:tabular-nums}
+.reveal .lab .value13{display:inline-block;width:3.1em;text-align:left;margin-left:.32em;font-variant-numeric:tabular-nums}
+.reveal .lab .controls13 svg{display:inline-block;overflow:visible;margin:0;pointer-events:none}
 .reveal .lab svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 .reveal .lab .controls13 :focus-visible{outline:3px solid #e3a24a}
 .reveal .s-body .columns>.column.result{padding:14px 24px}
@@ -1387,7 +1388,7 @@ margin-right: 0; }
 <lineargradient id="lower"><stop stop-color="#0979c2"></stop><stop offset=".5" stop-color="#6157ae"></stop><stop offset="1" stop-color="#cc781e"></stop></lineargradient>
 <radialgradient id="halo"><stop stop-color="#e6f2fc"></stop><stop offset="1" stop-color="#fff"></stop></radialgradient>
 </defs><ellipse cx="317" cy="200" rx="280" ry="196" fill="url(#halo)"></ellipse>
-<g fill="none" stroke-width="3" stroke-dasharray="9 8"><path d="M30 353 L570 47" stroke="#69add7" /><path d="M30 47 L570 353" stroke="#d7985d" /></g><polyline points="30.0,38.72 32.2,39.93 34.5,41.14 36.8,42.35 39.0,43.55 41.2,44.76 43.5,45.96 45.7,47.16 48.0,48.37 50.2,49.57 52.5,50.77 54.8,51.96 57.0,53.16 59.3,54.35 61.5,55.55 63.8,56.74 66.0,57.93 68.2,59.12 70.5,60.31 72.8,61.49 75.0,62.68 77.2,63.86 79.5,65.04 81.8,66.22 84.0,67.40 86.2,68.58 88.5,69.75 90.7,70.92 93.0,72.09 95.2,73.26 97.5,74.43 99.8,75.59 102.0,76.75 104.3,77.91 106.5,79.07 108.8,80.22 111.0,81.38 113.2,82.53 115.5,83.67 117.8,84.82 120.0,85.96 122.2,87.10 124.5,88.24 126.8,89.37 129.0,90.50 131.2,91.62 133.5,92.75 135.8,93.87 138.0,94.98 140.2,96.10 142.5,97.21 144.8,98.31 147.0,99.41 149.2,100.51 151.5,101.60 153.8,102.69 156.0,103.77 158.2,104.85 160.5,105.93 162.8,106.99 165.0,108.06 167.2,109.12 169.5,110.17 171.8,111.22 174.0,112.26 176.2,113.29 178.5,114.32 180.8,115.34 183.0,116.35 185.2,117.36 187.5,118.36 189.8,119.35 192.0,120.34 194.2,121.31 196.5,122.28 198.8,123.23 201.0,124.18 203.2,125.12 205.5,126.05 207.8,126.97 210.0,127.88 212.2,128.77 214.5,129.66 216.8,130.53 219.0,131.39 221.2,132.23 223.5,133.07 225.8,133.88 228.0,134.69 230.2,135.48 232.5,136.25 234.8,137.01 237.0,137.75 239.2,138.47 241.5,139.17 243.8,139.86 246.0,140.52 248.2,141.17 250.5,141.80 252.8,142.40 255.0,142.98 257.2,143.54 259.5,144.07 261.8,144.59 264.0,145.07 266.2,145.53 268.5,145.97 270.8,146.37 273.0,146.75 275.2,147.11 277.5,147.43 279.8,147.72 282.0,147.99 284.2,148.22 286.5,148.43 288.8,148.60 291.0,148.75 293.2,148.86 295.5,148.94 297.8,148.98 300.0,149.00 302.2,148.98 304.5,148.94 306.8,148.86 309.0,148.75 311.2,148.60 313.5,148.43 315.8,148.22 318.0,147.99 320.2,147.72 322.5,147.43 324.8,147.11 327.0,146.75 329.2,146.37 331.5,145.97 333.8,145.53 336.0,145.07 338.2,144.59 340.5,144.07 342.8,143.54 345.0,142.98 347.2,142.40 349.5,141.80 351.8,141.17 354.0,140.52 356.2,139.86 358.5,139.17 360.8,138.47 363.0,137.75 365.2,137.01 367.5,136.25 369.8,135.48 372.0,134.69 374.2,133.88 376.5,133.07 378.8,132.23 381.0,131.39 383.2,130.53 385.5,129.66 387.8,128.77 390.0,127.88 392.2,126.97 394.5,126.05 396.8,125.12 399.0,124.18 401.2,123.23 403.5,122.28 405.8,121.31 408.0,120.34 410.2,119.35 412.5,118.36 414.8,117.36 417.0,116.35 419.2,115.34 421.5,114.32 423.8,113.29 426.0,112.26 428.2,111.22 430.5,110.17 432.8,109.12 435.0,108.06 437.2,106.99 439.5,105.93 441.8,104.85 444.0,103.77 446.2,102.69 448.5,101.60 450.8,100.51 453.0,99.41 455.2,98.31 457.5,97.21 459.8,96.10 462.0,94.98 464.2,93.87 466.5,92.75 468.8,91.62 471.0,90.50 473.2,89.37 475.5,88.24 477.8,87.10 480.0,85.96 482.2,84.82 484.5,83.67 486.8,82.53 489.0,81.38 491.2,80.22 493.5,79.07 495.8,77.91 498.0,76.75 500.2,75.59 502.5,74.43 504.8,73.26 507.0,72.09 509.2,70.92 511.5,69.75 513.8,68.58 516.0,67.40 518.2,66.22 520.5,65.04 522.8,63.86 525.0,62.68 527.2,61.49 529.5,60.31 531.8,59.12 534.0,57.93 536.2,56.74 538.5,55.55 540.8,54.35 543.0,53.16 545.2,51.96 547.5,50.77 549.8,49.57 552.0,48.37 554.2,47.16 556.5,45.96 558.8,44.76 561.0,43.55 563.2,42.35 565.5,41.14 567.8,39.93 570.0,38.72" stroke="url(#upper)" fill="none" stroke-width="9" stroke-linecap="round"></polyline><circle cx="300" cy="149" r="10" fill="#5a4b9f"></circle><polyline points="30.0,361.28 32.2,360.07 34.5,358.86 36.8,357.65 39.0,356.45 41.2,355.24 43.5,354.04 45.7,352.84 48.0,351.63 50.2,350.43 52.5,349.23 54.8,348.04 57.0,346.84 59.3,345.65 61.5,344.45 63.8,343.26 66.0,342.07 68.2,340.88 70.5,339.69 72.8,338.51 75.0,337.32 77.2,336.14 79.5,334.96 81.8,333.78 84.0,332.60 86.2,331.42 88.5,330.25 90.7,329.08 93.0,327.91 95.2,326.74 97.5,325.57 99.8,324.41 102.0,323.25 104.3,322.09 106.5,320.93 108.8,319.78 111.0,318.62 113.2,317.47 115.5,316.33 117.8,315.18 120.0,314.04 122.2,312.90 124.5,311.76 126.8,310.63 129.0,309.50 131.2,308.38 133.5,307.25 135.8,306.13 138.0,305.02 140.2,303.90 142.5,302.79 144.8,301.69 147.0,300.59 149.2,299.49 151.5,298.40 153.8,297.31 156.0,296.23 158.2,295.15 160.5,294.07 162.8,293.01 165.0,291.94 167.2,290.88 169.5,289.83 171.8,288.78 174.0,287.74 176.2,286.71 178.5,285.68 180.8,284.66 183.0,283.65 185.2,282.64 187.5,281.64 189.8,280.65 192.0,279.66 194.2,278.69 196.5,277.72 198.8,276.77 201.0,275.82 203.2,274.88 205.5,273.95 207.8,273.03 210.0,272.12 212.2,271.23 214.5,270.34 216.8,269.47 219.0,268.61 221.2,267.77 223.5,266.93 225.8,266.12 228.0,265.31 230.2,264.52 232.5,263.75 234.8,262.99 237.0,262.25 239.2,261.53 241.5,260.83 243.8,260.14 246.0,259.48 248.2,258.83 250.5,258.20 252.8,257.60 255.0,257.02 257.2,256.46 259.5,255.93 261.8,255.41 264.0,254.93 266.2,254.47 268.5,254.03 270.8,253.63 273.0,253.25 275.2,252.89 277.5,252.57 279.8,252.28 282.0,252.01 284.2,251.78 286.5,251.57 288.8,251.40 291.0,251.25 293.2,251.14 295.5,251.06 297.8,251.02 300.0,251.00 302.2,251.02 304.5,251.06 306.8,251.14 309.0,251.25 311.2,251.40 313.5,251.57 315.8,251.78 318.0,252.01 320.2,252.28 322.5,252.57 324.8,252.89 327.0,253.25 329.2,253.63 331.5,254.03 333.8,254.47 336.0,254.93 338.2,255.41 340.5,255.93 342.8,256.46 345.0,257.02 347.2,257.60 349.5,258.20 351.8,258.83 354.0,259.48 356.2,260.14 358.5,260.83 360.8,261.53 363.0,262.25 365.2,262.99 367.5,263.75 369.8,264.52 372.0,265.31 374.2,266.12 376.5,266.93 378.8,267.77 381.0,268.61 383.2,269.47 385.5,270.34 387.8,271.23 390.0,272.12 392.2,273.03 394.5,273.95 396.8,274.88 399.0,275.82 401.2,276.77 403.5,277.72 405.8,278.69 408.0,279.66 410.2,280.65 412.5,281.64 414.8,282.64 417.0,283.65 419.2,284.66 421.5,285.68 423.8,286.71 426.0,287.74 428.2,288.78 430.5,289.83 432.8,290.88 435.0,291.94 437.2,293.01 439.5,294.07 441.8,295.15 444.0,296.23 446.2,297.31 448.5,298.40 450.8,299.49 453.0,300.59 455.2,301.69 457.5,302.79 459.8,303.90 462.0,305.02 464.2,306.13 466.5,307.25 468.8,308.38 471.0,309.50 473.2,310.63 475.5,311.76 477.8,312.90 480.0,314.04 482.2,315.18 484.5,316.33 486.8,317.47 489.0,318.62 491.2,319.78 493.5,320.93 495.8,322.09 498.0,323.25 500.2,324.41 502.5,325.57 504.8,326.74 507.0,327.91 509.2,329.08 511.5,330.25 513.8,331.42 516.0,332.60 518.2,333.78 520.5,334.96 522.8,336.14 525.0,337.32 527.2,338.51 529.5,339.69 531.8,340.88 534.0,342.07 536.2,343.26 538.5,344.45 540.8,345.65 543.0,346.84 545.2,348.04 547.5,349.23 549.8,350.43 552.0,351.63 554.2,352.84 556.5,354.04 558.8,355.24 561.0,356.45 563.2,357.65 565.5,358.86 567.8,360.07 570.0,361.28" stroke="url(#lower)" fill="none" stroke-width="9" stroke-linecap="round"></polyline><circle cx="300" cy="251" r="10" fill="#5a4b9f"></circle><path d="M300 163 V237 M291 175 L300 163 309 175 M291 225 L300 237 309 225" fill="none" stroke="#5a4b9f" stroke-width="3.5" /><text x="328" y="212" fill="#3f4f85" font-style="italic" font-family="Georgia" font-size="38">2ℏg</text></svg></div><div class="cover-stack" data-course-website="zimin.li/quantum-optics/"><p class="cover-course">量子光学导论 · 第十三讲</p><div class="cover-heading"><p class="cover-title">失谐 Jaynes–Cummings 模型</p><p class="cover-subtitle">从避免交叉到色散频移</p></div><div class="cover-details"><p class="cover-author">李梓民 · 中南大学物理学院</p><p class="cover-contact">zimin.li@csu.edu.cn</p></div></div>
+<g fill="none" stroke-width="3" stroke-dasharray="9 8"><path d="M30 353 L570 47" stroke="#69add7" /><path d="M30 47 L570 353" stroke="#d7985d" /></g><polyline points="30.0,38.72 32.2,39.93 34.5,41.14 36.8,42.35 39.0,43.55 41.2,44.76 43.5,45.96 45.7,47.16 48.0,48.37 50.2,49.57 52.5,50.77 54.8,51.96 57.0,53.16 59.3,54.35 61.5,55.55 63.8,56.74 66.0,57.93 68.2,59.12 70.5,60.31 72.8,61.49 75.0,62.68 77.2,63.86 79.5,65.04 81.8,66.22 84.0,67.40 86.2,68.58 88.5,69.75 90.7,70.92 93.0,72.09 95.2,73.26 97.5,74.43 99.8,75.59 102.0,76.75 104.3,77.91 106.5,79.07 108.8,80.22 111.0,81.38 113.2,82.53 115.5,83.67 117.8,84.82 120.0,85.96 122.2,87.10 124.5,88.24 126.8,89.37 129.0,90.50 131.2,91.62 133.5,92.75 135.8,93.87 138.0,94.98 140.2,96.10 142.5,97.21 144.8,98.31 147.0,99.41 149.2,100.51 151.5,101.60 153.8,102.69 156.0,103.77 158.2,104.85 160.5,105.93 162.8,106.99 165.0,108.06 167.2,109.12 169.5,110.17 171.8,111.22 174.0,112.26 176.2,113.29 178.5,114.32 180.8,115.34 183.0,116.35 185.2,117.36 187.5,118.36 189.8,119.35 192.0,120.34 194.2,121.31 196.5,122.28 198.8,123.23 201.0,124.18 203.2,125.12 205.5,126.05 207.8,126.97 210.0,127.88 212.2,128.77 214.5,129.66 216.8,130.53 219.0,131.39 221.2,132.23 223.5,133.07 225.8,133.88 228.0,134.69 230.2,135.48 232.5,136.25 234.8,137.01 237.0,137.75 239.2,138.47 241.5,139.17 243.8,139.86 246.0,140.52 248.2,141.17 250.5,141.80 252.8,142.40 255.0,142.98 257.2,143.54 259.5,144.07 261.8,144.59 264.0,145.07 266.2,145.53 268.5,145.97 270.8,146.37 273.0,146.75 275.2,147.11 277.5,147.43 279.8,147.72 282.0,147.99 284.2,148.22 286.5,148.43 288.8,148.60 291.0,148.75 293.2,148.86 295.5,148.94 297.8,148.98 300.0,149.00 302.2,148.98 304.5,148.94 306.8,148.86 309.0,148.75 311.2,148.60 313.5,148.43 315.8,148.22 318.0,147.99 320.2,147.72 322.5,147.43 324.8,147.11 327.0,146.75 329.2,146.37 331.5,145.97 333.8,145.53 336.0,145.07 338.2,144.59 340.5,144.07 342.8,143.54 345.0,142.98 347.2,142.40 349.5,141.80 351.8,141.17 354.0,140.52 356.2,139.86 358.5,139.17 360.8,138.47 363.0,137.75 365.2,137.01 367.5,136.25 369.8,135.48 372.0,134.69 374.2,133.88 376.5,133.07 378.8,132.23 381.0,131.39 383.2,130.53 385.5,129.66 387.8,128.77 390.0,127.88 392.2,126.97 394.5,126.05 396.8,125.12 399.0,124.18 401.2,123.23 403.5,122.28 405.8,121.31 408.0,120.34 410.2,119.35 412.5,118.36 414.8,117.36 417.0,116.35 419.2,115.34 421.5,114.32 423.8,113.29 426.0,112.26 428.2,111.22 430.5,110.17 432.8,109.12 435.0,108.06 437.2,106.99 439.5,105.93 441.8,104.85 444.0,103.77 446.2,102.69 448.5,101.60 450.8,100.51 453.0,99.41 455.2,98.31 457.5,97.21 459.8,96.10 462.0,94.98 464.2,93.87 466.5,92.75 468.8,91.62 471.0,90.50 473.2,89.37 475.5,88.24 477.8,87.10 480.0,85.96 482.2,84.82 484.5,83.67 486.8,82.53 489.0,81.38 491.2,80.22 493.5,79.07 495.8,77.91 498.0,76.75 500.2,75.59 502.5,74.43 504.8,73.26 507.0,72.09 509.2,70.92 511.5,69.75 513.8,68.58 516.0,67.40 518.2,66.22 520.5,65.04 522.8,63.86 525.0,62.68 527.2,61.49 529.5,60.31 531.8,59.12 534.0,57.93 536.2,56.74 538.5,55.55 540.8,54.35 543.0,53.16 545.2,51.96 547.5,50.77 549.8,49.57 552.0,48.37 554.2,47.16 556.5,45.96 558.8,44.76 561.0,43.55 563.2,42.35 565.5,41.14 567.8,39.93 570.0,38.72" stroke="url(#upper)" fill="none" stroke-width="9" stroke-linecap="round"></polyline><circle cx="300" cy="149" r="10" fill="#5a4b9f"></circle><polyline points="30.0,361.28 32.2,360.07 34.5,358.86 36.8,357.65 39.0,356.45 41.2,355.24 43.5,354.04 45.7,352.84 48.0,351.63 50.2,350.43 52.5,349.23 54.8,348.04 57.0,346.84 59.3,345.65 61.5,344.45 63.8,343.26 66.0,342.07 68.2,340.88 70.5,339.69 72.8,338.51 75.0,337.32 77.2,336.14 79.5,334.96 81.8,333.78 84.0,332.60 86.2,331.42 88.5,330.25 90.7,329.08 93.0,327.91 95.2,326.74 97.5,325.57 99.8,324.41 102.0,323.25 104.3,322.09 106.5,320.93 108.8,319.78 111.0,318.62 113.2,317.47 115.5,316.33 117.8,315.18 120.0,314.04 122.2,312.90 124.5,311.76 126.8,310.63 129.0,309.50 131.2,308.38 133.5,307.25 135.8,306.13 138.0,305.02 140.2,303.90 142.5,302.79 144.8,301.69 147.0,300.59 149.2,299.49 151.5,298.40 153.8,297.31 156.0,296.23 158.2,295.15 160.5,294.07 162.8,293.01 165.0,291.94 167.2,290.88 169.5,289.83 171.8,288.78 174.0,287.74 176.2,286.71 178.5,285.68 180.8,284.66 183.0,283.65 185.2,282.64 187.5,281.64 189.8,280.65 192.0,279.66 194.2,278.69 196.5,277.72 198.8,276.77 201.0,275.82 203.2,274.88 205.5,273.95 207.8,273.03 210.0,272.12 212.2,271.23 214.5,270.34 216.8,269.47 219.0,268.61 221.2,267.77 223.5,266.93 225.8,266.12 228.0,265.31 230.2,264.52 232.5,263.75 234.8,262.99 237.0,262.25 239.2,261.53 241.5,260.83 243.8,260.14 246.0,259.48 248.2,258.83 250.5,258.20 252.8,257.60 255.0,257.02 257.2,256.46 259.5,255.93 261.8,255.41 264.0,254.93 266.2,254.47 268.5,254.03 270.8,253.63 273.0,253.25 275.2,252.89 277.5,252.57 279.8,252.28 282.0,252.01 284.2,251.78 286.5,251.57 288.8,251.40 291.0,251.25 293.2,251.14 295.5,251.06 297.8,251.02 300.0,251.00 302.2,251.02 304.5,251.06 306.8,251.14 309.0,251.25 311.2,251.40 313.5,251.57 315.8,251.78 318.0,252.01 320.2,252.28 322.5,252.57 324.8,252.89 327.0,253.25 329.2,253.63 331.5,254.03 333.8,254.47 336.0,254.93 338.2,255.41 340.5,255.93 342.8,256.46 345.0,257.02 347.2,257.60 349.5,258.20 351.8,258.83 354.0,259.48 356.2,260.14 358.5,260.83 360.8,261.53 363.0,262.25 365.2,262.99 367.5,263.75 369.8,264.52 372.0,265.31 374.2,266.12 376.5,266.93 378.8,267.77 381.0,268.61 383.2,269.47 385.5,270.34 387.8,271.23 390.0,272.12 392.2,273.03 394.5,273.95 396.8,274.88 399.0,275.82 401.2,276.77 403.5,277.72 405.8,278.69 408.0,279.66 410.2,280.65 412.5,281.64 414.8,282.64 417.0,283.65 419.2,284.66 421.5,285.68 423.8,286.71 426.0,287.74 428.2,288.78 430.5,289.83 432.8,290.88 435.0,291.94 437.2,293.01 439.5,294.07 441.8,295.15 444.0,296.23 446.2,297.31 448.5,298.40 450.8,299.49 453.0,300.59 455.2,301.69 457.5,302.79 459.8,303.90 462.0,305.02 464.2,306.13 466.5,307.25 468.8,308.38 471.0,309.50 473.2,310.63 475.5,311.76 477.8,312.90 480.0,314.04 482.2,315.18 484.5,316.33 486.8,317.47 489.0,318.62 491.2,319.78 493.5,320.93 495.8,322.09 498.0,323.25 500.2,324.41 502.5,325.57 504.8,326.74 507.0,327.91 509.2,329.08 511.5,330.25 513.8,331.42 516.0,332.60 518.2,333.78 520.5,334.96 522.8,336.14 525.0,337.32 527.2,338.51 529.5,339.69 531.8,340.88 534.0,342.07 536.2,343.26 538.5,344.45 540.8,345.65 543.0,346.84 545.2,348.04 547.5,349.23 549.8,350.43 552.0,351.63 554.2,352.84 556.5,354.04 558.8,355.24 561.0,356.45 563.2,357.65 565.5,358.86 567.8,360.07 570.0,361.28" stroke="url(#lower)" fill="none" stroke-width="9" stroke-linecap="round"></polyline><circle cx="300" cy="251" r="10" fill="#5a4b9f"></circle><path d="M300 163 V237 M291 175 L300 163 309 175 M291 225 L300 237 309 225" fill="none" stroke="#5a4b9f" stroke-width="3.5" /><g color="#3f4f85" transform="translate(345 211) scale(.038)" data-tex="2\hbar g" role="img" aria-label="共振劈裂"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" transform="translate(0 0) " /></g><g data-mml-node="mi" transform="translate(500,0)"><path d="M182 599Q182 611 174 615T133 619Q118 619 114 621T109 630Q109 636 114 656T122 681Q125 685 202 688Q272 695 286 695Q304 695 304 684Q304 682 295 644T282 597Q282 592 360 592H399Q430 592 445 587T460 563Q460 552 451 541L442 535H266L251 468Q247 453 243 436T236 409T233 399Q233 395 244 404Q295 441 357 441Q405 441 445 417T485 333Q485 284 449 178T412 58T426 44Q447 44 466 68Q485 87 500 130L509 152H531H543Q562 152 562 144Q562 128 546 93T494 23T415 -13Q385 -13 359 3T322 44Q318 52 318 77Q318 99 352 196T386 337Q386 386 346 386Q318 386 286 370Q267 361 245 338T211 292Q207 287 193 235T162 113T138 21Q128 7 122 4Q105 -12 83 -12Q66 -12 54 -2T42 26L166 530Q166 534 161 534T129 535Q127 535 122 535T112 534Q74 534 74 562Q74 570 77 576T84 585T96 589T109 591T124 592T138 592L182 595V599Z" transform="translate(0 0) " /></g><g data-mml-node="mi" transform="translate(1062,0)"><path d="M311 43Q296 30 267 15T206 0Q143 0 105 45T66 160Q66 265 143 353T314 442Q361 442 401 394L404 398Q406 401 409 404T418 412T431 419T447 422Q461 422 470 413T480 394Q480 379 423 152T363 -80Q345 -134 286 -169T151 -205Q10 -205 10 -137Q10 -111 28 -91T74 -71Q89 -71 102 -80T116 -111Q116 -121 114 -130T107 -144T99 -154T92 -162L90 -164H91Q101 -167 151 -167Q189 -167 211 -155Q234 -144 254 -122T282 -75Q288 -56 298 -13Q311 35 311 43ZM384 328L380 339Q377 350 375 354T369 368T359 382T346 393T328 402T306 405Q262 405 221 352Q191 313 171 233T151 117Q151 38 213 38Q269 38 323 108L331 118L384 328Z" transform="translate(0 0) " /></g></g></g></g></svg></div><div class="cover-stack" data-course-website="zimin.li/quantum-optics/"><p class="cover-course">量子光学导论 · 第十三讲</p><div class="cover-heading"><p class="cover-title">失谐 Jaynes–Cummings 模型</p><p class="cover-subtitle">从避免交叉到色散频移</p></div><div class="cover-details"><p class="cover-author">李梓民 · 中南大学物理学院</p><p class="cover-contact">zimin.li@csu.edu.cn</p></div></div>
 </div>
 
 </section>
@@ -4028,25 +4029,56 @@ function localRail(slide){
 
 </script>
     <script>/* All plotted values are dimensionless. The horizontal coordinates compare static Hamiltonians. */
-(() => {
+(async () => {
 'use strict';
 const blue='#166da9', orange='#b75e13', purple='#6b53a4', gray='#65798c', ink='#223c52', pale='#d2dfe8', green='#06796f';
 const L=(a,b,c,d,col=gray,w=2,dash='')=>'<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
 const T=(x,y,s,c=ink,size=23,anchor='middle',weight=500)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+c+'" font-size="'+size+'" font-weight="'+weight+'">'+s+'</text>';
+// Reveal loads the bundled MathJax after this script. Keep a single copy of
+// each typeset label outside the slides, including during a slider redraw.
+while (!window.MathJax?.startup?.promise) await new Promise(requestAnimationFrame);
+await MathJax.startup.promise;
+const ns='http://www.w3.org/2000/svg', library=document.createElementNS(ns,'svg');
+library.setAttribute('aria-hidden','true');
+library.style.cssText='position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+const defs=document.createElementNS(ns,'defs'),cache=new Map();
+library.append(defs); document.body.append(library);
+function glyph(tex){
+ if(!cache.has(tex)){
+  const node=MathJax.tex2svg(tex,{display:false}).querySelector('svg');
+  if(node.querySelector('[data-mml-node="merror"]'))throw new Error('Invalid graph label: '+tex);
+  const [left,top,w,h]=node.getAttribute('viewBox').split(/\s+/).map(Number);
+  const group=document.createElementNS(ns,'g');
+  group.id='detuning-math-'+cache.size;
+  group.append(...node.childNodes);defs.append(group);
+  cache.set(tex,{left,top,w,h,id:group.id});
+ }
+ return cache.get(tex);
+}
+// All x/y coordinates refer to the typographic baseline in the graph.
+function M(x,y,tex,color=ink,size=23,anchor='middle'){
+ const {left,w,id}=glyph(String(tex)),k=size/1000;
+ const dx=x-k*(left+({start:0,middle:.5,end:1}[anchor])*w);
+ return '<use data-tex="'+tex+'" href="#'+id+'" transform="translate('+dx+' '+y+') scale('+k+')" color="'+color+'"/>';
+}
+function inline(tex){
+ const {left,top,w,h,id}=glyph(tex);
+ return '<svg data-tex="'+tex+'" role="img" aria-label="'+tex+'" viewBox="'+[left,top,w,h].join(' ')+'" style="width:'+w/1000+'em;height:'+h/1000+'em;vertical-align:'+(-(top+h)/1000)+'em"><use href="#'+id+'"/></svg>';
+}
 const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'" stroke="white" stroke-width="2"/>';
 const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
 function curve(X,Y,f,min,max,col,width=4,dash=''){
  const pts=Array.from({length:501},(_,i)=>{let a=min+(max-min)*i/500;return X(a).toFixed(2)+','+Y(f(a)).toFixed(2)});
  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
 }
-const fmt=(x,n=2)=>x.toFixed(n).replace(/^-/,'−'), signed=(x,n=2)=>(x>0?'+':'')+fmt(x,n);
-const percent=x=>fmt(x*100,1)+'%';
+const fmt=(x,n=2)=>x.toFixed(n), signed=(x,n=2)=>(x>0?'+':'')+fmt(x,n);
+const percent=x=>fmt(x*100,1)+'\\%';
 function spectrum(d,g=1,w=640,mark=true,ref=false){
  const axis=w<500?264:300;
  const b=w-72,X=x=>60+(b-60)*(x+6)/12,Y=y=>axis/2+3-y*(axis-88)/6;
- let s=T(14,24,ref?'E′/(ℏg₀)':'E′/(ℏg)',ink,21,'start')+T(w-4,axis,ref?'Δ/g₀':'Δ/g',ink,22,'end');
- for(const y of [-3,0,3])s+=L(60,Y(y),b,Y(y),y===0?gray:pale,1.5)+T(43,Y(y)+7,y,gray,20,'end');
- for(const x of [-6,-3,0,3,6])s+=L(X(x),31,X(x),axis-25,pale,1.5)+T(X(x),axis,x,gray,20);
+ let s=M(14,24,ref?"E'/(\\hbar g_0)":"E'/(\\hbar g)",ink,21,'start')+M(w-4,axis,ref?'\\Delta/g_0':'\\Delta/g',ink,22,'end');
+ for(const y of [-3,0,3])s+=L(60,Y(y),b,Y(y),y===0?gray:pale,1.5)+M(43,Y(y)+7,y,gray,20,'end');
+ for(const x of [-6,-3,0,3,6])s+=L(X(x),31,X(x),axis-25,pale,1.5)+M(X(x),axis,x,gray,20);
  s+=L(60,Y(-3),b,Y(3),blue,3,'8 6')+L(60,Y(3),b,Y(-3),orange,3,'8 6');
  if(g>0)for(let sign of [1,-1])s+=curve(X,Y,x=>sign*Math.hypot(x,2*g)/2,-6,6,purple,4);
  if(mark){const y=Math.hypot(d,2*g)/2;s+=L(X(d),Y(y),X(d),Y(-y),purple,3)+dot(X(d),Y(y),purple)+dot(X(d),Y(-y),purple)}
@@ -4056,69 +4088,76 @@ function trace(d,start,w,res=false){
  const R=Math.hypot(d,2),peak=4/(R*R),xmax=res?2*Math.PI:Math.PI;
  const axis=res?300:264;
  const X=x=>start+62+(w-120)*x/xmax,Y=p=>axis-36-(axis-89)*p;
- let s=T(start+4,26,'概率',ink,22,'start')+T(start+w-2,axis,'gt',ink,22,'end');
- for(const y of [0,.5,1])s+=L(X(0),Y(y),X(xmax),Y(y),y? pale:gray,1.6)+T(X(0)-12,Y(y)+7,y,gray,21,'end');
- ['0','π/2','π','3π/2','2π'].slice(0,res?5:3).forEach((v,i)=>{let x=X(i*Math.PI/2);s+=L(x,Y(1),x,Y(0),pale,1.3)+T(x,axis,v,gray,22)});
+ let s=T(start+4,26,'概率',ink,22,'start')+M(start+w-2,axis,'gt',ink,22,'end');
+ for(const y of [0,.5,1])s+=L(X(0),Y(y),X(xmax),Y(y),y? pale:gray,1.6)+M(X(0)-12,Y(y)+7,y,gray,21,'end');
+ ['0','\\pi/2','\\pi','3\\pi/2','2\\pi'].slice(0,res?5:3).forEach((v,i)=>{let x=X(i*Math.PI/2);s+=L(x,Y(1),x,Y(0),pale,1.3)+M(x,axis,v,gray,22)});
  if(res)s+=curve(X,Y,t=>Math.cos(t)**2,0,xmax,blue)+T(start+w*.35,26,'原子激发',blue,24);
  else s+=curve(X,Y,t=>Math.sin(t)**2,0,xmax,gray,2.5,'8 6')+T(start+w*.37,26,'共振参考',gray,22);
  return s+curve(X,Y,t=>peak*Math.sin(t*R/2)**2,0,xmax,orange)+dot(X(Math.PI/R),Y(peak),orange)+T(start+w*.74,26,'单光子概率',orange,24);
 }
 function readouts(rows,x=718){
- return rows.map(([name,v,c],i)=>T(x,65+83*i,name,c||ink,25,'start')+T(1180,65+83*i,v,c||ink,29,'end',650)).join('')
+ return rows.map(([name,v,c],i)=>(typeof name==='function'?name(x,65+83*i):T(x,65+83*i,name,c||ink,25,'start'))+M(1180,65+83*i,v,c||ink,29,'end')).join('')
 }
 function branches(d){
  const a=(1+d/Math.hypot(d,2))/2;
- let s=spectrum(d)+T(784,31,'原子激发 |e,0⟩',blue,24)+T(1070,31,'单光子 |g,1⟩',orange,24);
- [a,1-a].forEach((v,i)=>{const y=99+i*121;s+=T(694,y,i?'下支':'上支',purple,25,'start',650)+T(880,y,percent(v),blue,26)+T(1090,y,percent(1-v),orange,26)+rect(693,y+17,485,22,orange)+rect(693,y+17,485*v,22,blue)});
+ let s=spectrum(d)+T(849,31,'原子激发',blue,24)+M(907,31,'|e,0\\rangle',blue,25,'start')+T(1037,31,'单光子',orange,24)+M(1082,31,'|g,1\\rangle',orange,25,'start');
+ [a,1-a].forEach((v,i)=>{const y=99+i*121;s+=T(694,y,i?'下支':'上支',purple,25,'start',650)+M(880,y,percent(v),blue,26)+M(1090,y,percent(1-v),orange,26)+rect(693,y+17,485,22,orange)+rect(693,y+17,485*v,22,blue)});
  return s;
 }
 function ladder(d){
  const Y=e=>304-4.93*e,shift=N=>Math.sign(d)*2*N/(Math.hypot(d,2*Math.sqrt(N))+Math.abs(d));
- let s=T(6,24,'E/(ℏg)',gray,21,'start')+L(83,35,83,304,gray);
- for(let e of [0,20,40])s+=T(70,Y(e)+6,e,gray,19,'end')+L(83,Y(e),670,Y(e),pale,1,'5 6');
+ let s=M(6,24,'E/(\\hbar g)',gray,21,'start')+L(83,35,83,304,gray);
+ for(let e of [0,20,40])s+=M(70,Y(e)+6,e,gray,19,'end')+L(83,Y(e),670,Y(e),pale,1,'5 6');
  const G=n=>Y(20*n-shift(n)),E=n=>Y(20*(n+1)+d+shift(n+1));
  for(let n=0;n<=2;n++){
-   s+=L(136,G(n),304,G(n),orange,4)+T(220,G(n)-10,'|g,'+n+'⟩',orange,23);
-   if(n<2)s+=L(475,E(n),643,E(n),blue,4)+T(558,E(n)-10,'|e,'+n+'⟩',blue,23);
-   if(n)s+=L(304,G(n),475,E(n-1),purple,2,'6 5')+rect(352,(G(n)+E(n-1))/2-16,74,32,'white')+T(389,(G(n)+E(n-1))/2+7,'N='+n,purple,21);
+   s+=L(136,G(n),304,G(n),orange,4)+M(220,G(n)-10,'|g,'+n+'\\rangle',orange,23);
+   if(n<2)s+=L(475,E(n),643,E(n),blue,4)+M(558,E(n)-10,'|e,'+n+'\\rangle',blue,23);
+   if(n)s+=L(304,G(n),475,E(n-1),purple,2,'6 5')+rect(352,(G(n)+E(n-1))/2-16,74,32,'white')+M(389,(G(n)+E(n-1))/2+7,'N='+n,purple,21);
  }
  function up(x,a,b,c){return L(x,a,x,b+4,c,4)+L(x-9,b+16,x,b+3,c,4)+L(x+9,b+16,x,b+3,c,4)}
  s+=up(155,G(0),G(1),orange)+up(626,E(0),E(1),blue);
- return s+T(757,37,'腔跃迁角频率（精确值）',ink,26,'start',650)+T(757,124,'原子近基态',orange,26,'start')+T(1170,124,fmt(20-shift(1),4)+' g',orange,28,'end')+T(757,198,'原子近激发态',blue,26,'start')+T(1170,198,fmt(20+shift(2)-shift(1),4)+' g',blue,28,'end')+T(757,279,'横线标的是缀饰态的主要成分',gray,23,'start');
+ return s+T(757,37,'腔跃迁角频率（精确值）',ink,26,'start',650)+T(757,124,'原子近基态',orange,26,'start')+M(1170,124,fmt(20-shift(1),4)+'\\,g',orange,28,'end')+T(757,198,'原子近激发态',blue,26,'start')+M(1170,198,fmt(20+shift(2)-shift(1),4)+'\\,g',blue,28,'end')+T(757,279,'横线标的是缀饰态的主要成分',gray,23,'start');
 }
 function read(d){
  const shift=n=>Math.sign(d)*2*n/(Math.hypot(d,2*Math.sqrt(n))+Math.abs(d));
  const X=v=>404+1790*v, g=-shift(1),e=shift(2)-shift(1);
  let s=L(46,204,762,204,gray)+L(X(0),37,X(0),204,gray,2,'5 6')+T(X(0),26,'裸腔',gray,22);
- for(const v of [-.2,-.1,0,.1,.2])s+=L(X(v),204,X(v),211)+T(X(v),257,signed(v,1),gray,20);
+ for(const v of [-.2,-.1,0,.1,.2])s+=L(X(v),204,X(v),211)+M(X(v),257,signed(v,1),gray,20);
  for(const [v,a,col,label] of [[g,-1/d,orange,'基态'],[e,1/d,blue,'激发态']]){
  s+=L(X(v),55,X(v),204,col,5)+T(X(v),41,label,col,24)+L(X(a),208,X(a),233,col,4,'6 4');
  }
- return s+T(404,297,'(ω − ωc) / g',ink,22)+readouts([['基态频移',signed(g,4)+' g',orange],['激发态频移',signed(e,4)+' g',blue],['实际间距',fmt(Math.abs(e-g),4)+' g',purple]],831);
+ return s+M(404,297,'(\\omega-\\omega_c)/g',ink,22)+readouts([['基态频移',signed(g,4)+'\\,g',orange],['激发态频移',signed(e,4)+'\\,g',blue],['实际间距',fmt(Math.abs(e-g),4)+'\\,g',purple]],831);
 }
 function plot(mode,d){
  const R=Math.hypot(d,2);
  switch(mode){
  case 'resonance':return trace(0,30,1140,true);
- case 'cross':return spectrum(0,d,660,true,true)+readouts([['裸态 |e,0⟩','+ℏΔ/2',blue],['裸态 |g,1⟩','−ℏΔ/2',orange],['共振间距',fmt(2*d,1)+' ℏg₀',purple]]);
- case 'gap':return spectrum(d)+readouts([['裸态间距',fmt(Math.abs(d))+' ℏg',gray],['缀饰态间距',fmt(R)+' ℏg',purple],['单支偏移量',fmt((R-Math.abs(d))/2,3)+' ℏg',green]]);
+ case 'cross':{
+ const bare=(state,col)=>(x,y)=>T(x,y,'裸态',col,25,'start')+M(x+60,y,state,col,26,'start');
+ return spectrum(0,d,660,true,true)+readouts([
+  [bare('|e,0\\rangle',blue),'+\\hbar\\Delta/2',blue],
+  [bare('|g,1\\rangle',orange),'-\\hbar\\Delta/2',orange],
+  ['共振间距',fmt(2*d,1)+'\\,\\hbar g_0',purple]]);
+ }
+ case 'gap':return spectrum(d)+readouts([['裸态间距',fmt(Math.abs(d))+'\\,\\hbar g',gray],['缀饰态间距',fmt(R)+'\\,\\hbar g',purple],['单支偏移量',fmt((R-Math.abs(d))/2,3)+'\\,\\hbar g',green]]);
  case 'weights':return branches(d);
- case 'compare':return spectrum(d,1,493)+trace(d,520,660)+T(240,303,'能隙  '+fmt(R)+' ℏg',purple,25)+T(660,303,'周期  gT = '+fmt(2*Math.PI/R),ink,24)+T(1015,303,'峰值  '+percent(4/R**2),orange,25);
+ case 'compare':return spectrum(d,1,493)+trace(d,520,660)+T(165,303,'能隙',purple,25)+M(205,303,fmt(R)+'\\,\\hbar g',purple,25,'start')+T(570,303,'周期',ink,24)+M(606,303,'gT='+fmt(2*Math.PI/R),ink,24,'start')+T(964,303,'峰值',orange,25)+M(1002,303,percent(4/R**2),orange,25,'start');
  case 'ladder':return ladder(d);
  case 'read':return read(d);
  case 'number':{
  const x=4*(d+1)/100;
- let s=T(30,38,'固定 |Δ| = 10g，初态 |e,n⟩，N = '+(d+1),ink,28,'start',600);
- for(const [i,label,v,c] of [[0,'展开参数  4g²N/Δ²',x,purple],[1,'最大转移概率（精确）',x/(1+x),orange]]){
- let y=121+100*i;s+=T(30,y,label,c,25,'start')+rect(360,y-24,600,26,'#e6eff5')+rect(360,y-24,600*v,26,c)+T(1140,y,i?percent(v):fmt(v),c,28,'end',650)}
+ let s=T(30,38,'固定',ink,28,'start',600)+M(103,38,'|\\Delta|=10g',ink,28,'start')+
+       T(300,38,'初态',ink,28,'start',600)+M(371,38,'|e,n\\rangle',ink,28,'start')+M(531,38,'N=n+1='+(d+1),ink,28,'start');
+ for(const [i,label,v,c] of [[0,'展开参数',x,purple],[1,'最大转移概率（精确）',x/(1+x),orange]]){
+ let y=121+100*i;s+=T(30,y,label,c,25,'start')+(i?'':M(150,y+6,'\\dfrac{4g^2N}{\\Delta^2}',c,25,'start'))+rect(360,y-24,600,26,'#e6eff5')+rect(360,y-24,600*v,26,c)+M(1140,y,i?percent(v):fmt(v),c,28,'end')}
  return s;
  }
  }
 }
 const modes={
- cross:[0,0,1,.1,'g/g₀',[0,.5,1]], gap:[0,-6,6,.1,'Δ/g',[-6,0,4,6]],
- weights:[-4,-6,6,.1,'Δ/g',[-4,0,4]],compare:[2,-6,6,.1,'Δ/g',[-4,0,2,4]],
- ladder:[10,6,14,1,'|Δ|/g',[]],read:[10,6,14,1,'|Δ|/g',[]],number:[0,0,24,1,'初始光子数 n',[0,1,9,24]]
+ cross:[0,0,1,.1,'g/g_0',[0,.5,1]], gap:[0,-6,6,.1,'\\Delta/g',[-6,0,4,6]],
+ weights:[-4,-6,6,.1,'\\Delta/g',[-4,0,4]],compare:[2,-6,6,.1,'\\Delta/g',[-4,0,2,4]],
+ ladder:[10,6,14,1,'|\\Delta|/g',[]],read:[10,6,14,1,'|\\Delta|/g',[]],number:[0,0,24,1,'n',[0,1,9,24]]
 };
 for(const el of document.querySelectorAll('.lab[data-lab]')){
  const mode=el.dataset.lab;
@@ -4130,20 +4169,20 @@ for(const el of document.querySelectorAll('.lab[data-lab]')){
  const [initial,min,max,step,label,opts]=modes[mode];
  const row=document.createElement('div');row.className='controls13';el.append(row);
  const id='slide13-'+mode;
- row.innerHTML='<label for="'+id+'">'+label+' <output class="value13" for="'+id+'"></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+initial+'">';
+ row.innerHTML='<label for="'+id+'">'+(mode==='number'?'初始光子数 ':'')+inline(label+'=')+'<output class="value13" for="'+id+'"></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+initial+'">';
  const input=row.querySelector('input'),out=row.querySelector('output'),pairs=[];
  let sign=1;
  function draw(){
- const x=+input.value;out.value=fmt(x,step===1?0:1);svg.innerHTML=plot(mode,sign*x);
+ const x=+input.value;out.innerHTML=inline(fmt(x,step===1?0:1));svg.innerHTML=plot(mode,sign*x);
  for(const [b,v] of pairs)b.setAttribute('aria-pressed',String((opts.length?x:sign)===v));
  }
- function button(label,fn){
- const b=document.createElement('button');b.type='button';b.textContent=label;
+ function button(label,fn,math=false){
+ const b=document.createElement('button');b.type='button';if(math){b.innerHTML=inline(label);b.setAttribute('aria-label',label)}else b.textContent=label;
  b.onclick=()=>{fn();draw()};row.append(b);return b;
  }
  for(const v of opts.length?opts:[1,-1]){
- const name=opts.length?(mode==='cross'?(v===0?'无耦合':v+' g₀'):mode==='number'?'n = '+v:v===0?'共振':v+'g'):(v===1?'正失谐':'负失谐');
- pairs.push([button(name,()=>{if(opts.length)input.value=v;else sign=v}),v]);
+ const name=opts.length?(mode==='cross'?(v===0?'无耦合':v===1?'g_0':v+'g_0'):mode==='number'?'n = '+v:v===0?'共振':v+'g'):(v===1?'正失谐':'负失谐');
+ pairs.push([button(name,()=>{if(opts.length)input.value=v;else sign=v},!!opts.length&&(mode==='number'||v!==0)),v]);
  }
  button('重置',()=>{sign=1;input.value=initial});
  // Keep numerical examples in sync with their graph when advancing and returning.
